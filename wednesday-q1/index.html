@@ -169,6 +169,8 @@ body[data-venue="erchong"] .switch .pill{transform:translateX(100%)}
 body.gl-ready .scene canvas{opacity:1}
 .scene-fallback{position:absolute;left:50%;bottom:22%;width:min(560px,92vw);transform:translateX(-50%) perspective(700px) rotateX(52deg);transition:opacity .6s}
 body.gl-ready .scene-fallback{opacity:0}
+body[data-venue="senyu"] .fb-erchong,body[data-venue="erchong"] .fb-senyu{display:none}
+.fb-erchong{width:min(700px,96vw)}
 .hero-top,.hero-bottom{position:absolute;left:0;right:0;pointer-events:none}
 .hero-top{top:22px}
 .hero-bottom{bottom:calc(18px + env(safe-area-inset-bottom))}
@@ -346,7 +348,7 @@ footer{margin-top:72px;border-top:1.5px solid var(--line);padding:18px 0 110px;f
 
 
 <section class="hero3d" id="hero">
-  <div class="scene" id="scene" aria-hidden="true"><svg class="scene-fallback" viewBox="0 0 220 150" aria-hidden="true"><g fill="none" stroke="#17222E" stroke-width=".8" opacity=".55"><rect x="5" y="8" width="61" height="134"/><rect x="80" y="8" width="61" height="134"/><rect x="155" y="8" width="61" height="134"/><path d="M5 75h61M80 75h61M155 75h61" stroke-width="1.6"/></g></svg></div>
+  <div class="scene" id="scene" aria-hidden="true"><svg class="scene-fallback fb-senyu" viewBox="0 0 221 150" aria-hidden="true"><g fill="none" stroke="#17222E" stroke-width=".8" opacity=".55"><rect x="5" y="8" width="61" height="134"/><rect x="80" y="8" width="61" height="134"/><rect x="155" y="8" width="61" height="134"/><path d="M5 75h61M80 75h61M155 75h61" stroke-width="1.6"/></g></svg><svg class="scene-fallback fb-erchong" viewBox="0 0 296 150" aria-hidden="true"><g fill="none" stroke="#17222E" stroke-width=".8" opacity=".55"><rect x="5" y="8" width="61" height="134"/><rect x="80" y="8" width="61" height="134"/><rect x="155" y="8" width="61" height="134"/><rect x="230" y="8" width="61" height="134"/><path d="M5 75h61M80 75h61M155 75h61M230 75h61" stroke-width="1.6"/></g></svg></div>
   <div class="hero-top wrap">
     <p class="kicker">每週三・<em id="kVenue">森域羽球館</em></p>
     <h1>水曜<small>第一季 季繳報名</small></h1>
