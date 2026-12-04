@@ -160,6 +160,37 @@ body[data-venue="erchong"] .switch .pill{transform:translateX(100%)}
 .switch button[aria-pressed="true"]{color:var(--paper)}
 .switch button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 
+
+/* ---------- 3D hero ---------- */
+.hero3d{position:relative;height:100svh;min-height:620px;max-height:980px;overflow:hidden;border-bottom:1.5px solid var(--line)}
+.scene{position:absolute;inset:0;touch-action:pan-y;cursor:grab}
+.scene:active{cursor:grabbing}
+.scene canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .8s}
+body.gl-ready .scene canvas{opacity:1}
+.scene-fallback{position:absolute;left:50%;bottom:22%;width:min(560px,92vw);transform:translateX(-50%) perspective(700px) rotateX(52deg);transition:opacity .6s}
+body.gl-ready .scene-fallback{opacity:0}
+.hero-top,.hero-bottom{position:absolute;left:0;right:0;pointer-events:none}
+.hero-top{top:22px}
+.hero-bottom{bottom:calc(18px + env(safe-area-inset-bottom))}
+.hero-bottom .switch,.hero-bottom .vlabel{pointer-events:auto}
+.vlabel{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.vlabel .vno{font-family:var(--num);font-size:12px;letter-spacing:.16em;color:var(--mute)}
+.vlabel b{font-family:var(--serif);font-weight:900;font-size:24px;letter-spacing:.06em;color:var(--acc);transition:color .4s}
+.vlabel span:last-child{font-size:13px;color:var(--mute);letter-spacing:.06em}
+.hero3d .switch{margin:0;width:min(360px,100%)}
+.hero3d .hint{text-align:left;margin-top:10px}
+.intro{padding-top:28px}
+.intro .lede{margin-top:0;font-size:17px}
+.ticket{margin:26px 0 0}
+.ticket .stage{margin-top:0}
+.ticket .hint{margin-top:12px}
+@media (min-width:900px){
+  .hero-top{top:48px}
+  .hero-bottom{bottom:40px}
+  .intro{padding-top:40px}
+  .intro .lede{font-size:19px;max-width:34em}
+}
+
 /* ---------- section scaffolding ---------- */
 .sec{border-top:1.5px solid var(--line);margin-top:64px;padding-top:18px}
 .sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
@@ -304,6 +335,7 @@ footer{margin-top:72px;border-top:1.5px solid var(--line);padding:18px 0 110px;f
   .switch button[aria-pressed="true"]:hover{color:var(--paper)}
 }
 @media (prefers-reduced-motion:reduce){
+  .scene canvas{transition:none}
   .tilt,.flip,.switch .pill,.cta{transition-duration:.01ms !important}
 }
 </style>
@@ -312,16 +344,67 @@ footer{margin-top:72px;border-top:1.5px solid var(--line);padding:18px 0 110px;f
 
 <div class="bar"><b>曜日羽球團</b><span>2027 · Q1 季繳</span></div>
 
-<main class="wrap">
-  <section class="hero">
-    <div class="hero-grid">
-      <div>
-        <p class="kicker">每週三・<em id="kVenue">森域羽球館</em></p>
-        <h1>水曜<small>第一季 季繳報名</small></h1>
-        <p class="lede">1 月到 3 月，每週三晚上 <strong>19:30–22:30</strong>，一次打滿 3 小時，整季 <strong>12 次</strong>。兩個場館時間、費用都一樣，選一館報名。</p>
-      </div>
 
-      <div>
+<section class="hero3d" id="hero">
+  <div class="scene" id="scene" aria-hidden="true"><svg class="scene-fallback" viewBox="0 0 220 150" aria-hidden="true"><g fill="none" stroke="#17222E" stroke-width=".8" opacity=".55"><rect x="5" y="8" width="61" height="134"/><rect x="80" y="8" width="61" height="134"/><rect x="155" y="8" width="61" height="134"/><path d="M5 75h61M80 75h61M155 75h61" stroke-width="1.6"/></g></svg></div>
+  <div class="hero-top wrap">
+    <p class="kicker">每週三・<em id="kVenue">森域羽球館</em></p>
+    <h1>水曜<small>第一季 季繳報名</small></h1>
+  </div>
+  <div class="hero-bottom wrap">
+    <div class="vlabel"><span class="vno" id="vNo">VENUE 01</span><b id="vName">森域羽球館</b><span>3 面場・19:30–22:30</span></div>
+    <div class="switch" role="group" aria-label="選擇場館">
+      <span class="pill"></span>
+      <button type="button" data-v="senyu" aria-pressed="true">森域羽球館</button>
+      <button type="button" data-v="erchong" aria-pressed="false">二重國小</button>
+    </div>
+    <p class="hint">拖曳球場可以轉視角</p>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="intro">
+    <p class="lede">1 月到 3 月，每週三晚上 <strong>19:30–22:30</strong>，一次打滿 3 小時，整季 <strong>12 次</strong>。兩個場館時間、費用都一樣，選一館報名。</p>
+  </section>
+
+  <section class="sec" aria-labelledby="h-dates">
+    <div class="sec-head"><span class="sec-no">01 / 日期</span><h2 id="h-dates">12 個週三</h2></div>
+    <div>
+      <ol class="months">
+        <li class="month"><div class="m-label"><b>01</b><span>JAN</span></div>
+          <ul class="days"><li>6</li><li>13</li><li>20</li><li>27</li></ul></li>
+        <li class="month"><div class="m-label"><b>02</b><span>FEB</span></div>
+          <ul class="days"><li>3</li><li class="off" aria-label="2 月 10 日春節連假停打">10<small>春節</small></li><li>17</li><li>24</li></ul></li>
+        <li class="month"><div class="m-label"><b>03</b><span>MAR</span></div>
+          <ul class="days"><li>3</li><li>10</li><li>17</li><li>24</li><li>31</li></ul></li>
+      </ol>
+      <p class="note">2/10（三）遇到春節連假，暫定停打一次，不算在 12 次裡。</p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-fee">
+    <div class="sec-head"><span class="sec-no">02 / 費用</span><h2 id="h-fee">一次 280</h2></div>
+    <div class="fee">
+      <div class="fee-row" style="grid-column:1/-1">
+        <div><span class="n">280</span><span class="cap">每次 3 小時</span></div>
+        <span class="op">×</span>
+        <div><span class="n">12</span><span class="cap">整季次數</span></div>
+        <span class="op">=</span>
+      </div>
+      <div class="total"><span class="n">3,360</span><span class="unit">元</span></div>
+    </div>
+  </section>
+
+  <section class="sec" id="join" aria-labelledby="h-join">
+    <div class="sec-head"><span class="sec-no">03 / 報名</span><h2 id="h-join">填表報名</h2></div>
+    <div>
+      <ol class="steps">
+        <li><span>確認下面票卡的場館，要換館就滑動票卡，或點表單右上角。</span></li>
+        <li><span>填 LINE 暱稱、手機，選你的等級。</span></li>
+        <li><span>按送出，看到「報名完成」就成功了。</span></li>
+      </ol>
+
+      <div class="ticket">
         <div class="stage" id="stage" aria-hidden="true">
           <div class="tilt" id="tilt">
             <div class="flip">
@@ -357,52 +440,8 @@ footer{margin-top:72px;border-top:1.5px solid var(--line);padding:18px 0 110px;f
             </div>
           </div>
         </div>
-        <p class="hint">左右滑動卡片，或點下面切換場館</p>
-        <div class="switch" role="group" aria-label="選擇場館">
-          <span class="pill"></span>
-          <button type="button" data-v="senyu" aria-pressed="true">森域羽球館</button>
-          <button type="button" data-v="erchong" aria-pressed="false">二重國小</button>
-        </div>
+        <p class="hint">這張是你要報的場館票卡，左右滑動可以換館</p>
       </div>
-    </div>
-  </section>
-
-  <section class="sec" aria-labelledby="h-dates">
-    <div class="sec-head"><span class="sec-no">01 / 日期</span><h2 id="h-dates">12 個週三</h2></div>
-    <div>
-      <ol class="months">
-        <li class="month"><div class="m-label"><b>01</b><span>JAN</span></div>
-          <ul class="days"><li>6</li><li>13</li><li>20</li><li>27</li></ul></li>
-        <li class="month"><div class="m-label"><b>02</b><span>FEB</span></div>
-          <ul class="days"><li>3</li><li class="off" aria-label="2 月 10 日春節連假停打">10<small>春節</small></li><li>17</li><li>24</li></ul></li>
-        <li class="month"><div class="m-label"><b>03</b><span>MAR</span></div>
-          <ul class="days"><li>3</li><li>10</li><li>17</li><li>24</li><li>31</li></ul></li>
-      </ol>
-      <p class="note">2/10（三）遇到春節連假，暫定停打一次，不算在 12 次裡。</p>
-    </div>
-  </section>
-
-  <section class="sec" aria-labelledby="h-fee">
-    <div class="sec-head"><span class="sec-no">02 / 費用</span><h2 id="h-fee">一次 280</h2></div>
-    <div class="fee">
-      <div class="fee-row" style="grid-column:1/-1">
-        <div><span class="n">280</span><span class="cap">每次 3 小時</span></div>
-        <span class="op">×</span>
-        <div><span class="n">12</span><span class="cap">整季次數</span></div>
-        <span class="op">=</span>
-      </div>
-      <div class="total"><span class="n">3,360</span><span class="unit">元</span></div>
-    </div>
-  </section>
-
-  <section class="sec" id="join" aria-labelledby="h-join">
-    <div class="sec-head"><span class="sec-no">03 / 報名</span><h2 id="h-join">填表報名</h2></div>
-    <div>
-      <ol class="steps">
-        <li><span>確認上面的場館，要換館點表單右上角。</span></li>
-        <li><span>填 LINE 暱稱、手機，選你的等級。</span></li>
-        <li><span>按送出，看到「報名完成」就成功了。</span></li>
-      </ol>
 
       <div class="formbox">
         <div class="formbar">
@@ -474,6 +513,9 @@ function setVenue(v, push){
   const name = VENUES[v].name;
   document.querySelectorAll(".switch button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === v)));
   $("kVenue").textContent = name;
+  $("vName").textContent = name;
+  $("vNo").textContent = v === "senyu" ? "VENUE 01" : "VENUE 02";
+  window.dispatchEvent(new CustomEvent("venue", { detail: v }));
   $("fVenue").textContent = name;
   $("ctaText").textContent = "報名 " + name;
   $("swapBtn").textContent = "改報" + VENUES[VENUES[v].other].name;
@@ -581,12 +623,241 @@ $("againBtn").addEventListener("click", () => {
 });
 
 /* ===== 手機底部報名鈕：看到表單就收起來 ===== */
-new IntersectionObserver(([en]) => $("cta").classList.toggle("hide", en.isIntersecting), { threshold: .05 })
-  .observe($("join"));
+const seen = new Map();
+new IntersectionObserver((ens) => {
+  ens.forEach(en => seen.set(en.target.id, en.isIntersecting));
+  $("cta").classList.toggle("hide", [...seen.values()].some(Boolean));
+}, { threshold: .05 }).observe($("join"));
+// 球場那一屏不出現底部報名鈕，避免蓋住場館切換
+new IntersectionObserver((ens) => {
+  ens.forEach(en => seen.set("hero", en.intersectionRatio > .35));
+  $("cta").classList.toggle("hide", [...seen.values()].some(Boolean));
+}, { threshold: [0, .35, .6] }).observe($("hero"));
 
 /* ===== 網址帶 ?v=erchong 可直接開二重 ===== */
 const qv = new URLSearchParams(location.search).get("v");
 setVenue(VENUES[qv] ? qv : "senyu", false);
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+<script type="module">
+/* ===== 3D 球場主視覺（Three.js）=====
+   兩館各 3 面場，切換場館時鏡頭飛過去；羽球在中間那面場來回。
+   載入失敗時保留平面球場示意圖。 */
+import * as THREE from "three";
+
+const host = document.getElementById("scene");
+const hero = document.getElementById("hero");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const COL = { paper: 0xF2EBDD, floor: 0xE4D9C2, mat: 0xD8CBB0, ink: 0x17222E, line: 0xF6F1E6, senyu: 0x2E5B3E, erchong: 0xB9502A };
+const VX = { senyu: 0, erchong: 72 };           // 兩館在世界座標的位置
+const COURT_X = [-8.4, 0, 8.4];                   // 每館 3 面場
+
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "low-power" });
+} catch (e) { throw e; }
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+renderer.setClearColor(COL.paper);
+host.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(COL.paper, 48, 120);
+const camera = new THREE.PerspectiveCamera(30, 1, 5, 400);
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0xcfc2a6, 1.9));
+const sun = new THREE.DirectionalLight(0xffffff, 1.2);
+sun.position.set(-12, 30, 14);
+scene.add(sun);
+
+const lambert = (color, extra = {}) => new THREE.MeshLambertMaterial({ color, ...extra });
+const flat = (w, d, mat, y = 0) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), mat); m.rotation.x = -Math.PI / 2; m.position.y = y; return m; };
+
+scene.add(flat(600, 600, lambert(COL.floor)));
+
+/* 網子材質：畫在 canvas 上的網格 */
+function netTexture() {
+  const c = document.createElement("canvas"); c.width = 512; c.height = 64;
+  const g = c.getContext("2d");
+  g.strokeStyle = "rgba(23,34,46,.75)"; g.lineWidth = 1.2;
+  for (let x = 0; x <= 512; x += 8) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 64); g.stroke(); }
+  for (let y = 0; y <= 64; y += 8) { g.beginPath(); g.moveTo(0, y); g.lineTo(512, y); g.stroke(); }
+  const t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t;
+}
+const netMat = new THREE.MeshBasicMaterial({ map: netTexture(), transparent: true, side: THREE.DoubleSide, depthWrite: false });
+const lineMat = new THREE.MeshBasicMaterial({ color: COL.line });
+const postMat = lambert(COL.ink);
+const tapeMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+
+function court(color) {
+  const g = new THREE.Group();
+  g.add(flat(6.1 + 1.8, 13.4 + 2.6, lambert(color), 0.06));
+  const L = 0.05;
+  const line = (x, z, w, d) => { const m = flat(w, d, lineMat, 0.09); m.position.x = x; m.position.z = z; g.add(m); };
+  [-3.05, 3.05, -2.59, 2.59].forEach(x => line(x, 0, L, 13.4));        // 雙打／單打邊線
+  [-6.7, 6.7, -5.94, 5.94, -1.98, 1.98].forEach(z => line(0, z, 6.1, L)); // 底線、雙打發球線、前發球線
+  const cl = 6.7 - 1.98; line(0, 1.98 + cl / 2, L, cl); line(0, -1.98 - cl / 2, L, cl);
+  // 網柱與網
+  [-3.05, 3.05].forEach(x => { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1.55, 10), postMat); p.position.set(x, 0.775, 0); g.add(p); });
+  const net = new THREE.Mesh(new THREE.PlaneGeometry(6.1, 0.76), netMat); net.position.y = 1.55 - 0.38; g.add(net);
+  const tape = new THREE.Mesh(new THREE.BoxGeometry(6.1, 0.06, 0.02), tapeMat); tape.position.y = 1.53; g.add(tape);
+  return g;
+}
+
+/* 地板上的館名（等字體載入後再畫） */
+function floorLabel(text, no) {
+  const c = document.createElement("canvas"); c.width = 1024; c.height = 256;
+  const g = c.getContext("2d");
+  g.fillStyle = "rgba(23,34,46,.88)";
+  g.font = '900 150px "Noto Serif TC", serif'; g.textBaseline = "middle";
+  g.fillText(text, 8, 132);
+  g.font = '500 44px "Fraunces", Georgia, serif'; g.fillStyle = "rgba(23,34,46,.55)";
+  g.textAlign = "right"; g.fillText(no, 1016, 210);
+  const t = new THREE.CanvasTexture(c); t.anisotropy = 8;
+  const m = flat(16, 4, new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, fog: false }), 0.08);
+  return m;
+}
+
+const venues = {};
+for (const [key, x] of Object.entries(VX)) {
+  const grp = new THREE.Group(); grp.position.x = x;
+  grp.add(flat(30, 21, lambert(COL.mat), 0.03));
+  COURT_X.forEach(cx => { const c = court(COL[key]); c.position.x = cx; grp.add(c); });
+  scene.add(grp);
+  venues[key] = grp;
+}
+document.fonts.ready.then(() => {
+  const a = floorLabel("森域羽球館", "VENUE 01"); a.position.set(-1.5, 0.08, -14.2); venues.senyu.add(a);
+  const b = floorLabel("二重國小", "VENUE 02"); b.position.set(-1.5, 0.08, -14.2); venues.erchong.add(b);
+});
+
+/* 羽球：球頭在 +Y，往飛行方向轉 */
+const shuttle = new THREE.Group();
+const white = lambert(0xffffff, { side: THREE.DoubleSide });
+const cork = new THREE.Mesh(new THREE.SphereGeometry(0.1, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2), lambert(0xf7f2e8));
+const band = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.06, 18), lambert(COL.erchong));
+band.position.y = -0.03;
+const skirt = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.24, 0.36, 16, 1, true), white);
+skirt.position.y = -0.24;
+shuttle.add(cork, band, skirt);
+shuttle.scale.setScalar(2.4);
+scene.add(shuttle);
+const shadow = new THREE.Mesh(new THREE.CircleGeometry(0.45, 24), new THREE.MeshBasicMaterial({ color: COL.ink, transparent: true, opacity: 0.18, depthWrite: false }));
+shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.1; scene.add(shadow);
+
+/* 來回球路：高遠球、平抽、吊球輪流 */
+let venue = document.body.dataset.venue === "erchong" ? "erchong" : "senyu";
+let shot = null, side = 1;
+const UP = new THREE.Vector3(0, 1, 0);
+function nextShot(now) {
+  const base = VX[venue];
+  const kind = Math.random();
+  const from = shot ? shot.to.clone() : new THREE.Vector3(base + 0.6, 2.2, -5.2 * side);
+  from.x = base + (from.x - Math.round(from.x / 72) * 72);
+  side *= -1;
+  const toZ = kind < 0.2 ? 2.6 * side : 5.4 * side;
+  const to = new THREE.Vector3(base + (Math.random() * 3.6 - 1.8), kind < 0.2 ? 1.0 : 2.3, toZ);
+  const peak = kind < 0.2 ? 2.4 : kind < 0.45 ? 3.1 : 6 + Math.random() * 2;
+  const dur = kind < 0.2 ? 1.0 : kind < 0.45 ? 0.85 : 1.55 + Math.random() * 0.3;
+  shot = { from, to, peak, dur: dur * 1000, t0: now };
+}
+const tmp = new THREE.Vector3(), prev = new THREE.Vector3();
+function shotPos(s, t, out) {
+  out.lerpVectors(s.from, s.to, t);
+  out.y = s.from.y + (s.to.y - s.from.y) * t + 4 * (s.peak - Math.max(s.from.y, s.to.y)) * t * (1 - t);
+  return out;
+}
+function updateShuttle(now) {
+  if (!shot) nextShot(now);
+  let t = (now - shot.t0) / shot.dur;
+  if (t >= 1) { nextShot(now); t = 0; }
+  shotPos(shot, Math.max(0, t - 0.01), prev);
+  shotPos(shot, t, tmp);
+  shuttle.position.copy(tmp);
+  const dir = tmp.clone().sub(prev);
+  if (dir.lengthSq() > 1e-8) shuttle.quaternion.setFromUnitVectors(UP, dir.normalize());
+  shadow.position.x = tmp.x; shadow.position.z = tmp.z;
+  const k = 1 / (1 + tmp.y * 0.35); shadow.scale.setScalar(k); shadow.material.opacity = 0.22 * k;
+}
+
+/* 鏡頭：館與館之間用弧線飛過去，拖曳可以轉視角 */
+const cam = { x: VX[venue], from: VX[venue], to: VX[venue], t0: 0, dur: 1800, az: 0, azTarget: 0, drag: 0 };
+const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+let W = 1, H = 1;
+function placeCamera(now) {
+  let p = 1;
+  if (cam.from !== cam.to) {
+    p = Math.min(1, (now - cam.t0) / cam.dur);
+    cam.x = cam.from + (cam.to - cam.from) * ease(p);
+    if (p >= 1) cam.from = cam.to;
+  }
+  const lift = cam.from !== cam.to ? Math.sin(Math.PI * p) : 0;
+  cam.az += (cam.azTarget + cam.drag - cam.az) * 0.08;
+  const aspect = W / H;
+  const d = (aspect < 1 ? 54 / Math.pow(aspect, 0.75) : 58) + lift * 14;
+  scene.fog.near = d * 1.05; scene.fog.far = d * 2.4;
+  const el = (aspect < 1 ? 0.7 : 0.62) + lift * 0.22;
+  const az = (aspect < 1 ? 0.95 : 0.55) + cam.az;
+  camera.position.set(cam.x + d * Math.sin(az) * Math.cos(el), d * Math.sin(el), d * Math.cos(az) * Math.cos(el));
+  camera.lookAt(cam.x, 0, 0.5);
+}
+window.addEventListener("venue", (e) => {
+  const v = e.detail; if (!VX.hasOwnProperty(v) || v === venue) return;
+  venue = v;
+  cam.from = cam.x; cam.to = VX[v]; cam.t0 = performance.now(); cam.dur = reduce ? 1 : 1800;
+  shot = null;
+  band.material.color.setHex(v === "senyu" ? COL.erchong : COL.senyu);
+});
+band.material.color.setHex(venue === "senyu" ? COL.erchong : COL.senyu);
+
+let px = null;
+host.addEventListener("pointerdown", e => { px = e.clientX; });
+host.addEventListener("pointermove", e => {
+  if (px !== null) cam.drag = Math.max(-0.7, Math.min(0.7, (e.clientX - px) / W * -2.2));
+  else if (e.pointerType === "mouse") cam.azTarget = ((e.clientX / W) - 0.5) * -0.16;
+});
+const release = () => { px = null; cam.drag = 0; };
+host.addEventListener("pointerup", release);
+host.addEventListener("pointercancel", release);
+host.addEventListener("pointerleave", release);
+
+/* 尺寸：手機直式把球場往下推，桌機往右推，讓標題有位置 */
+function resize() {
+  W = host.clientWidth; H = host.clientHeight;
+  renderer.setSize(W, H, false);
+  camera.aspect = W / H;
+  if (W >= 900) camera.setViewOffset(W, H, -W * 0.13, -H * 0.02, W, H);
+  else camera.setViewOffset(W, H, 0, -H * 0.06, W, H);
+  camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(host);
+resize();
+
+/* 只在看得到時才畫，省電 */
+let visible = true, raf = 0, frames = 0, slow = 0, last = performance.now();
+function loop(now) {
+  raf = 0;
+  if (!visible || document.hidden) return;
+  if (!reduce) updateShuttle(now);
+  else { shuttle.position.x = VX[venue] + 0.5; shadow.position.x = VX[venue] + 0.5; }
+  placeCamera(now);
+  renderer.render(scene, camera);
+  if (frames < 90) { frames++; if (now - last > 34) slow++; if (frames === 90 && slow > 45) renderer.setPixelRatio(1); }
+  last = now;
+  raf = requestAnimationFrame(loop);
+}
+function kick() { if (!raf) raf = requestAnimationFrame(loop); }
+new IntersectionObserver(([en]) => { visible = en.isIntersecting; kick(); }).observe(hero);
+document.addEventListener("visibilitychange", kick);
+
+if (reduce) { // 不動的版本：羽球停在網上方
+  shuttle.position.set(VX[venue] + 0.5, 3.2, 0); shuttle.rotation.z = 2.2;
+  shadow.position.set(VX[venue] + 0.5, 0.1, 0);
+}
+placeCamera(performance.now());
+renderer.render(scene, camera);
+document.body.classList.add("gl-ready");
+kick();
 </script>
 </body>
 </html>
