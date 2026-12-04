@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>水曜 2027 第一季 季繳報名｜曜日羽球團</title>
-<meta name="description" content="每週三 19:30–22:30，1–3 月共 12 次，季繳 3,360 元。森域羽球館／二重國小兩館任選。">
+<meta name="description" content="每週三晚上 3 小時，1–3 月共 12 次，季繳 3,360 元。森域羽球館 19:30–22:30／二重國小 19:00–22:00。">
 <meta property="og:title" content="水曜 2027 第一季 季繳報名">
-<meta property="og:description" content="週三 19:30–22:30・12 次・3,360 元・森域羽球館／二重國小">
+<meta property="og:description" content="週三・12 次・3,360 元｜森域羽球館 19:30–22:30／二重國小 19:00–22:00">
 <meta name="theme-color" content="#F2EBDD">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -354,7 +354,7 @@ footer{margin-top:72px;border-top:1.5px solid var(--line);padding:18px 0 110px;f
     <h1>水曜<small>第一季 季繳報名</small></h1>
   </div>
   <div class="hero-bottom wrap">
-    <div class="vlabel"><span class="vno" id="vNo">VENUE 01</span><b id="vName">森域羽球館</b><span><span id="vCourts">3</span> 面場・19:30–22:30</span></div>
+    <div class="vlabel"><span class="vno" id="vNo">VENUE 01</span><b id="vName">森域羽球館</b><span><span id="vCourts">3</span> 面場・<span id="vTime">19:30–22:30</span></span></div>
     <div class="switch" role="group" aria-label="選擇場館">
       <span class="pill"></span>
       <button type="button" data-v="senyu" aria-pressed="true">森域羽球館</button>
@@ -366,7 +366,7 @@ footer{margin-top:72px;border-top:1.5px solid var(--line);padding:18px 0 110px;f
 
 <main class="wrap">
   <section class="intro">
-    <p class="lede">1 月到 3 月，每週三晚上 <strong>19:30–22:30</strong>，一次打滿 3 小時，整季 <strong>12 次</strong>。兩個場館時間、費用都一樣，選一館報名。</p>
+    <p class="lede">1 月到 3 月，每週三晚上一次打滿 <strong>3 小時</strong>，整季 <strong>12 次</strong>。森域羽球館 <strong>19:30–22:30</strong>，二重國小 <strong>19:00–22:00</strong>，費用一樣，選一館報名。</p>
   </section>
 
   <section class="sec" aria-labelledby="h-dates">
@@ -432,7 +432,7 @@ footer{margin-top:72px;border-top:1.5px solid var(--line);padding:18px 0 110px;f
                 <div class="f-top"><span>VENUE 02</span><span>WED</span></div>
                 <div class="f-name">二重<br>國小</div>
                 <dl class="f-grid">
-                  <div><dt>時間</dt><dd>19:30–22:30</dd></div>
+                  <div><dt>時間</dt><dd>19:00–22:00</dd></div>
                   <div><dt>場地</dt><dd>4<span>面場</span></dd></div>
                   <div><dt>次數</dt><dd>12<span>次</span></dd></div>
                   <div><dt>季繳</dt><dd>3,360<span>元</span></dd></div>
@@ -480,7 +480,7 @@ footer{margin-top:72px;border-top:1.5px solid var(--line);padding:18px 0 110px;f
           <dl>
             <div><dt>場館</dt><dd id="dVenue"></dd></div>
             <div><dt>等級</dt><dd id="dLevel"></dd></div>
-            <div><dt>時間</dt><dd>每週三 19:30–22:30</dd></div>
+            <div><dt>時間</dt><dd id="dTime">每週三 19:30–22:30</dd></div>
             <div><dt>季繳</dt><dd>3,360 元</dd></div>
           </dl>
           <button type="button" class="again" id="againBtn">幫朋友再報一位</button>
@@ -499,8 +499,8 @@ footer{margin-top:72px;border-top:1.5px solid var(--line);padding:18px 0 110px;f
 const API = "https://script.google.com/macros/s/AKfycbxnjNIr35FujenpEWwYia8Evo6LTArJ6qRBjCm-G3YF9AOBBmiL_Z_rQam0fQQaZEityA/exec";
 
 const VENUES = {
-  senyu:   { name: "森域羽球館", other: "erchong" },
-  erchong: { name: "二重國小",   other: "senyu" }
+  senyu:   { name: "森域羽球館", other: "erchong", time: "19:30–22:30", courts: 3 },
+  erchong: { name: "二重國小",   other: "senyu",   time: "19:00–22:00", courts: 4 }
 };
 
 const body = document.body;
@@ -517,7 +517,8 @@ function setVenue(v, push){
   $("kVenue").textContent = name;
   $("vName").textContent = name;
   $("vNo").textContent = v === "senyu" ? "VENUE 01" : "VENUE 02";
-  $("vCourts").textContent = v === "senyu" ? "3" : "4";
+  $("vCourts").textContent = VENUES[v].courts;
+  $("vTime").textContent = VENUES[v].time;
   window.dispatchEvent(new CustomEvent("venue", { detail: v }));
   $("fVenue").textContent = name;
   $("ctaText").textContent = "報名 " + name;
@@ -613,6 +614,7 @@ form.addEventListener("submit", async (e) => {
     $("dName").textContent = name;
     $("dVenue").textContent = VENUES[current].name;
     $("dLevel").textContent = lv.value;
+    $("dTime").textContent = "每週三 " + VENUES[current].time;
     form.hidden = true; $("done").hidden = false;
     $("done").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
   } catch (err) {
