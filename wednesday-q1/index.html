@@ -211,7 +211,7 @@ h2{font-family:var(--serif);font-weight:900;font-size:clamp(30px,8.4vw,52px);lin
 .levels span{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;border:1px solid rgba(23,34,46,.3);border-radius:3px;padding:1px 8px 1px 6px}
 .levels i{width:10px;height:10px;border-radius:50%;display:inline-block}
 
-.formbox{margin-top:22px;border:1.5px solid var(--line);background:#fff}
+.formbox{margin-top:22px;border:1.5px solid var(--line);background:#FBF7EE}
 .formbar{
   display:flex;justify-content:space-between;align-items:center;gap:10px;
   padding:12px 14px;background:var(--acc);color:var(--paper);transition:background-color .4s;
@@ -222,12 +222,52 @@ h2{font-family:var(--serif);font-weight:900;font-size:clamp(30px,8.4vw,52px);lin
   background:none;border:1px solid rgba(242,235,221,.7);color:var(--paper);
   font:500 13px/1 var(--sans);padding:9px 12px;border-radius:999px;cursor:pointer;min-height:36px;white-space:nowrap;
 }
-.formbox iframe{display:block;width:100%;height:1100px;border:0;background:#fff}
-.placeholder{
-  margin:16px;border:2px dashed rgba(23,34,46,.35);padding:28px 18px;text-align:center;
-  font-size:14px;color:var(--mute);line-height:1.8;
+.fields{padding:20px 16px 22px;display:grid;gap:20px}
+.field{display:block;border:0;min-width:0}
+.lbl{display:block;font-size:13px;font-weight:700;letter-spacing:.12em;margin-bottom:8px}
+.field input[type=text],.field input[type=tel]{
+  width:100%;font:500 16px/1.4 var(--sans);color:var(--ink);
+  background:transparent;border:0;border-bottom:1.5px solid var(--line);border-radius:0;
+  padding:10px 2px;min-height:48px;-webkit-appearance:none;appearance:none;
 }
-.placeholder code{font-size:12.5px;background:var(--paper-2);padding:1px 5px;border-radius:3px;color:var(--ink)}
+.field input::placeholder{color:rgba(23,34,46,.35)}
+.field input:focus{outline:none;border-bottom-color:var(--acc);box-shadow:0 1.5px 0 var(--acc)}
+.field.bad input{border-bottom-color:var(--brick)}
+.lv{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.lv label{position:relative;cursor:pointer}
+.lv input{position:absolute;opacity:0;width:1px;height:1px}
+.lv span{
+  display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;
+  border:1.5px solid rgba(23,34,46,.3);border-radius:4px;font-weight:700;font-size:15px;
+  transition:border-color .2s, background-color .2s;
+}
+.lv i{width:12px;height:12px;border-radius:50%}
+.lv input:checked + span{border-color:var(--ink);background:var(--paper-2);box-shadow:inset 0 0 0 1px var(--ink)}
+.lv input:focus-visible + span{outline:2px solid var(--acc);outline-offset:2px}
+.field.bad .lv span{border-color:var(--brick)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.err{min-height:1.4em;font-size:14px;font-weight:500;color:var(--brick);margin:-6px 0 -8px}
+.submit{
+  width:100%;min-height:54px;border:0;border-radius:999px;cursor:pointer;
+  background:var(--ink);color:var(--paper);font:700 16px/1 var(--sans);letter-spacing:.08em;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:background-color .2s, transform .15s;
+}
+.submit:active{transform:scale(.98)}
+.submit[disabled]{opacity:.6;cursor:progress}
+.submit em{font-style:normal;color:var(--paper);background:var(--acc);border-radius:999px;padding:5px 10px;font-size:13px;transition:background-color .4s}
+.done{padding:26px 18px 24px}
+.done[hidden],.fields[hidden]{display:none}
+.done .stamp{
+  display:inline-block;font-family:var(--serif);font-weight:900;font-size:13px;letter-spacing:.2em;
+  color:var(--acc);border:2px solid var(--acc);padding:3px 10px;transform:rotate(-4deg);
+}
+.done h3{font-family:var(--serif);font-weight:900;font-size:30px;line-height:1.25;margin-top:14px}
+.done dl{margin-top:16px;border-top:1.5px solid var(--line)}
+.done dl div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(23,34,46,.2);font-size:15px}
+.done dt{color:var(--mute)}
+.done dd{font-weight:700}
+.again{margin-top:18px;background:none;border:1.5px solid var(--line);border-radius:999px;font:500 14px/1 var(--sans);padding:12px 18px;min-height:44px;cursor:pointer;color:var(--ink)}
 
 footer{margin-top:72px;border-top:1.5px solid var(--line);padding:18px 0 110px;font-size:12px;letter-spacing:.12em;color:var(--mute);display:flex;justify-content:space-between}
 
@@ -359,10 +399,9 @@ footer{margin-top:72px;border-top:1.5px solid var(--line);padding:18px 0 110px;f
     <div class="sec-head"><span class="sec-no">03 / 報名</span><h2 id="h-join">填表報名</h2></div>
     <div>
       <ol class="steps">
-        <li><span>確認場館。表單會自動帶入你選的那一館。</span></li>
-        <li><span>填 LINE 暱稱、手機和等級。
-          <span class="levels"><span><i style="background:#2F6FB3"></i>藍</span><span><i style="background:#E2B53A"></i>黃</span><span><i style="background:#C8402F"></i>紅</span><span><i style="background:#3E8A4F"></i>綠</span></span></span></li>
-        <li><span>按送出，完成報名。</span></li>
+        <li><span>確認上面的場館，要換館點表單右上角。</span></li>
+        <li><span>填 LINE 暱稱、手機，選你的等級。</span></li>
+        <li><span>按送出，看到「報名完成」就成功了。</span></li>
       </ol>
 
       <div class="formbox">
@@ -370,7 +409,41 @@ footer{margin-top:72px;border-top:1.5px solid var(--line);padding:18px 0 110px;f
           <span>報名場館　<b id="fVenue">森域羽球館</b></span>
           <button type="button" id="swapBtn">改報二重國小</button>
         </div>
-        <div id="formSlot"></div>
+
+        <form class="fields" id="regForm" novalidate>
+          <label class="field" id="fName">
+            <span class="lbl">LINE 暱稱</span>
+            <input type="text" name="name" maxlength="40" autocomplete="nickname" placeholder="跟群組裡的名字一樣" required>
+          </label>
+          <label class="field" id="fPhone">
+            <span class="lbl">手機</span>
+            <input type="tel" name="phone" inputmode="numeric" autocomplete="tel" maxlength="12" placeholder="0912345678" required>
+          </label>
+          <fieldset class="field" id="fLevel">
+            <legend class="lbl">等級</legend>
+            <div class="lv">
+              <label><input type="radio" name="level" value="藍"><span><i style="background:#2F6FB3"></i>藍</span></label>
+              <label><input type="radio" name="level" value="黃"><span><i style="background:#E2B53A"></i>黃</span></label>
+              <label><input type="radio" name="level" value="紅"><span><i style="background:#C8402F"></i>紅</span></label>
+              <label><input type="radio" name="level" value="綠"><span><i style="background:#3E8A4F"></i>綠</span></label>
+            </div>
+          </fieldset>
+          <div class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+          <p class="err" id="formErr" role="alert"></p>
+          <button class="submit" type="submit" id="submitBtn"><span id="submitText">送出報名</span><em id="subVenue">森域羽球館</em></button>
+        </form>
+
+        <div class="done" id="done" hidden>
+          <span class="stamp">報名完成</span>
+          <h3>水曜見，<span id="dName"></span></h3>
+          <dl>
+            <div><dt>場館</dt><dd id="dVenue"></dd></div>
+            <div><dt>等級</dt><dd id="dLevel"></dd></div>
+            <div><dt>時間</dt><dd>每週三 19:30–22:30</dd></div>
+            <div><dt>季繳</dt><dd>3,360 元</dd></div>
+          </dl>
+          <button type="button" class="again" id="againBtn">幫朋友再報一位</button>
+        </div>
       </div>
     </div>
   </section>
@@ -381,15 +454,8 @@ footer{margin-top:72px;border-top:1.5px solid var(--line);padding:18px 0 110px;f
 <a class="cta" id="cta" href="#join"><span id="ctaText">報名 森域羽球館</span><span class="go">填表 ↓</span></a>
 
 <script>
-/* ===== 設定區：建好 Google 表單後只要改這裡 =====
-   formUrl    ：表單「傳送 → 連結」的網址（https://docs.google.com/forms/d/e/xxxx/viewform）
-   venueEntry ：「報名場館」那題的 entry 編號（例：entry.123456789）
-                取得方式：表單右上 ⋮ → 取得預先填入的連結 → 隨便選一館 → 取得連結 → 網址裡 entry.xxxx 那段
-   場館選項文字必須和下面 VENUES 的 name 完全一樣，才能自動帶入。 */
-const CONFIG = {
-  formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSebpwdKPOY0w4z09H9DXXojvmuZeidTCEtBf4pRLJnIqLpgfw/viewform",
-  venueEntry: "entry.1777368495"
-};
+/* 報名資料送到 Apps Script，寫進「水曜 2027 Q1 季繳報名名單」 */
+const API = "https://script.google.com/macros/s/AKfycbxnjNIr35FujenpEWwYia8Evo6LTArJ6qRBjCm-G3YF9AOBBmiL_Z_rQam0fQQaZEityA/exec";
 
 const VENUES = {
   senyu:   { name: "森域羽球館", other: "erchong" },
@@ -400,29 +466,6 @@ const body = document.body;
 const $ = (id) => document.getElementById(id);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let current = "senyu";
-let iframe = null;
-
-function formSrc(v){
-  const base = CONFIG.formUrl.split("?")[0];
-  const p = new URLSearchParams({ embedded: "true", usp: "pp_url" });
-  if (CONFIG.venueEntry) p.set(CONFIG.venueEntry, VENUES[v].name);
-  return base + "?" + p.toString();
-}
-
-function renderForm(v){
-  const slot = $("formSlot");
-  if (!CONFIG.formUrl){
-    slot.innerHTML = '<div class="placeholder">報名表單準備中。<br>（管理者：在頁面原始碼的 <code>CONFIG.formUrl</code> 填入 Google 表單網址）</div>';
-    return;
-  }
-  if (!iframe){
-    iframe = document.createElement("iframe");
-    iframe.title = "水曜第一季季繳報名表單";
-    iframe.loading = "lazy";
-    slot.appendChild(iframe);
-  }
-  iframe.src = formSrc(v);
-}
 
 function setVenue(v, push){
   if (!VENUES[v]) return;
@@ -434,7 +477,7 @@ function setVenue(v, push){
   $("fVenue").textContent = name;
   $("ctaText").textContent = "報名 " + name;
   $("swapBtn").textContent = "改報" + VENUES[VENUES[v].other].name;
-  renderForm(v);
+  $("subVenue").textContent = name;
   if (push){
     const u = new URL(location.href);
     u.searchParams.set("v", v);
@@ -494,6 +537,48 @@ function endDrag(e){
 }
 stage.addEventListener("pointerup", endDrag);
 stage.addEventListener("pointercancel", () => { startX = null; resetTilt(); });
+
+
+/* ===== 自製報名表單 ===== */
+const form = $("regForm");
+const errEl = $("formErr");
+function mark(id, bad){ $(id).classList.toggle("bad", bad); }
+function fail(msg, id){ errEl.textContent = msg; if (id) mark(id, true); }
+form.addEventListener("input", (e) => {
+  const f = e.target.closest(".field"); if (f) f.classList.remove("bad");
+  errEl.textContent = "";
+});
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  ["fName","fPhone","fLevel"].forEach(id => mark(id, false));
+  const name = form.elements.namedItem("name").value.trim();
+  const phone = form.phone.value.replace(/[^0-9]/g, "");
+  const lv = form.querySelector("input[name=level]:checked");
+  if (!name) return fail("請填 LINE 暱稱", "fName");
+  if (!/^09[0-9]{8}$/.test(phone)) return fail("手機請填 09 開頭的 10 碼", "fPhone");
+  if (!lv) return fail("請選擇等級", "fLevel");
+  const btn = $("submitBtn");
+  btn.disabled = true; $("submitText").textContent = "送出中…";
+  try {
+    const r = await fetch(API, { method: "POST", body: JSON.stringify({
+      name, phone, level: lv.value, venue: VENUES[current].name, website: form.website.value
+    })});
+    const j = await r.json();
+    if (!j.ok) { fail(j.msg || "送出失敗，請再試一次", j.dup ? "fPhone" : null); return; }
+    $("dName").textContent = name;
+    $("dVenue").textContent = VENUES[current].name;
+    $("dLevel").textContent = lv.value;
+    form.hidden = true; $("done").hidden = false;
+    $("done").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+  } catch (err) {
+    fail("網路不穩，請再按一次送出");
+  } finally {
+    btn.disabled = false; $("submitText").textContent = "送出報名";
+  }
+});
+$("againBtn").addEventListener("click", () => {
+  form.reset(); form.hidden = false; $("done").hidden = true; form.elements.namedItem("name").focus();
+});
 
 /* ===== 手機底部報名鈕：看到表單就收起來 ===== */
 new IntersectionObserver(([en]) => $("cta").classList.toggle("hide", en.isIntersecting), { threshold: .05 })
