@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>水曜 2027 第一季 季繳報名｜曜日羽球團</title>
+<meta name="description" content="每週三 19:30–22:30，1–3 月共 12 次，季繳 3,360 元。森域羽球館／二重國小兩館任選。">
+<meta property="og:title" content="水曜 2027 第一季 季繳報名">
+<meta property="og:description" content="週三 19:30–22:30・12 次・3,360 元・森域羽球館／二重國小">
+<meta name="theme-color" content="#F2EBDD">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2EBDD;
+  --paper-2:#E8DEC9;
+  --ink:#17222E;
+  --mute:#5E6670;
+  --line:#17222E;
+  --forest:#2E5B3E;
+  --brick:#B9502A;
+  --acc:var(--forest);
+  --serif:"Noto Serif TC","Songti TC",serif;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --num:"Fraunces",Georgia,serif;
+  --w:min(330px, 84vw);
+  --h:calc(var(--w) * 1.36);
+  --t:14px;
+}
+body[data-venue="erchong"]{ --acc:var(--brick); }
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.7;
+  overflow-x:hidden;
+  transition:background-color .4s;
+}
+a{color:inherit}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* ---------- top bar ---------- */
+.bar{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 20px;border-bottom:1.5px solid var(--line);
+  font-size:13px;letter-spacing:.08em;font-weight:500;
+}
+.bar b{font-family:var(--serif);font-weight:900;letter-spacing:.12em;font-size:15px}
+
+/* ---------- hero ---------- */
+.hero{padding:28px 0 0;position:relative}
+.kicker{font-size:13px;letter-spacing:.16em;color:var(--mute);font-weight:500}
+.kicker em{font-style:normal;color:var(--acc);transition:color .4s}
+h1{
+  font-family:var(--serif);font-weight:900;
+  font-size:clamp(116px, 38vw, 260px);
+  line-height:.92;letter-spacing:-.02em;
+  margin:6px 0 0 -6px;
+}
+h1 small{
+  display:block;font-size:clamp(20px,5.6vw,30px);line-height:1.3;
+  letter-spacing:.12em;margin:14px 0 0 6px;font-weight:700;
+}
+.lede{max-width:30em;margin-top:16px;font-size:16px}
+.lede strong{font-weight:700;border-bottom:2px solid var(--acc);transition:border-color .4s}
+
+/* ---------- 3D venue card ---------- */
+.stage{
+  margin:36px auto 0;
+  width:var(--w);height:var(--h);
+  perspective:1100px;
+  touch-action:pan-y;
+  cursor:grab;
+  user-select:none;-webkit-user-select:none;
+}
+.stage:active{cursor:grabbing}
+.tilt,.flip{width:100%;height:100%;position:relative;transform-style:preserve-3d}
+.tilt{
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  transition:transform .5s cubic-bezier(.2,.8,.2,1);
+}
+.tilt.live{transition:transform .08s linear}
+.flip{transition:transform .85s cubic-bezier(.65,0,.25,1)}
+body[data-venue="erchong"] .flip{transform:rotateY(180deg)}
+
+.face,.edge{position:absolute;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face{
+  inset:0;border-radius:6px;overflow:hidden;
+  color:var(--paper);
+  padding:22px 22px 18px;
+  display:flex;flex-direction:column;
+  transform:translateZ(calc(var(--t) / 2));
+}
+.face.back{transform:rotateY(180deg) translateZ(calc(var(--t) / 2))}
+.face.front{background:var(--forest)}
+.face.back{background:var(--brick)}
+.edge{background:#0f171f}
+.edge.l,.edge.r{width:var(--t);height:100%;top:0;left:calc(50% - var(--t) / 2)}
+.edge.r{transform:rotateY(90deg) translateZ(calc(var(--w) / 2))}
+.edge.l{transform:rotateY(-90deg) translateZ(calc(var(--w) / 2))}
+.edge.t,.edge.b{height:var(--t);width:100%;left:0;top:calc(50% - var(--t) / 2)}
+.edge.t{transform:rotateX(90deg) translateZ(calc(var(--h) / 2))}
+.edge.b{transform:rotateX(-90deg) translateZ(calc(var(--h) / 2))}
+.edge.r,.edge.l{background:linear-gradient(90deg,#2E5B3E 0 48%,#B9502A 52% 100%)}
+
+/* court lines drawn behind the text */
+.court{position:absolute;inset:0;opacity:.11;pointer-events:none}
+.glare{
+  position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at var(--gx,30%) var(--gy,20%), rgba(255,255,255,.22), transparent 55%);
+  mix-blend-mode:soft-light;
+}
+.f-top{display:flex;justify-content:space-between;font-family:var(--num);font-size:13px;letter-spacing:.14em;position:relative}
+.f-name{
+  font-family:var(--serif);font-weight:900;
+  font-size:calc(var(--w) * .2);line-height:1.04;letter-spacing:.02em;
+  margin-top:auto;position:relative;
+}
+.f-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:0;
+  margin-top:18px;position:relative;
+  border-top:1px solid rgba(242,235,221,.5);
+}
+.f-grid div{padding:9px 0;border-bottom:1px solid rgba(242,235,221,.5)}
+.f-grid div:nth-child(odd){padding-right:10px;border-right:1px solid rgba(242,235,221,.5)}
+.f-grid div:nth-child(even){padding-left:12px}
+.f-grid dt{font-size:11px;letter-spacing:.16em;opacity:.75}
+.f-grid dd{font-family:var(--num);font-weight:700;font-size:20px;line-height:1.3}
+.f-grid dd span{font-family:var(--sans);font-size:13px;font-weight:500;margin-left:2px}
+.f-foot{
+  margin-top:14px;display:flex;justify-content:space-between;align-items:center;
+  font-size:12px;letter-spacing:.14em;position:relative;
+}
+.f-foot i{font-style:normal;font-family:var(--num);font-size:12px}
+
+.hint{text-align:center;font-size:12px;color:var(--mute);margin-top:14px;letter-spacing:.08em}
+
+/* ---------- switch ---------- */
+.switch{
+  position:relative;display:grid;grid-template-columns:1fr 1fr;
+  width:var(--w);margin:18px auto 0;
+  border:1.5px solid var(--line);border-radius:999px;padding:4px;
+}
+.switch .pill{
+  position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);
+  border-radius:999px;background:var(--acc);
+  transition:transform .45s cubic-bezier(.65,0,.25,1), background-color .4s;
+}
+body[data-venue="erchong"] .switch .pill{transform:translateX(100%)}
+.switch button{
+  position:relative;z-index:1;border:0;background:none;
+  font:700 15px/1 var(--sans);letter-spacing:.06em;color:var(--ink);
+  min-height:46px;border-radius:999px;cursor:pointer;
+  transition:color .3s;
+}
+.switch button[aria-pressed="true"]{color:var(--paper)}
+.switch button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* ---------- section scaffolding ---------- */
+.sec{border-top:1.5px solid var(--line);margin-top:64px;padding-top:18px}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.sec-no{font-family:var(--num);font-size:13px;letter-spacing:.14em;color:var(--mute)}
+h2{font-family:var(--serif);font-weight:900;font-size:clamp(30px,8.4vw,52px);line-height:1.15;letter-spacing:.04em;margin-top:6px}
+
+/* ---------- dates ---------- */
+.months{list-style:none;margin-top:22px}
+.month{
+  display:grid;grid-template-columns:64px 1fr;align-items:start;
+  padding:14px 0;border-bottom:1px solid rgba(23,34,46,.25);
+}
+.month:last-child{border-bottom:0}
+.m-label{font-family:var(--num);line-height:1}
+.m-label b{display:block;font-size:30px;font-weight:700}
+.m-label span{font-size:11px;letter-spacing:.2em;color:var(--mute)}
+.days{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;padding-top:2px}
+.days li{font-family:var(--num);font-weight:500;font-size:clamp(30px,9vw,44px);line-height:1.05;position:relative}
+.days li.off{color:rgba(23,34,46,.35)}
+.days li.off::after{
+  content:"";position:absolute;left:-4px;right:-4px;top:52%;height:2.5px;background:var(--brick);transform:rotate(-12deg);
+}
+.days li.off small{
+  position:absolute;left:50%;top:-10px;transform:translateX(-50%) rotate(-6deg);
+  font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.1em;
+  color:var(--brick);border:1.5px solid var(--brick);padding:0 4px;border-radius:2px;white-space:nowrap;background:var(--paper);
+}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+
+/* ---------- fee ---------- */
+.fee{
+  display:grid;grid-template-columns:auto auto 1fr;gap:4px 10px;align-items:end;
+  margin-top:18px;font-family:var(--num);
+}
+.fee .n{font-weight:700;font-size:clamp(52px,16vw,120px);line-height:.9;letter-spacing:-.02em}
+.fee .op{font-size:clamp(28px,8vw,56px);color:var(--mute);line-height:1;padding-bottom:6px}
+.fee .cap{font-family:var(--sans);font-size:12px;letter-spacing:.14em;color:var(--mute);grid-column:span 1}
+.fee .total{grid-column:1 / -1;display:flex;align-items:flex-end;gap:10px;border-top:1.5px solid var(--line);margin-top:10px;padding-top:10px}
+.fee .total .n{font-size:clamp(76px,25vw,190px);color:var(--acc);transition:color .4s}
+.fee .total .unit{font-family:var(--serif);font-weight:900;font-size:clamp(22px,6vw,36px);padding-bottom:.35em}
+.fee-row{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.fee-row > div{display:flex;flex-direction:column}
+
+/* ---------- join ---------- */
+.steps{list-style:none;counter-reset:s;margin-top:18px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;padding:8px 0;font-size:15px}
+.steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--num);font-weight:700;color:var(--acc);transition:color .4s}
+.levels{display:flex;gap:8px;margin-top:4px;flex-wrap:wrap}
+.levels span{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;border:1px solid rgba(23,34,46,.3);border-radius:3px;padding:1px 8px 1px 6px}
+.levels i{width:10px;height:10px;border-radius:50%;display:inline-block}
+
+.formbox{margin-top:22px;border:1.5px solid var(--line);background:#fff}
+.formbar{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:12px 14px;background:var(--acc);color:var(--paper);transition:background-color .4s;
+  font-size:14px;letter-spacing:.06em;
+}
+.formbar b{font-family:var(--serif);font-weight:900;font-size:17px;letter-spacing:.08em}
+.formbar button{
+  background:none;border:1px solid rgba(242,235,221,.7);color:var(--paper);
+  font:500 13px/1 var(--sans);padding:9px 12px;border-radius:999px;cursor:pointer;min-height:36px;white-space:nowrap;
+}
+.formbox iframe{display:block;width:100%;height:1100px;border:0;background:#fff}
+.placeholder{
+  margin:16px;border:2px dashed rgba(23,34,46,.35);padding:28px 18px;text-align:center;
+  font-size:14px;color:var(--mute);line-height:1.8;
+}
+.placeholder code{font-size:12.5px;background:var(--paper-2);padding:1px 5px;border-radius:3px;color:var(--ink)}
+
+footer{margin-top:72px;border-top:1.5px solid var(--line);padding:18px 0 110px;font-size:12px;letter-spacing:.12em;color:var(--mute);display:flex;justify-content:space-between}
+
+/* ---------- sticky CTA (mobile) ---------- */
+.cta{
+  position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));
+  display:flex;justify-content:space-between;align-items:center;
+  background:var(--ink);color:var(--paper);text-decoration:none;
+  padding:0 8px 0 18px;min-height:56px;border-radius:999px;
+  font-weight:700;letter-spacing:.06em;font-size:15px;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1), opacity .35s;
+  z-index:20;
+}
+.cta .go{background:var(--acc);border-radius:999px;padding:10px 16px;font-size:14px;transition:background-color .4s}
+.cta.hide{transform:translateY(140%);opacity:0;pointer-events:none}
+
+/* ---------- desktop ---------- */
+@media (min-width:900px){
+  :root{--w:360px}
+  .bar{padding:16px 40px}
+  .wrap{padding:0 40px}
+  .hero-grid h1{margin-top:22px}
+  .hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center;padding-top:10px}
+  .stage{margin-top:10px}
+  .sec{display:grid;grid-template-columns:280px 1fr;gap:40px;margin-top:96px;padding-top:24px}
+  .sec-head{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0;align-self:start;position:sticky;top:24px}
+  .cta{display:none}
+  footer{padding-bottom:28px}
+  .days li{font-size:52px}
+  .month{grid-template-columns:96px 1fr;padding:18px 0}
+}
+@media (hover:hover){
+  .switch button:hover{color:var(--acc)}
+  .switch button[aria-pressed="true"]:hover{color:var(--paper)}
+}
+@media (prefers-reduced-motion:reduce){
+  .tilt,.flip,.switch .pill,.cta{transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body data-venue="senyu">
+
+<div class="bar"><b>曜日羽球團</b><span>2027 · Q1 季繳</span></div>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <p class="kicker">每週三・<em id="kVenue">森域羽球館</em></p>
+        <h1>水曜<small>第一季 季繳報名</small></h1>
+        <p class="lede">1 月到 3 月，每週三晚上 <strong>19:30–22:30</strong>，一次打滿 3 小時，整季 <strong>12 次</strong>。兩個場館時間、費用都一樣，選一館報名。</p>
+      </div>
+
+      <div>
+        <div class="stage" id="stage" aria-hidden="true">
+          <div class="tilt" id="tilt">
+            <div class="flip">
+              <div class="edge l"></div><div class="edge r"></div><div class="edge t"></div><div class="edge b"></div>
+
+              <article class="face front">
+                <svg class="court" viewBox="0 0 61 134" preserveAspectRatio="none"><g fill="none" stroke="#F2EBDD" stroke-width=".6"><rect x="2" y="2" width="57" height="130"/><line x1="6.2" y1="2" x2="6.2" y2="132"/><line x1="54.8" y1="2" x2="54.8" y2="132"/><line x1="2" y1="67" x2="59" y2="67" stroke-width="1.2"/><line x1="2" y1="47.2" x2="59" y2="47.2"/><line x1="2" y1="86.8" x2="59" y2="86.8"/><line x1="2" y1="9.6" x2="59" y2="9.6"/><line x1="2" y1="124.4" x2="59" y2="124.4"/><line x1="30.5" y1="2" x2="30.5" y2="47.2"/><line x1="30.5" y1="86.8" x2="30.5" y2="132"/></g></svg>
+                <div class="glare"></div>
+                <div class="f-top"><span>VENUE 01</span><span>WED</span></div>
+                <div class="f-name">森域<br>羽球館</div>
+                <dl class="f-grid">
+                  <div><dt>時間</dt><dd>19:30–22:30</dd></div>
+                  <div><dt>場地</dt><dd>3<span>面場</span></dd></div>
+                  <div><dt>次數</dt><dd>12<span>次</span></dd></div>
+                  <div><dt>季繳</dt><dd>3,360<span>元</span></dd></div>
+                </dl>
+                <div class="f-foot"><span>水曜森域</span><i>2027 · Q1</i></div>
+              </article>
+
+              <article class="face back">
+                <svg class="court" viewBox="0 0 61 134" preserveAspectRatio="none"><g fill="none" stroke="#F2EBDD" stroke-width=".6"><rect x="2" y="2" width="57" height="130"/><line x1="6.2" y1="2" x2="6.2" y2="132"/><line x1="54.8" y1="2" x2="54.8" y2="132"/><line x1="2" y1="67" x2="59" y2="67" stroke-width="1.2"/><line x1="2" y1="47.2" x2="59" y2="47.2"/><line x1="2" y1="86.8" x2="59" y2="86.8"/><line x1="2" y1="9.6" x2="59" y2="9.6"/><line x1="2" y1="124.4" x2="59" y2="124.4"/><line x1="30.5" y1="2" x2="30.5" y2="47.2"/><line x1="30.5" y1="86.8" x2="30.5" y2="132"/></g></svg>
+                <div class="glare"></div>
+                <div class="f-top"><span>VENUE 02</span><span>WED</span></div>
+                <div class="f-name">二重<br>國小</div>
+                <dl class="f-grid">
+                  <div><dt>時間</dt><dd>19:30–22:30</dd></div>
+                  <div><dt>場地</dt><dd>3<span>面場</span></dd></div>
+                  <div><dt>次數</dt><dd>12<span>次</span></dd></div>
+                  <div><dt>季繳</dt><dd>3,360<span>元</span></dd></div>
+                </dl>
+                <div class="f-foot"><span>水曜二重</span><i>2027 · Q1</i></div>
+              </article>
+            </div>
+          </div>
+        </div>
+        <p class="hint">左右滑動卡片，或點下面切換場館</p>
+        <div class="switch" role="group" aria-label="選擇場館">
+          <span class="pill"></span>
+          <button type="button" data-v="senyu" aria-pressed="true">森域羽球館</button>
+          <button type="button" data-v="erchong" aria-pressed="false">二重國小</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-dates">
+    <div class="sec-head"><span class="sec-no">01 / 日期</span><h2 id="h-dates">12 個週三</h2></div>
+    <div>
+      <ol class="months">
+        <li class="month"><div class="m-label"><b>01</b><span>JAN</span></div>
+          <ul class="days"><li>6</li><li>13</li><li>20</li><li>27</li></ul></li>
+        <li class="month"><div class="m-label"><b>02</b><span>FEB</span></div>
+          <ul class="days"><li>3</li><li class="off" aria-label="2 月 10 日春節連假停打">10<small>春節</small></li><li>17</li><li>24</li></ul></li>
+        <li class="month"><div class="m-label"><b>03</b><span>MAR</span></div>
+          <ul class="days"><li>3</li><li>10</li><li>17</li><li>24</li><li>31</li></ul></li>
+      </ol>
+      <p class="note">2/10（三）遇到春節連假，暫定停打一次，不算在 12 次裡。</p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-fee">
+    <div class="sec-head"><span class="sec-no">02 / 費用</span><h2 id="h-fee">一次 280</h2></div>
+    <div class="fee">
+      <div class="fee-row" style="grid-column:1/-1">
+        <div><span class="n">280</span><span class="cap">每次 3 小時</span></div>
+        <span class="op">×</span>
+        <div><span class="n">12</span><span class="cap">整季次數</span></div>
+        <span class="op">=</span>
+      </div>
+      <div class="total"><span class="n">3,360</span><span class="unit">元</span></div>
+    </div>
+  </section>
+
+  <section class="sec" id="join" aria-labelledby="h-join">
+    <div class="sec-head"><span class="sec-no">03 / 報名</span><h2 id="h-join">填表報名</h2></div>
+    <div>
+      <ol class="steps">
+        <li><span>確認場館。表單會自動帶入你選的那一館。</span></li>
+        <li><span>填 LINE 暱稱、手機和等級。
+          <span class="levels"><span><i style="background:#2F6FB3"></i>藍</span><span><i style="background:#E2B53A"></i>黃</span><span><i style="background:#C8402F"></i>紅</span><span><i style="background:#3E8A4F"></i>綠</span></span></span></li>
+        <li><span>按送出，完成報名。</span></li>
+      </ol>
+
+      <div class="formbox">
+        <div class="formbar">
+          <span>報名場館　<b id="fVenue">森域羽球館</b></span>
+          <button type="button" id="swapBtn">改報二重國小</button>
+        </div>
+        <div id="formSlot"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer><span>曜日羽球團・水曜</span><span>2027 Q1</span></footer>
+</main>
+
+<a class="cta" id="cta" href="#join"><span id="ctaText">報名 森域羽球館</span><span class="go">填表 ↓</span></a>
+
+<script>
+/* ===== 設定區：建好 Google 表單後只要改這裡 =====
+   formUrl    ：表單「傳送 → 連結」的網址（https://docs.google.com/forms/d/e/xxxx/viewform）
+   venueEntry ：「報名場館」那題的 entry 編號（例：entry.123456789）
+                取得方式：表單右上 ⋮ → 取得預先填入的連結 → 隨便選一館 → 取得連結 → 網址裡 entry.xxxx 那段
+   場館選項文字必須和下面 VENUES 的 name 完全一樣，才能自動帶入。 */
+const CONFIG = {
+  formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSebpwdKPOY0w4z09H9DXXojvmuZeidTCEtBf4pRLJnIqLpgfw/viewform",
+  venueEntry: "entry.1777368495"
+};
+
+const VENUES = {
+  senyu:   { name: "森域羽球館", other: "erchong" },
+  erchong: { name: "二重國小",   other: "senyu" }
+};
+
+const body = document.body;
+const $ = (id) => document.getElementById(id);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let current = "senyu";
+let iframe = null;
+
+function formSrc(v){
+  const base = CONFIG.formUrl.split("?")[0];
+  const p = new URLSearchParams({ embedded: "true", usp: "pp_url" });
+  if (CONFIG.venueEntry) p.set(CONFIG.venueEntry, VENUES[v].name);
+  return base + "?" + p.toString();
+}
+
+function renderForm(v){
+  const slot = $("formSlot");
+  if (!CONFIG.formUrl){
+    slot.innerHTML = '<div class="placeholder">報名表單準備中。<br>（管理者：在頁面原始碼的 <code>CONFIG.formUrl</code> 填入 Google 表單網址）</div>';
+    return;
+  }
+  if (!iframe){
+    iframe = document.createElement("iframe");
+    iframe.title = "水曜第一季季繳報名表單";
+    iframe.loading = "lazy";
+    slot.appendChild(iframe);
+  }
+  iframe.src = formSrc(v);
+}
+
+function setVenue(v, push){
+  if (!VENUES[v]) return;
+  current = v;
+  body.dataset.venue = v;
+  const name = VENUES[v].name;
+  document.querySelectorAll(".switch button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === v)));
+  $("kVenue").textContent = name;
+  $("fVenue").textContent = name;
+  $("ctaText").textContent = "報名 " + name;
+  $("swapBtn").textContent = "改報" + VENUES[VENUES[v].other].name;
+  renderForm(v);
+  if (push){
+    const u = new URL(location.href);
+    u.searchParams.set("v", v);
+    history.replaceState(null, "", u);
+  }
+}
+
+document.querySelectorAll(".switch button").forEach(b => b.addEventListener("click", () => setVenue(b.dataset.v, true)));
+$("swapBtn").addEventListener("click", () => setVenue(VENUES[current].other, true));
+
+/* ===== 3D 傾斜與滑動翻面 ===== */
+const stage = $("stage"), tilt = $("tilt");
+let startX = null, moved = false;
+
+function applyTilt(e){
+  const r = stage.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width - .5;
+  const y = (e.clientY - r.top) / r.height - .5;
+  tilt.style.setProperty("--ry", (x * 18).toFixed(2) + "deg");
+  tilt.style.setProperty("--rx", (-y * 14).toFixed(2) + "deg");
+  const flipped = current === "erchong";
+  document.querySelectorAll(".glare").forEach(g => {
+    g.style.setProperty("--gx", ((flipped ? -x : x) * 100 + 50) + "%");
+    g.style.setProperty("--gy", (y * 100 + 50) + "%");
+  });
+}
+function resetTilt(){
+  tilt.classList.remove("live");
+  tilt.style.setProperty("--ry", "0deg");
+  tilt.style.setProperty("--rx", "0deg");
+}
+
+if (!reduce){
+  stage.addEventListener("pointermove", (e) => {
+    if (e.pointerType === "mouse"){ tilt.classList.add("live"); applyTilt(e); }
+  });
+  stage.addEventListener("pointerleave", resetTilt);
+}
+
+stage.addEventListener("pointerdown", (e) => { startX = e.clientX; moved = false; });
+stage.addEventListener("pointermove", (e) => {
+  if (startX === null || e.pointerType === "mouse") return;
+  const dx = e.clientX - startX;
+  if (!reduce){
+    tilt.classList.add("live");
+    tilt.style.setProperty("--ry", Math.max(-35, Math.min(35, dx * .35)) + "deg");
+  }
+  if (Math.abs(dx) > 8) moved = true;
+});
+function endDrag(e){
+  if (startX === null) return;
+  const dx = e.clientX - startX;
+  startX = null;
+  resetTilt();
+  // 滑超過 40px 或單純點一下，都翻到另一館
+  if (Math.abs(dx) > 40 || Math.abs(dx) < 8) setVenue(VENUES[current].other, true);
+}
+stage.addEventListener("pointerup", endDrag);
+stage.addEventListener("pointercancel", () => { startX = null; resetTilt(); });
+
+/* ===== 手機底部報名鈕：看到表單就收起來 ===== */
+new IntersectionObserver(([en]) => $("cta").classList.toggle("hide", en.isIntersecting), { threshold: .05 })
+  .observe($("join"));
+
+/* ===== 網址帶 ?v=erchong 可直接開二重 ===== */
+const qv = new URLSearchParams(location.search).get("v");
+setVenue(VENUES[qv] ? qv : "senyu", false);
+</script>
+</body>
+</html>
