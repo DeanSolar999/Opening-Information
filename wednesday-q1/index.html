@@ -352,7 +352,7 @@ footer{margin-top:72px;border-top:1.5px solid var(--line);padding:18px 0 110px;f
     <h1>水曜<small>第一季 季繳報名</small></h1>
   </div>
   <div class="hero-bottom wrap">
-    <div class="vlabel"><span class="vno" id="vNo">VENUE 01</span><b id="vName">森域羽球館</b><span>3 面場・19:30–22:30</span></div>
+    <div class="vlabel"><span class="vno" id="vNo">VENUE 01</span><b id="vName">森域羽球館</b><span><span id="vCourts">3</span> 面場・19:30–22:30</span></div>
     <div class="switch" role="group" aria-label="選擇場館">
       <span class="pill"></span>
       <button type="button" data-v="senyu" aria-pressed="true">森域羽球館</button>
@@ -431,7 +431,7 @@ footer{margin-top:72px;border-top:1.5px solid var(--line);padding:18px 0 110px;f
                 <div class="f-name">二重<br>國小</div>
                 <dl class="f-grid">
                   <div><dt>時間</dt><dd>19:30–22:30</dd></div>
-                  <div><dt>場地</dt><dd>3<span>面場</span></dd></div>
+                  <div><dt>場地</dt><dd>4<span>面場</span></dd></div>
                   <div><dt>次數</dt><dd>12<span>次</span></dd></div>
                   <div><dt>季繳</dt><dd>3,360<span>元</span></dd></div>
                 </dl>
@@ -515,6 +515,7 @@ function setVenue(v, push){
   $("kVenue").textContent = name;
   $("vName").textContent = name;
   $("vNo").textContent = v === "senyu" ? "VENUE 01" : "VENUE 02";
+  $("vCourts").textContent = v === "senyu" ? "3" : "4";
   window.dispatchEvent(new CustomEvent("venue", { detail: v }));
   $("fVenue").textContent = name;
   $("ctaText").textContent = "報名 " + name;
@@ -641,7 +642,7 @@ setVenue(VENUES[qv] ? qv : "senyu", false);
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
 <script type="module">
 /* ===== 3D 球場主視覺（Three.js）=====
-   兩館各 3 面場，切換場館時鏡頭飛過去；羽球在中間那面場來回。
+   森域 3 面場、二重 4 面場，切換場館時鏡頭飛過去；羽球在其中一面場來回。
    載入失敗時保留平面球場示意圖。 */
 import * as THREE from "three";
 
@@ -651,7 +652,9 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const COL = { paper: 0xF2EBDD, floor: 0xE4D9C2, mat: 0xD8CBB0, ink: 0x17222E, line: 0xF6F1E6, senyu: 0x2E5B3E, erchong: 0xB9502A };
 const VX = { senyu: 0, erchong: 72 };           // 兩館在世界座標的位置
-const COURT_X = [-8.4, 0, 8.4];                   // 每館 3 面場
+const COURT_X = { senyu: [-8.4, 0, 8.4], erchong: [-12.6, -4.2, 4.2, 12.6] }; // 森域 3 面、二重 4 面
+const RALLY_X = { senyu: 0, erchong: 4.2 };       // 羽球在哪一面場來回
+const ZOOM = { senyu: 1, erchong: 1.22 };          // 二重比較寬，鏡頭拉遠一點
 
 let renderer;
 try {
@@ -721,8 +724,8 @@ function floorLabel(text, no) {
 const venues = {};
 for (const [key, x] of Object.entries(VX)) {
   const grp = new THREE.Group(); grp.position.x = x;
-  grp.add(flat(30, 21, lambert(COL.mat), 0.03));
-  COURT_X.forEach(cx => { const c = court(COL[key]); c.position.x = cx; grp.add(c); });
+  grp.add(flat(COURT_X[key].length * 8.4 + 5, 21, lambert(COL.mat), 0.03));
+  COURT_X[key].forEach(cx => { const c = court(COL[key]); c.position.x = cx; grp.add(c); });
   scene.add(grp);
   venues[key] = grp;
 }
@@ -750,10 +753,9 @@ let venue = document.body.dataset.venue === "erchong" ? "erchong" : "senyu";
 let shot = null, side = 1;
 const UP = new THREE.Vector3(0, 1, 0);
 function nextShot(now) {
-  const base = VX[venue];
+  const base = VX[venue] + RALLY_X[venue];
   const kind = Math.random();
   const from = shot ? shot.to.clone() : new THREE.Vector3(base + 0.6, 2.2, -5.2 * side);
-  from.x = base + (from.x - Math.round(from.x / 72) * 72);
   side *= -1;
   const toZ = kind < 0.2 ? 2.6 * side : 5.4 * side;
   const to = new THREE.Vector3(base + (Math.random() * 3.6 - 1.8), kind < 0.2 ? 1.0 : 2.3, toZ);
@@ -781,7 +783,7 @@ function updateShuttle(now) {
 }
 
 /* 鏡頭：館與館之間用弧線飛過去，拖曳可以轉視角 */
-const cam = { x: VX[venue], from: VX[venue], to: VX[venue], t0: 0, dur: 1800, az: 0, azTarget: 0, drag: 0 };
+const cam = { zoom: ZOOM[venue], x: VX[venue], from: VX[venue], to: VX[venue], t0: 0, dur: 1800, az: 0, azTarget: 0, drag: 0 };
 const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 let W = 1, H = 1;
 function placeCamera(now) {
@@ -794,7 +796,8 @@ function placeCamera(now) {
   const lift = cam.from !== cam.to ? Math.sin(Math.PI * p) : 0;
   cam.az += (cam.azTarget + cam.drag - cam.az) * 0.08;
   const aspect = W / H;
-  const d = (aspect < 1 ? 54 / Math.pow(aspect, 0.75) : 58) + lift * 14;
+  cam.zoom += (ZOOM[venue] - cam.zoom) * 0.05;
+  const d = (aspect < 1 ? 54 / Math.pow(aspect, 0.75) : 58) * cam.zoom + lift * 14;
   scene.fog.near = d * 1.05; scene.fog.far = d * 2.4;
   const el = (aspect < 1 ? 0.7 : 0.62) + lift * 0.22;
   const az = (aspect < 1 ? 0.95 : 0.55) + cam.az;
@@ -839,7 +842,7 @@ function loop(now) {
   raf = 0;
   if (!visible || document.hidden) return;
   if (!reduce) updateShuttle(now);
-  else { shuttle.position.x = VX[venue] + 0.5; shadow.position.x = VX[venue] + 0.5; }
+  else { shuttle.position.x = VX[venue] + RALLY_X[venue] + 0.5; shadow.position.x = shuttle.position.x; }
   placeCamera(now);
   renderer.render(scene, camera);
   if (frames < 90) { frames++; if (now - last > 34) slow++; if (frames === 90 && slow > 45) renderer.setPixelRatio(1); }
@@ -851,8 +854,8 @@ new IntersectionObserver(([en]) => { visible = en.isIntersecting; kick(); }).obs
 document.addEventListener("visibilitychange", kick);
 
 if (reduce) { // 不動的版本：羽球停在網上方
-  shuttle.position.set(VX[venue] + 0.5, 3.2, 0); shuttle.rotation.z = 2.2;
-  shadow.position.set(VX[venue] + 0.5, 0.1, 0);
+  shuttle.position.set(VX[venue] + RALLY_X[venue] + 0.5, 3.2, 0); shuttle.rotation.z = 2.2;
+  shadow.position.set(VX[venue] + RALLY_X[venue] + 0.5, 0.1, 0);
 }
 placeCamera(performance.now());
 renderer.render(scene, camera);
