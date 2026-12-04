@@ -402,7 +402,7 @@ footer{margin-top:72px;border-top:1.5px solid var(--line);padding:18px 0 110px;f
     <div>
       <ol class="steps">
         <li><span>確認下面票卡的場館，要換館就滑動票卡，或點表單右上角。</span></li>
-        <li><span>填 LINE 暱稱、手機，選你的等級。</span></li>
+        <li><span>填 LINE 暱稱、LINE ID、手機，選你的等級。</span></li>
         <li><span>按送出，看到「報名完成」就成功了。</span></li>
       </ol>
 
@@ -455,6 +455,10 @@ footer{margin-top:72px;border-top:1.5px solid var(--line);padding:18px 0 110px;f
           <label class="field" id="fName">
             <span class="lbl">LINE 暱稱</span>
             <input type="text" name="name" maxlength="40" autocomplete="nickname" placeholder="跟群組裡的名字一樣" required>
+          </label>
+          <label class="field" id="fLine">
+            <span class="lbl">LINE ID</span>
+            <input type="text" name="lineId" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="在 LINE「設定 → 個人檔案」可以看到">
           </label>
           <label class="field" id="fPhone">
             <span class="lbl">手機</span>
@@ -596,18 +600,20 @@ form.addEventListener("input", (e) => {
 });
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
-  ["fName","fPhone","fLevel"].forEach(id => mark(id, false));
+  ["fName","fLine","fPhone","fLevel"].forEach(id => mark(id, false));
   const name = form.elements.namedItem("name").value.trim();
+  const lineId = form.lineId.value.trim().replace(/^@/, "");
   const phone = form.phone.value.replace(/[^0-9]/g, "");
   const lv = form.querySelector("input[name=level]:checked");
   if (!name) return fail("請填 LINE 暱稱", "fName");
+  if (!lineId) return fail("請填 LINE ID", "fLine");
   if (!/^09[0-9]{8}$/.test(phone)) return fail("手機請填 09 開頭的 10 碼", "fPhone");
   if (!lv) return fail("請選擇等級", "fLevel");
   const btn = $("submitBtn");
   btn.disabled = true; $("submitText").textContent = "送出中…";
   try {
     const r = await fetch(API, { method: "POST", body: JSON.stringify({
-      name, phone, level: lv.value, venue: VENUES[current].name, website: form.website.value
+      name, lineId, phone, level: lv.value, venue: VENUES[current].name, website: form.website.value
     })});
     const j = await r.json();
     if (!j.ok) { fail(j.msg || "送出失敗，請再試一次", j.dup ? "fPhone" : null); return; }
