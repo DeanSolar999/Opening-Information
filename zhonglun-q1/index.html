@@ -3,7 +3,7 @@
 <head>
 <script>matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("m-enter")</script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>水曜中崙｜2027 第一季季繳招募｜曜日羽球團</title>
 <meta name="description" content="每週三 19:00–21:00，中崙高中 5 樓四面場。南京三民站 2 號出口走路不到 5 分鐘。首季季繳 NT$1,944。">
 <meta name="page-type" content="place">
@@ -186,6 +186,30 @@ h1{font:900 clamp(52px,17vw,140px)/1 var(--cjk);margin:18px 0 6px;letter-spacing
 .after{margin-top:22px;font-size:15px;color:var(--muted)}
 .after a{color:#006f4b;font-weight:700}
 
+.cat{margin:10px 0 0;font-weight:700;font-size:15px;color:#fff;display:inline-block;background:var(--line);padding:3px 10px;border-radius:3px;align-self:flex-start}
+.nw{white-space:nowrap}
+.save{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.save li{background:#fff;color:#004d34;font-weight:700;font-size:14px;padding:5px 10px;border-radius:3px}
+.save b{font-size:16px}
+.faq{padding:clamp(56px,9vw,96px) 0;background:var(--surface)}
+.faq-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,64px)}
+.faq dl{margin:0}
+.faq dt{font-weight:900;font-size:18px;padding-top:16px;border-top:1px solid var(--rule)}
+.faq dd{margin:6px 0 16px;color:var(--muted)}
+.club{padding:28px 0;border-top:1px solid var(--rule)}
+.club p{margin:0;max-width:44em;color:var(--muted);font-size:15px}
+.club b{color:var(--ink)}
+.btn.line{background:#06c755;color:#fff;margin-top:12px;font-size:16px}
+@media(hover:hover) and (pointer:fine){.btn.line:hover{background:#05a948}}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--sign);color:#fff;box-shadow:0 -4px 16px rgba(0,0,0,.25);transform:translateY(110%);transition:transform 220ms var(--ease-out)}
+.bar.on{transform:none}
+.bar b{display:block;font-size:20px;line-height:1.1}
+.bar span{font-size:13px;color:var(--sign-muted)}
+.bar .btn{min-height:46px;font-size:16px;padding:0 18px}
+.bar .btn span{color:#fff;font-size:inherit}
+@media(min-width:761px){.bar{display:none!important}}
+@media(max-width:760px){.faq-grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.bar{transition:none}}
 footer{background:var(--sign);color:var(--sign-muted);padding:28px 0 36px;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
 footer b{color:#fff}
@@ -236,7 +260,8 @@ footer b{color:#fff}
   </figure>
   <div class="wrap sign">
     <div class="plate">
-      <p class="code"><span class="badge">G18</span><b>南京三民</b><span class="en">Nanjing Sanmin</span><span>2 號出口 → 中崙高中 5F</span></p>
+      <p class="code"><span class="badge">G18</span><b>南京三民</b><span class="en">Nanjing Sanmin</span><span>2 號出口 → 中崙高中 5F 羽球場</span></p>
+      <p class="cat">週三晚上羽球・季繳招募</p>
       <h1>水曜中崙</h1>
       <p class="pitch">週三 7 點就開打，9 點收拍，回家不用太晚。</p>
       <p class="lede">住松山的球友，家附近就有一場。在內湖、信義上班的球友，早上帶著球拍出門，下班直接到中崙打兩小時，九點打完，還有自己的晚上。</p>
@@ -297,7 +322,8 @@ footer b{color:#fff}
           <div class="top"><span>水曜中崙・季票</span><span class="n">2027 Q1</span></div>
           <div class="price n"><small>NT$</small>1,944</div>
           <div class="per">每人・整季 12 場</div>
-          <div class="calc">每次原價 <s class="n">180</s> 元，首季九折 <b class="n">162</b> 元 × <b class="n">12</b> 場</div>
+          <div class="calc">每次原價 <s class="n">180</s> 元，首季九折 <span class="nw"><b class="n">162</b> 元 × <b class="n">12</b> 場</span></div>
+          <ul class="save"><li>比每次臨打省 <b class="n">216</b> 元</li><li>一小時 <b class="n">81</b> 元</li><li>九折只限首季</li></ul>
         </div>
         <a class="btn js-join fare-btn" href="#join"><span class="js-join-text">填表報名季繳</span><span class="arrow" aria-hidden="true">→</span></a>
       </div>
@@ -307,6 +333,16 @@ footer b{color:#fff}
           <li><b class="n">8</b><span>當週報名名額</span><p>另外保留給臨時想來打的球友</p></li>
         </ul>
       </div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq" hidden>
+    <div class="wrap faq-grid">
+      <div>
+        <p class="kicker"><i></i>上車前先問</p>
+        <h2>報名前常被問的事</h2>
+      </div>
+      <dl id="faqList"></dl>
     </div>
   </section>
 
@@ -329,6 +365,7 @@ footer b{color:#fff}
         <p class="js-join-note">每週三 19:00–21:00，首季 NT$1,944。</p>
         <a class="btn js-join join-btn" href="#join"><span class="js-join-text">填表報名季繳</span><span class="arrow" aria-hidden="true">→</span></a>
         <p class="status js-soon" hidden><i aria-hidden="true"></i>報名表即將進站</p>
+        <a class="btn line js-line" hidden href="#join"><span>加入 LINE 社群，開放時第一個通知你</span><span class="arrow" aria-hidden="true">→</span></a>
       </div>
       <div>
         <ul class="rules">
@@ -342,6 +379,15 @@ footer b{color:#fff}
   </section>
 </main>
 
+<div class="bar" id="bar" hidden>
+  <div><b class="n">NT$1,944</b><span>首季 12 場・週三 19:00</span></div>
+  <a class="btn js-join" href="#join"><span class="js-join-text">報名季繳</span><span class="arrow" aria-hidden="true">→</span></a>
+</div>
+
+<section class="club"><div class="wrap">
+  <p><b>曜日羽球團</b>：團長帶團超過 10 年，週三另有水曜森域、水曜二重，週六有土曜團。中崙是新開的第三個週三場。</p>
+</div></section>
+
 <footer>
   <div class="wrap"><span><b>曜日羽球團・水曜中崙</b>　2027 第一季</span><span>臺北市松山區八德路四段 101 號 中崙高中活動中心 5F</span></div>
 </footer>
@@ -350,6 +396,16 @@ footer b{color:#fff}
 {
 // 報名表連結：貼上 Google 表單網址就會自動開放報名；留空顯示「即將開放」
 const FORM_URL = "";
+// LINE 社群或官方帳號連結：報名還沒開放時，給訪客一個「開放時通知我」的入口
+const LINE_URL = "";
+// 常見問題：只顯示有填答案的題目；全部空白時整區隱藏，不放假內容
+const FAQ = [
+  { q: "新手可以來嗎？程度大概怎樣？", a: "" },
+  { q: "球要自備嗎？", a: "" },
+  { q: "某一週不能來，可以補打或轉讓嗎？", a: "" },
+  { q: "季繳中途不打了，怎麼退費？", a: "" },
+  { q: "一面場大概幾個人，會等很久嗎？", a: "" }
+];
 
 const DATES = [
   { m: 1, days: [6, 13, 20, 27] },
@@ -375,6 +431,26 @@ document.querySelectorAll(".js-join").forEach(a => {
   else a.hidden = true;
 });
 document.querySelectorAll(".js-soon").forEach(p => p.hidden = open);
+const lineOk = /^https:\/\//.test(LINE_URL);
+document.querySelectorAll(".js-line").forEach(a => {
+  a.hidden = open || !lineOk;
+  if (lineOk) { a.href = LINE_URL; a.target = "_blank"; a.rel = "noopener"; }
+});
+const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const faqs = FAQ.filter(f => f.a && f.a.trim());
+if (faqs.length) {
+  document.getElementById("faqList").innerHTML = faqs.map(f => `<dt>${esc(f.q)}</dt><dd>${esc(f.a)}</dd>`).join("");
+  document.getElementById("faq").hidden = false;
+}
+// 手機底部報名條：開放報名後，捲過首屏才出現，到報名區時收起
+const bar = document.getElementById("bar");
+if (open && "IntersectionObserver" in window) {
+  bar.hidden = false;
+  let pastHero = false, atJoin = false;
+  const sync = () => bar.classList.toggle("on", pastHero && !atJoin);
+  new IntersectionObserver(es => { pastHero = !es[0].isIntersecting; sync(); }).observe(document.querySelector(".hero .go"));
+  new IntersectionObserver(es => { atJoin = es[0].isIntersecting; sync(); }).observe(document.getElementById("join"));
+}
 
 // 時刻板：標出下一班，打完的場次變淡
 const now = new Date(); const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
