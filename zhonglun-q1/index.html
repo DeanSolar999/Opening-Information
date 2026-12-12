@@ -283,6 +283,21 @@ h1{font:900 clamp(52px,17vw,140px)/1 var(--cjk);margin:18px 0 6px;letter-spacing
 .signup input:focus{outline:none;border-color:var(--line);box-shadow:0 0 0 3px rgba(0,133,90,.2)}
 .signup .btn{margin-top:14px;justify-content:center}
 .signup .btn:disabled{background:#5b8f7b;cursor:default}
+.lv{border:0;margin:10px 0 0;padding:0;min-width:0}
+.lv legend{font-weight:700;font-size:15px;padding:0;margin-bottom:6px}
+.lv-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:8px 8px 4px 0}
+.lv-o{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:84px;padding:10px 4px;border-radius:8px;background:var(--c);color:var(--t);cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.18);transition:transform 160ms var(--ease-out),opacity 160ms ease,box-shadow 160ms ease}
+.lv-o:active{transform:scale(0.96)}
+.lv-o input{position:absolute;opacity:0;pointer-events:none}
+.lv-o span{font-weight:900;font-size:22px;line-height:1.1;text-align:center}
+.lv-o small{display:block;font-weight:700;font-size:14px;margin-top:4px;opacity:.92}
+.lv-o i{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font:900 14px/24px var(--num);font-style:normal;text-align:center;opacity:0;transform:scale(.6);transition:opacity 160ms ease,transform 160ms var(--ease-out)}
+.lv-row:has(input:checked) .lv-o{opacity:.45}
+.lv-row .lv-o:has(input:checked){opacity:1;box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ink)}
+.lv-o:has(input:checked) i{opacity:1;transform:none}
+.lv-o:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:4px}
+@media(hover:hover) and (pointer:fine){.lv-o:hover{box-shadow:0 5px 0 rgba(0,0,0,.2)}}
+@media(prefers-reduced-motion:reduce){.lv-o,.lv-o i{transition:none}}
 .signup .err{margin:6px 0 0;color:#b3261e;font-weight:700;font-size:15px}
 .signup .fine{margin:8px 0 0;font-size:14px;color:var(--muted)}
 .done{margin-top:16px;max-width:440px;background:#fff;border-left:6px solid var(--line);border-radius:6px;padding:16px 18px}
@@ -468,6 +483,15 @@ footer b{color:#fff}
           <input id="f-nick" name="nick" type="text" autocomplete="nickname" maxlength="30" required placeholder="大家平常怎麼叫你">
           <label for="f-line">LINE ID</label>
           <input id="f-line" name="line" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" required placeholder="用來通知錄取結果">
+          <fieldset class="lv">
+            <legend>強度</legend>
+            <div class="lv-row">
+              <label class="lv-o" style="--c:#2e9d5b;--t:#fff"><input type="radio" name="level" value="綠・青銅"><i aria-hidden="true">✓</i><span>綠<small>青銅</small></span></label>
+              <label class="lv-o" style="--c:#d64545;--t:#fff"><input type="radio" name="level" value="紅・白銀"><i aria-hidden="true">✓</i><span>紅<small>白銀</small></span></label>
+              <label class="lv-o" style="--c:#f2c230;--t:#2a2100"><input type="radio" name="level" value="黃・黃金"><i aria-hidden="true">✓</i><span>黃<small>黃金</small></span></label>
+              <label class="lv-o" style="--c:#2f6fd6;--t:#fff"><input type="radio" name="level" value="藍・白金"><i aria-hidden="true">✓</i><span>藍<small>白金</small></span></label>
+            </div>
+          </fieldset>
           <p class="err" id="f-err" role="alert" hidden></p>
           <button class="btn" type="submit" id="f-btn"><span>送出季繳報名</span><span class="arrow" aria-hidden="true">→</span></button>
           <p class="fine">送出不等於錄取，依有效報名順序錄取，同一個 LINE ID 只算第一筆。</p>
@@ -509,7 +533,7 @@ footer b{color:#fff}
 // 報名表連結：貼上 Google 表單網址就會自動開放報名；留空顯示「即將開放」
 // 報名資料送到 Google 表單的接收端，表單已連到後台試算表「表單回覆 1」；留空則顯示「即將進站」
 const FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSf7rupyhkBVdBysjhCkBz80aqMqx6uXfnPdPFM5TMPQh8FMmw/formResponse";
-const ENTRY = { nick: "entry.670807152", line: "entry.342430627" };
+const ENTRY = { nick: "entry.670807152", line: "entry.342430627", level: "entry.1695637787" };
 // LINE 社群或官方帳號連結：報名還沒開放時，給訪客一個「開放時通知我」的入口
 const LINE_URL = "";
 // 常見問題：只顯示有填答案的題目；全部空白時整區隱藏，不放假內容
@@ -599,11 +623,13 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.cla
   form.addEventListener("submit", async e => {
     e.preventDefault();
     const nick = form.nick.value.trim(), line = form.line.value.trim();
+    const lvEl = form.querySelector('input[name="level"]:checked'), level = lvEl ? lvEl.value : "";
     if (!nick) { showErr("請填球友暱稱"); form.nick.focus(); return; }
     if (!line) { showErr("請填 LINE ID，錄取結果會用 LINE 通知"); form.line.focus(); return; }
+    if (!level) { showErr("請選擇你的強度"); form.querySelector('input[name="level"]').focus(); return; }
     showErr(""); btn.disabled = true; btn.firstElementChild.textContent = "送出中…";
     try {
-      const body = new URLSearchParams({ [ENTRY.nick]: nick, [ENTRY.line]: line });
+      const body = new URLSearchParams({ [ENTRY.nick]: nick, [ENTRY.line]: line, [ENTRY.level]: level });
       await fetch(FORM_ACTION, { method: "POST", mode: "no-cors", body });
       try { localStorage.setItem(KEY, "1"); } catch (e2) {}
       form.hidden = true; done.hidden = false; done.focus();
