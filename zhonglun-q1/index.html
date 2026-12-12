@@ -215,6 +215,51 @@ h1{font:900 clamp(52px,17vw,140px)/1 var(--cjk);margin:18px 0 6px;letter-spacing
 @media(min-width:761px){.bar{display:none!important}}
 @media(max-width:760px){.faq-grid{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.bar{transition:none}}
+/* 立體路線圖（捲動驅動） */
+.route{padding:clamp(56px,9vw,104px) 0 clamp(40px,6vw,72px)}
+.route-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:12px clamp(24px,5vw,64px);align-items:end}
+.route-head p{color:var(--muted);margin:0 0 12px}
+.route-meta .links{display:flex;flex-wrap:wrap;gap:6px 18px;font-weight:700;font-size:15px}
+.route-meta .links a{color:#006f4b;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+.ride{position:relative}
+.stage{padding:24px 0}
+.stage-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,4vw,56px);align-items:center}
+.scene{position:relative}
+.scene svg{display:block;width:100%;height:auto;max-height:70svh}
+.floor{position:absolute;left:2%;top:4%;margin:0;font:700 clamp(28px,6vw,52px)/1 var(--num);font-stretch:75%;color:var(--line);font-variant-numeric:tabular-nums}
+.hint{position:absolute;left:0;bottom:0;margin:0;font-size:13px;color:var(--muted);transition:opacity 200ms ease}
+.stops{list-style:none;margin:0;padding:0 0 0 40px;position:relative}
+.stops::before{content:"";position:absolute;left:11px;top:10px;bottom:10px;width:6px;border-radius:3px;background:var(--rule)}
+.stops::after{content:"";position:absolute;left:11px;top:10px;width:6px;border-radius:3px;background:var(--line);height:calc((100% - 20px) * var(--p,1));}
+.stops li{position:relative;padding:0 0 22px;color:var(--muted);transition:color 200ms ease}
+.stops li:last-child{padding-bottom:0}
+.stops li::before{content:"";position:absolute;left:-38px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;border:5px solid var(--rule);box-sizing:border-box;transition:border-color 200ms ease}
+.stops li.on,.stops li.done{color:var(--ink)}
+.stops li.on::before,.stops li.done::before{border-color:var(--line)}
+.stops li.on::before{background:var(--line)}
+.stops .t{display:block;font-family:var(--num);font-stretch:80%;font-weight:700;color:#006f4b;font-size:14px}
+.stops b{display:block;font-size:19px;line-height:1.35}
+.stops p{margin:2px 0 0;font-size:15px}
+.branch{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.branch div{border-left:4px solid var(--ink);padding:2px 0 2px 14px;font-size:15px;color:var(--muted)}
+.branch b{display:block;color:var(--ink);font-size:16px}
+/* 有 JS 且允許動態時才變成捲動劇場 */
+.scrolly .ride{height:320vh}
+.scrolly .stage{position:sticky;top:0;height:100svh;display:flex;align-items:center;padding:0}
+.scrolly .stage-grid{width:var(--w)}
+@media(max-width:760px){
+  .route-head{grid-template-columns:minmax(0,1fr)}
+  .stage-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+  .stage-grid .scene{order:-1}
+  .scrolly .stops{min-height:96px}
+  .scrolly .stops::before,.scrolly .stops::after{display:none}
+  .scrolly .stops li{display:none;padding:0}
+  .scrolly .stops li.on{display:block}
+  .scrolly .stops li::before{left:-38px}
+  .branch{grid-template-columns:minmax(0,1fr)}
+  .scene svg{max-height:60svh;width:112%;margin-left:-6%}
+  .scene{overflow:hidden}
+}
 footer{background:var(--sign);color:var(--sign-muted);padding:28px 0 36px;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
 footer b{color:#fff}
@@ -286,26 +331,37 @@ footer b{color:#fff}
 
 <main id="main">
   <section class="route" id="route">
-    <div class="wrap route-grid">
+    <div class="wrap route-head">
       <div class="route-intro">
         <p class="kicker"><i></i>怎麼到中崙</p>
         <h2>出站走 5 分鐘，<br>搭電梯就到球場</h2>
         <p>南京三民站 2 號出口，走路不到 5 分鐘；進大門旁就是活動中心，搭電梯直上 5 樓。</p>
+      </div>
+      <div class="route-meta">
         <p>地址：臺北市松山區八德路四段 101 號</p>
         <p class="links"><a href="https://www.zlsh.tp.edu.tw/about/%E4%BA%A4%E9%80%9A%E4%BD%8D%E7%BD%AE/">看校方交通資訊</a><a href="https://atis.taipei.gov.tw/aspx/park/parkF.aspx?id=1483&amp;lang=zh-Hant-TW&amp;sn=TPE0355">查地下停車場</a></p>
       </div>
-      <div>
-        <ol class="map" aria-label="從捷運站到球場的路線">
-          <li><span class="t">G18・松山新店線</span><b>南京三民站 2 號出口</b><p>捷運出站，步行開始</p></li>
-          <li><span class="t">步行不到 5 分鐘</span><b>中崙高中大門</b><p>八德路四段 101 號</p></li>
-          <li><span class="t">大門旁</span><b>活動中心</b><p>電梯直上 5 樓</p></li>
-          <li class="end"><span class="t">19:00 開打</span><b>5F 室內羽球場</b><p>四面場，木地板</p></li>
-        </ol>
-        <div class="branch">
-          <div><b>搭公車</b>八德路「臺北市區監理所」、南京東路「南京三民路口」下車</div>
-          <div><b>開車</b>同址有中崙高中 B2 公有收費停車場，車位依現場為準</div>
+    </div>
+    <div class="ride" id="ride">
+      <div class="stage">
+        <div class="wrap stage-grid">
+          <ol class="stops" id="stops" aria-label="從捷運站到球場的路線">
+            <li class="on"><span class="t">G18・松山新店線</span><b>南京三民站 2 號出口</b><p>捷運出站，步行開始</p></li>
+            <li><span class="t">步行不到 5 分鐘</span><b>中崙高中大門</b><p>八德路四段 101 號</p></li>
+            <li><span class="t">大門旁</span><b>活動中心，搭電梯</b><p>直上 5 樓</p></li>
+            <li><span class="t">19:00 開打</span><b>5F 室內羽球場</b><p>四面場，木地板</p></li>
+          </ol>
+          <div class="scene">
+            <svg id="iso" role="img" aria-label="立體路線圖：從南京三民站 2 號出口走到中崙高中，進活動中心搭電梯上 5 樓球場"></svg>
+            <p class="floor" id="floor" aria-hidden="true">1F</p>
+            <p class="hint" aria-hidden="true">往下捲，跟著小綠點走一趟</p>
+          </div>
         </div>
       </div>
+    </div>
+    <div class="wrap branch">
+      <div><b>搭公車</b>八德路「臺北市區監理所」、南京東路「南京三民路口」下車</div>
+      <div><b>開車</b>同址有中崙高中 B2 公有收費停車場，車位依現場為準</div>
     </div>
   </section>
 
@@ -479,19 +535,156 @@ if (nextKey) {
 
 requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.remove("m-enter")));
 
-// 路線圖：捲到時畫一次，從捷運站一路畫到球場
-const route = document.getElementById("route");
-if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  route.classList.add("armed");
-  const stops = route.querySelectorAll(".map li");
-  stops.forEach((li, i) => li.style.setProperty("--d", (160 + i * 70) + "ms"));
-  const io = new IntersectionObserver(es => {
-    if (es.some(e => e.isIntersecting)) {
-      route.classList.add("drawn");
-      io.disconnect();
-    }
-  }, { threshold: 0.35 });
-  io.observe(route.querySelector(".map"));
+// 立體路線圖：等角視角的小模型，捲動帶著小綠點從 2 號出口走到 5F 球場
+{
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.getElementById("iso");
+  const C = { ground:"#eef1ef", school:"#e2e9e4", walk:"#d9dfdc", road:"#c9d0cd", line:"#00855a",
+    top:"#e9edeb", left:"#cfd6d2", right:"#b3bcb8", wood0:"#8f7458", wood1:"#d9a86a", ink:"#15191b" };
+  const P = (x, y, z = 0) => [(x - y) * 0.866, (x + y) * 0.5 - z];
+  const pts = a => a.map(p => p.map(n => n.toFixed(2)).join(",")).join(" ");
+  const el = (tag, attrs, parent = svg) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent.appendChild(n); return n; };
+  const poly = (a, fill, extra = {}, parent) => el("polygon", { points: pts(a), fill, ...extra }, parent);
+  const rect = (x0, y0, x1, y1, z, fill, extra) => poly([P(x0,y0,z),P(x1,y0,z),P(x1,y1,z),P(x0,y1,z)], fill, extra);
+  // 盒子：畫看得到的三個面（上、左前 y=y1、右前 x=x1）
+  const box = (x0, y0, z0, x1, y1, z1, c = {}, parent) => {
+    const g = el("g", {}, parent || svg);
+    poly([P(x0,y1,z0),P(x1,y1,z0),P(x1,y1,z1),P(x0,y1,z1)], c.left || C.left, c.extra || {}, g);
+    poly([P(x1,y0,z0),P(x1,y1,z0),P(x1,y1,z1),P(x1,y0,z1)], c.right || C.right, c.extra || {}, g);
+    if (c.top !== false) poly([P(x0,y0,z1),P(x1,y0,z1),P(x1,y1,z1),P(x0,y1,z1)], c.top || C.top, c.extra || {}, g);
+    return g;
+  };
+  const label = (x, y, z, text, opts = {}) => {
+    const [sx, sy] = P(x, y, z);
+    const t = el("text", { x: sx, y: sy, "text-anchor": opts.anchor || "middle", "font-size": opts.size || 3.4, "font-weight": 700, fill: opts.fill || C.ink, stroke: "#fff", "stroke-width": 1.1, "paint-order": "stroke", "font-family": "Noto Sans TC, PingFang TC, sans-serif" });
+    t.textContent = text; return t;
+  };
+
+  // 地面、校園、人行道、八德路
+  rect(14, 8, 96, 82, 0, C.ground);
+  rect(36, 10, 96, 56, 0, C.school);
+  rect(14, 56, 96, 64, 0, C.walk);
+  rect(14, 64, 96, 80, 0, C.road);
+  el("polyline", { points: pts([P(14,72),P(96,72)]), stroke: "#fff", "stroke-width": .6, "stroke-dasharray": "3 3", fill: "none" });
+  label(84, 76, 0, "八德路", { size: 3.6, fill: "#5c6662" });
+
+  // 走路路線：先畫淡色全程，再畫走過的綠色
+  const way = [[29,60,0],[50,60,0],[52,56,0],[68,52,0],[68,48.5,0]];
+  const wayPts = pts(way.map(p => P(...p)));
+  el("polyline", { points: wayPts, fill: "none", stroke: "#9fb3aa", "stroke-width": 1.2, "stroke-dasharray": "1.6 1.6", "stroke-linecap": "round" });
+  const walked = el("polyline", { points: wayPts, fill: "none", stroke: C.line, "stroke-width": 1.8, "stroke-linecap": "round", "stroke-linejoin": "round", pathLength: 1, "stroke-dasharray": "1 1", "stroke-dashoffset": 1 });
+
+  // 捷運 2 號出口
+  box(18, 57, 0, 28, 63, 7, { top: C.line, left: "#2c3235", right: "#1f2426" });
+  const [ex, ey] = P(28, 60, 4.5);
+  el("circle", { cx: ex - 3.2, cy: ey - 1, r: 2.1, fill: "#fff", stroke: C.line, "stroke-width": .8 });
+  const n2 = el("text", { x: ex - 3.2, y: ey + .2, "text-anchor": "middle", "font-size": 2.6, "font-weight": 700, fill: C.ink, "font-family": "Instrument Sans, sans-serif" }); n2.textContent = "2";
+  label(23, 60, 12, "2 號出口", { size: 4.4 });
+
+  // 校門
+  box(47, 55, 0, 49, 57, 9, { top: "#5c6662", left: "#3b4245", right: "#2c3235" });
+  box(55, 55, 0, 57, 57, 9, { top: "#5c6662", left: "#3b4245", right: "#2c3235" });
+  label(52, 56, 13.5, "中崙高中", { size: 4.2 });
+
+  // 活動中心 1F–4F（實心）＋5F 球場（剖開看得到裡面）
+  const B = { x0: 62, y0: 20, x1: 88, y1: 46, fh: 11 };
+  box(B.x0, B.y0, 0, B.x1, B.y1, 4 * B.fh, { top: false });
+  for (let f = 1; f < 4; f++) {
+    el("polyline", { points: pts([P(B.x0,B.y1,f*B.fh),P(B.x1,B.y1,f*B.fh),P(B.x1,B.y0,f*B.fh)]), fill: "none", stroke: "#fff", "stroke-width": .5, opacity: .8 });
+  }
+  for (let f = 0; f < 4; f++) label(B.x1, 25, f * B.fh + 4.5, (f + 1) + "F", { size: 3, fill: "#5c6662" });
+  label(80, B.y1, 22, "活動中心", { size: 4.2 });
+  // 5F 樓板（木地板，燈亮時變亮）
+  const z5 = 4 * B.fh;
+  const slab = rect(B.x0, B.y0, B.x1, B.y1, z5, C.wood0);
+  poly([P(B.x0,B.y1,z5-1.2),P(B.x1,B.y1,z5-1.2),P(B.x1,B.y1,z5),P(B.x0,B.y1,z5)], "#6b5640");
+  poly([P(B.x1,B.y0,z5-1.2),P(B.x1,B.y1,z5-1.2),P(B.x1,B.y1,z5),P(B.x1,B.y0,z5)], "#58463a");
+  // 四面場的場線
+  const courts = [[64,22,74,33],[76,22,86,33],[64,34,74,44],[76,34,86,44]];
+  courts.forEach(([a,b,c,d]) => {
+    el("polygon", { points: pts([P(a,b,z5),P(c,b,z5),P(c,d,z5),P(a,d,z5)]), fill: "none", stroke: "#fff", "stroke-width": .45, opacity: .9 });
+    el("polyline", { points: pts([P(a,(b+d)/2,z5),P(c,(b+d)/2,z5)]), stroke: "#fff", "stroke-width": .6, opacity: .9 });
+  });
+  label(76, 33, z5 + 15, "5F 羽球場", { size: 4.6 });
+  // 燈：每面場上方一盞
+  const lamps = courts.map(([a,b,c,d]) => {
+    const [lx, ly] = P((a+c)/2, (b+d)/2, z5 + 8);
+    const g = el("g", { opacity: .15 });
+    el("circle", { cx: lx, cy: ly + 4.5, r: 6, fill: "#ffe7a3", opacity: .35 }, g);
+    el("circle", { cx: lx, cy: ly, r: 1.1, fill: "#fff7d6" }, g);
+    return g;
+  });
+  // 5F 柱子與屋頂外框
+  [[B.x0,B.y0],[B.x1,B.y0],[B.x1,B.y1],[B.x0,B.y1]].forEach(([x,y]) => el("line", { x1: P(x,y,z5)[0], y1: P(x,y,z5)[1], x2: P(x,y,z5+9)[0], y2: P(x,y,z5+9)[1], stroke: "#8a948f", "stroke-width": .6 }));
+  el("polygon", { points: pts([P(B.x0,B.y0,z5+9),P(B.x1,B.y0,z5+9),P(B.x1,B.y1,z5+9),P(B.x0,B.y1,z5+9)]), fill: "rgba(21,25,27,.05)", stroke: "#8a948f", "stroke-width": .6 });
+
+  // 電梯井（玻璃）與電梯車廂
+  const S = { x0: 64.5, y0: 46, x1: 71.5, y1: 49 };
+  const carG = el("g", {});
+  box(S.x0 + .6, S.y0 + .3, 0, S.x1 - .6, S.y1 - .3, 6.5, { top: "#3fae84", left: C.line, right: "#006f4b" }, carG);
+  box(S.x0, S.y0, 0, S.x1, S.y1, z5 + 9, { top: "rgba(0,133,90,.10)", left: "rgba(0,133,90,.12)", right: "rgba(0,133,90,.18)", extra: { stroke: "rgba(0,111,75,.55)", "stroke-width": .35 } });
+
+  // 小綠點（就是你）
+  const walker = el("g", {});
+  el("ellipse", { cx: 0, cy: .6, rx: 1.9, ry: .9, fill: "rgba(0,0,0,.18)" }, walker);
+  el("circle", { cx: 0, cy: -2.4, r: 2.2, fill: C.line, stroke: "#fff", "stroke-width": .9 }, walker);
+
+  // 視窗範圍
+  const bb = svg.getBBox();
+  svg.setAttribute("viewBox", [bb.x - 3, bb.y - 3, bb.width + 6, bb.height + 6].map(n => n.toFixed(1)).join(" "));
+
+  // 依進度 p（0–1）更新畫面
+  const seg = [], lens = [];
+  let total = 0;
+  for (let i = 1; i < way.length; i++) { const L = Math.hypot(way[i][0]-way[i-1][0], way[i][1]-way[i-1][1]); lens.push(L); total += L; }
+  const along = t => { let d = t * total; for (let i = 0; i < lens.length; i++) { if (d <= lens[i] || i === lens.length - 1) { const k = Math.min(d / lens[i], 1), a = way[i], b = way[i+1]; return [a[0]+(b[0]-a[0])*k, a[1]+(b[1]-a[1])*k, 0]; } d -= lens[i]; } };
+  const lerp = (a, b, t) => a + (b - a) * t, clamp = v => Math.max(0, Math.min(1, v));
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  const mix = (c1, c2, t) => { const h = c => [1,3,5].map(i => parseInt(c.slice(i,i+2),16)); const a = h(c1), b = h(c2); return "#" + a.map((v,i) => Math.round(lerp(v,b[i],t)).toString(16).padStart(2,"0")).join(""); };
+  const floorEl = document.getElementById("floor"), stops = [...document.querySelectorAll("#stops li")], stopsBox = document.getElementById("stops");
+  const hint = document.querySelector(".scene .hint");
+  let last = -1;
+  const draw = p => {
+    if (Math.abs(p - last) < 0.0005) return; last = p;
+    const pW = clamp(p / 0.42), pE = ease(clamp((p - 0.42) / 0.36)), p5 = clamp((p - 0.78) / 0.1), pL = clamp((p - 0.88) / 0.12);
+    walked.setAttribute("stroke-dashoffset", (1 - pW).toFixed(4));
+    let pos;
+    if (p < 0.42) pos = along(pW);
+    else if (p < 0.78) pos = [68, 47.5, pE * z5];
+    else pos = [lerp(68, 75, p5), lerp(47.5, 34, p5), z5];
+    const [wx, wy] = P(...pos);
+    walker.setAttribute("transform", `translate(${wx.toFixed(2)},${wy.toFixed(2)})`);
+    const carZ = p < 0.42 ? 0 : (p < 0.78 ? pE * z5 : z5);
+    const [, cy0] = P(0, 0, 0), [, cy1] = P(0, 0, carZ);
+    carG.setAttribute("transform", `translate(0,${(cy1 - cy0).toFixed(2)})`);
+    floorEl.textContent = Math.min(5, Math.floor(carZ / B.fh + 0.001) + 1) + "F";
+    floorEl.style.opacity = p > 0.38 ? 1 : 0.25;
+    lamps.forEach((g, i) => g.setAttribute("opacity", (0.15 + 0.85 * clamp(pL * 1.6 - i * 0.15)).toFixed(2)));
+    slab.setAttribute("fill", mix(C.wood0, C.wood1, pL));
+    const idx = p < 0.2 ? 0 : p < 0.42 ? 1 : p < 0.8 ? 2 : 3;
+    stops.forEach((li, i) => { li.classList.toggle("on", i === idx); li.classList.toggle("done", i < idx); });
+    stopsBox.style.setProperty("--p", (idx / 3).toFixed(3));
+    if (hint) hint.style.opacity = p > 0.05 ? 0 : 1;
+  };
+
+  const ride = document.getElementById("ride");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) { draw(1); if (hint) hint.remove(); }
+  else {
+    document.documentElement.classList.add("scrolly");
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        const r = ride.getBoundingClientRect(), span = r.height - innerHeight;
+        draw(span > 0 ? clamp(-r.top / span) : 1);
+      });
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onScroll);
+    onScroll();
+  }
 }
 }
 </script>
