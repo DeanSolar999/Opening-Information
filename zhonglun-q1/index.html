@@ -159,6 +159,10 @@ h1{font:900 clamp(52px,17vw,140px)/1 var(--cjk);margin:18px 0 6px;letter-spacing
 .ticket .lead{margin-top:16px;font:900 clamp(20px,5vw,26px)/1.2 var(--cjk)}
 .ticket .price{margin-top:6px}
 .ticket .per b{font-size:18px}
+.ticket .season{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:12px 16px;background:rgba(0,0,0,.18);border-radius:6px}
+.ticket .season span{font-weight:700;font-size:15px;line-height:1.35;white-space:nowrap}
+.ticket .season b{font:700 clamp(34px,10.5vw,60px)/1 var(--num);font-stretch:75%;white-space:nowrap}
+.ticket .season small{font:700 18px var(--cjk);margin-right:4px;vertical-align:.7em}
 .facts .hot b{color:#7ee2b8}
 .ticket .per{font-size:15px}
 .ticket .calc{margin-top:18px;padding-top:14px;border-top:1px dashed rgba(255,255,255,.5);font-size:16px}
@@ -272,6 +276,7 @@ h1{font:900 clamp(52px,17vw,140px)/1 var(--cjk);margin:18px 0 6px;letter-spacing
 .dest .to{font:700 clamp(21px,6.4vw,46px)/1.3 var(--cjk);letter-spacing:.01em;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
 .dest strong{font-weight:900;background:linear-gradient(transparent 62%,rgba(21,25,27,.32) 62%);padding:0 2px}
 @media(max-width:760px){.dest-rows li{grid-template-columns:minmax(0,1fr)}}
+.join .big{font-size:22px;color:#006f4b;white-space:nowrap}
 .signup{display:grid;gap:6px;max-width:440px;margin-top:14px}
 .signup label{font-weight:700;font-size:15px;margin-top:8px}
 .signup input{font:16px/1.4 var(--cjk);min-height:50px;padding:10px 14px;border:2px solid #b9c3be;border-radius:6px;background:#fff;color:var(--ink)}
@@ -416,7 +421,7 @@ footer b{color:#fff}
           <div class="top"><span>水曜中崙・季票</span><span class="n">2027 Q1</span></div>
           <div class="lead">每週兩小時，只要</div>
           <div class="price n">162<small class="u">元</small></div>
-          <div class="per">整季 12 場一次繳 <b class="n">NT$1,944</b></div>
+          <div class="season"><span>整季 12 場<br>一次繳</span><b class="n"><small>NT$</small>1,944</b></div>
           <div class="calc">每次原價 <s class="n">180</s> 元，首季九折 <span class="nw"><b class="n">162</b> 元 × <b class="n">12</b> 場</span></div>
           <ul class="save"><li>比每次臨打省 <b class="n">216</b> 元</li><li>一小時 <b class="n">81</b> 元</li><li>九折只限首季</li></ul>
         </div>
@@ -457,7 +462,7 @@ footer b{color:#fff}
       <div>
         <p class="kicker"><i></i>終點站・5F 月台</p>
         <h2>週三晚上，中崙見</h2>
-        <p class="js-join-note">每週三 19:00–21:00，每週兩小時只要 162 元（整季 NT$1,944）。</p>
+        <p class="js-join-note">每週三 19:00–21:00，整季 12 場 <b class="n big">NT$1,944</b>，每週兩小時只要 162 元。</p>
         <form class="signup js-form" id="signup" hidden novalidate>
           <label for="f-nick">球友暱稱</label>
           <input id="f-nick" name="nick" type="text" autocomplete="nickname" maxlength="30" required placeholder="大家平常怎麼叫你">
@@ -487,7 +492,7 @@ footer b{color:#fff}
 </main>
 
 <div class="bar" id="bar" hidden>
-  <div><b class="n">每週 162 元</b><span>兩小時・整季 NT$1,944</span></div>
+  <div><b class="n">整季 NT$1,944</b><span>每週兩小時只要 162 元</span></div>
   <a class="btn js-join" href="#join"><span class="js-join-text">報名季繳</span><span class="arrow" aria-hidden="true">→</span></a>
 </div>
 
