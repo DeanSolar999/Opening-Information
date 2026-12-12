@@ -124,7 +124,7 @@ h1{font:900 clamp(52px,17vw,140px)/1 var(--cjk);margin:18px 0 6px;letter-spacing
 .map .t{display:block;font-family:var(--num);font-stretch:80%;font-weight:700;color:#006f4b;font-size:15px;letter-spacing:.02em}
 .map b{display:block;font-size:20px;line-height:1.35}
 .map p{margin:4px 0 0;color:var(--muted);font-size:15px}
-.branch{margin:28px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
 .branch div{border-left:4px solid var(--ink);padding:2px 0 2px 14px;font-size:15px;color:var(--muted)}
 .branch b{display:block;color:var(--ink);font-size:16px}
 .armed .map::before{transform:scaleY(0)}
@@ -240,12 +240,11 @@ h1{font:900 clamp(52px,17vw,140px)/1 var(--cjk);margin:18px 0 6px;letter-spacing
 .stops .t{display:block;font-family:var(--num);font-stretch:80%;font-weight:700;color:#006f4b;font-size:14px}
 .stops b{display:block;font-size:19px;line-height:1.35}
 .stops p{margin:2px 0 0;font-size:15px}
-.branch{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.branch{margin:28px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .branch div{border-left:4px solid var(--ink);padding:2px 0 2px 14px;font-size:15px;color:var(--muted)}
 .branch b{display:block;color:var(--ink);font-size:16px}
 /* 有 JS 且允許動態時才變成捲動劇場 */
-.scrolly .ride{height:320vh}
-.scrolly .stage{position:sticky;top:0;height:100svh;display:flex;align-items:center;padding:0}
+.scrolly .stage{position:sticky;top:var(--st,0px);padding:12px 0}
 .scrolly .stage-grid{width:var(--w)}
 @media(max-width:760px){
   .route-head{grid-template-columns:minmax(0,1fr)}
@@ -695,16 +694,27 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.cla
   else {
     document.documentElement.classList.add("scrolly");
     let ticking = false;
+    // 舞台高度跟著內容走，停在螢幕正中央；捲動距離約 1.4 個螢幕，播完下面直接接內容、不留空白
+    const stage = ride.querySelector(".stage");
+    let stTop = 0, dist = 1;
+    const layout = () => {
+      const sh = stage.offsetHeight;
+      stTop = Math.max(0, (innerHeight - sh) / 2);
+      dist = Math.round(innerHeight * 1.4);
+      stage.style.setProperty("--st", stTop + "px");
+      ride.style.height = (sh + dist) + "px";
+    };
     const onScroll = () => {
       if (ticking) return; ticking = true;
       requestAnimationFrame(() => {
         ticking = false;
-        const r = ride.getBoundingClientRect(), span = r.height - innerHeight;
-        draw(span > 0 ? clamp(-r.top / span) : 1);
+        const r = ride.getBoundingClientRect();
+        draw(clamp((stTop - r.top) / dist));
       });
     };
+    layout();
     addEventListener("scroll", onScroll, { passive: true });
-    addEventListener("resize", onScroll);
+    addEventListener("resize", () => { layout(); onScroll(); });
     onScroll();
   }
 }
