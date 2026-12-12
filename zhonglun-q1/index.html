@@ -260,6 +260,19 @@ h1{font:900 clamp(52px,17vw,140px)/1 var(--cjk);margin:18px 0 6px;letter-spacing
   .scene svg{max-height:60svh;width:112%;margin-left:-6%}
   .scene{overflow:hidden}
 }
+/* 生活感色帶：整幅松山新店線綠，三行大字 */
+.dest{background:var(--line);color:#fff;padding:clamp(44px,7vw,88px) 0}
+.dest-k{margin:0 0 18px;font-weight:700;font-size:15px;color:#d4f2e5;display:flex;align-items:center;gap:10px}
+.dest-k::before{content:"";width:16px;height:16px;border-radius:50%;border:4px solid #fff;box-sizing:border-box}
+.dest-rows{list-style:none;margin:0;padding:0}
+.dest-rows li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:6px clamp(16px,3vw,40px);align-items:baseline;padding:clamp(16px,2.4vw,26px) 0;border-top:2px solid rgba(255,255,255,.35)}
+.dest-rows li:last-child{border-bottom:2px solid rgba(255,255,255,.35)}
+.dest .from{font-weight:700;font-size:clamp(15px,1.6vw,18px);color:#d4f2e5;display:flex;align-items:center;gap:10px}
+.dest .from::after{content:"→";font-family:var(--num);font-size:1.2em}
+.dest .from b{font-size:1.15em;color:#fff}
+.dest .to{font:700 clamp(21px,6.4vw,46px)/1.3 var(--cjk);letter-spacing:.01em;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+.dest strong{font-weight:900;background:linear-gradient(transparent 62%,rgba(21,25,27,.32) 62%);padding:0 2px}
+@media(max-width:760px){.dest-rows li{grid-template-columns:minmax(0,1fr)}}
 footer{background:var(--sign);color:var(--sign-muted);padding:28px 0 36px;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
 footer b{color:#fff}
@@ -314,7 +327,6 @@ footer b{color:#fff}
       <p class="cat">週三晚上羽球・新手友善・季繳招募</p>
       <h1>水曜中崙</h1>
       <p class="pitch">週三 7 點就開打，9 點收拍，回家不用太晚。</p>
-      <p class="lede">住松山的球友，家附近就有一場。在內湖、信義上班的球友，早上帶著球拍出門，下班直接到中崙打兩小時，九點打完，還有自己的晚上。</p>
       <ul class="facts">
         <li><span>每週三</span><b class="n">19:00–21:00</b></li>
         <li><span>場地</span><b class="n">4<small>面場</small></b></li>
@@ -330,6 +342,16 @@ footer b{color:#fff}
 </header>
 
 <main id="main">
+  <section class="dest" aria-label="這一場適合誰">
+    <div class="wrap">
+      <p class="dest-k">這一場，往你的生活開</p>
+      <ol class="dest-rows">
+        <li><span class="from">住松山</span><span class="to">家附近，<strong>就有一場</strong>。</span></li>
+        <li><span class="from">在內湖、信義上班</span><span class="to">早上帶著球拍出門，<strong>下班直接到中崙打兩小時</strong>。</span></li>
+        <li><span class="from"><b class="n">21:00</b> 收拍</span><span class="to">九點打完，<strong>還有自己的晚上</strong>。</span></li>
+      </ol>
+    </div>
+  </section>
   <section class="route" id="route">
     <div class="wrap route-head">
       <div class="route-intro">
