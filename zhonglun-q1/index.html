@@ -368,7 +368,7 @@ footer b{color:#fff}
       <div class="route-intro">
         <p class="kicker"><i></i>怎麼到中崙</p>
         <h2>出站走 5 分鐘，<br>搭電梯就到球場</h2>
-        <p>南京三民站 2 號出口，走路不到 5 分鐘；進大門旁就是活動中心，搭電梯直上 5 樓。</p>
+        <p>南京三民站 2 號出口，走到吉祥路左轉，到八德路右轉就是正門，約 5 分鐘；進門旁就是活動中心，搭電梯直上 5 樓。</p>
       </div>
       <div class="route-meta">
         <p>地址：臺北市松山區八德路四段 101 號</p>
@@ -379,13 +379,13 @@ footer b{color:#fff}
       <div class="stage">
         <div class="wrap stage-grid">
           <ol class="stops" id="stops" aria-label="從捷運站到球場的路線">
-            <li class="on"><span class="t">G18・松山新店線</span><b>南京三民站 2 號出口</b><p>捷運出站，步行開始</p></li>
-            <li><span class="t">步行不到 5 分鐘</span><b>中崙高中大門</b><p>八德路四段 101 號</p></li>
-            <li><span class="t">大門旁</span><b>活動中心，搭電梯</b><p>直上 5 樓</p></li>
-            <li><span class="t">19:00 開打</span><b>5F 室內羽球場</b><p>四面場，木地板</p></li>
+            <li class="on"><span class="t">G18・松山新店線</span><b>南京三民站 2 號出口</b><p>出站沿南京東路走到吉祥路</p></li>
+            <li><span class="t">吉祥路左轉</span><b>走到八德路右轉</b><p>全程約 5 分鐘</p></li>
+            <li><span class="t">八德路四段 101 號</span><b>中崙高中正門</b><p>進門旁就是活動中心</p></li>
+            <li><span class="t">19:00 開打</span><b>搭電梯上 5F 球場</b><p>四面場，木地板</p></li>
           </ol>
           <div class="scene">
-            <svg id="iso" role="img" aria-label="立體路線圖：從南京三民站 2 號出口走到中崙高中，進活動中心搭電梯上 5 樓球場"></svg>
+            <svg id="iso" role="img" aria-label="立體路線圖：南京三民站 2 號出口沿南京東路走到吉祥路左轉，到八德路右轉進中崙高中正門，在活動中心搭電梯上 5 樓球場"></svg>
             <p class="floor" id="floor" aria-hidden="true">1F</p>
             <p class="hint" aria-hidden="true">往下捲，跟著小綠點走一趟</p>
           </div>
@@ -503,7 +503,7 @@ footer b{color:#fff}
 {
 // 報名表連結：貼上 Google 表單網址就會自動開放報名；留空顯示「即將開放」
 // 報名資料送到 Google 表單的接收端，表單已連到後台試算表「表單回覆 1」；留空則顯示「即將進站」
-const FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSf7rupyhkBVdBysjhCkBz80aqMqx6uXfnPdPFM5TMPQh8FMmw/formResponse";
+const FORM_ACTION = ""; // 試送驗證後填入：https://docs.google.com/forms/d/e/1FAIpQLSf7rupyhkBVdBysjhCkBz80aqMqx6uXfnPdPFM5TMPQh8FMmw/formResponse
 const ENTRY = { nick: "entry.670807152", line: "entry.342430627" };
 // LINE 社群或官方帳號連結：報名還沒開放時，給訪客一個「開放時通知我」的入口
 const LINE_URL = "";
@@ -634,53 +634,62 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.cla
     t.textContent = text; return t;
   };
 
-  // 地面、校園、人行道、八德路
-  rect(14, 8, 96, 82, 0, C.ground);
-  rect(36, 10, 96, 56, 0, C.school);
-  rect(14, 56, 96, 64, 0, C.walk);
-  rect(14, 64, 96, 80, 0, C.road);
-  el("polyline", { points: pts([P(14,72),P(96,72)]), stroke: "#fff", "stroke-width": .6, "stroke-dasharray": "3 3", fill: "none" });
-  label(84, 76, 0, "八德路", { size: 3.6, fill: "#5c6662" });
+  // 街道：北邊南京東路、東邊吉祥路、南邊八德路（北方朝左上）
+  rect(0, -8, 100, 88, 0, C.ground);
+  rect(6, 11, 70, 68, 0, C.school);
+  rect(0, -8, 100, 3, 0, C.road);            // 南京東路
+  rect(0, 3, 100, 9, 0, C.walk);
+  rect(72, 9, 80, 74, 0, C.road);            // 吉祥路
+  rect(70, 9, 72, 74, 0, C.walk);
+  rect(0, 68, 100, 74, 0, C.walk);
+  rect(0, 74, 100, 88, 0, C.road);           // 八德路
+  el("polyline", { points: pts([P(0,-2.5),P(100,-2.5)]), stroke: "#fff", "stroke-width": .6, "stroke-dasharray": "3 3", fill: "none" });
+  el("polyline", { points: pts([P(76,9),P(76,74)]), stroke: "#fff", "stroke-width": .6, "stroke-dasharray": "3 3", fill: "none" });
+  el("polyline", { points: pts([P(0,81),P(100,81)]), stroke: "#fff", "stroke-width": .6, "stroke-dasharray": "3 3", fill: "none" });
+  label(50, -2.5, 0, "南京東路", { size: 3.6, fill: "#5c6662" });
+  label(76, 36, 0, "吉祥路", { size: 3.6, fill: "#5c6662" });
+  label(16, 81, 0, "八德路", { size: 3.6, fill: "#5c6662" });
 
-  // 走路路線：先畫淡色全程，再畫走過的綠色
-  const way = [[29,60,0],[50,60,0],[52,56,0],[68,52,0],[68,48.5,0]];
+  // 走路路線：2 號出口 → 南京東路 → 吉祥路左轉 → 八德路右轉 → 正門 → 活動中心
+  const way = [[86,6.5,0],[71,6.5,0],[71,71,0],[44,71,0],[44,63.2,0]];
   const wayPts = pts(way.map(p => P(...p)));
   el("polyline", { points: wayPts, fill: "none", stroke: "#9fb3aa", "stroke-width": 1.2, "stroke-dasharray": "1.6 1.6", "stroke-linecap": "round" });
   const walked = el("polyline", { points: wayPts, fill: "none", stroke: C.line, "stroke-width": 1.8, "stroke-linecap": "round", "stroke-linejoin": "round", pathLength: 1, "stroke-dasharray": "1 1", "stroke-dashoffset": 1 });
 
-  // 捷運 2 號出口
-  box(18, 57, 0, 28, 63, 7, { top: C.line, left: "#2c3235", right: "#1f2426" });
-  const [ex, ey] = P(28, 60, 4.5);
-  el("circle", { cx: ex - 3.2, cy: ey - 1, r: 2.1, fill: "#fff", stroke: C.line, "stroke-width": .8 });
-  const n2 = el("text", { x: ex - 3.2, y: ey + .2, "text-anchor": "middle", "font-size": 2.6, "font-weight": 700, fill: C.ink, "font-family": "Instrument Sans, sans-serif" }); n2.textContent = "2";
-  label(23, 60, 12, "2 號出口", { size: 4.4 });
+  // 轉角標記
+  const turn = (x, y, text) => {
+    const [tx, ty] = P(x, y, 0);
+    el("circle", { cx: tx, cy: ty, r: 1.6, fill: "#fff", stroke: C.line, "stroke-width": .8 });
+    label(x, y, 5, text, { size: 3.4, fill: "#006f4b" });
+  };
+  turn(71, 6.5, "左轉");
+  turn(71, 71, "右轉");
 
-  // 校門
-  box(47, 55, 0, 49, 57, 9, { top: "#5c6662", left: "#3b4245", right: "#2c3235" });
-  box(55, 55, 0, 57, 57, 9, { top: "#5c6662", left: "#3b4245", right: "#2c3235" });
-  label(52, 56, 13.5, "中崙高中", { size: 4.2 });
+  // 捷運 2 號出口（南京東路上、吉祥路東側）
+  box(86, 3.5, 0, 96, 8.5, 6.5, { top: C.line, left: "#2c3235", right: "#1f2426" });
+  const [ex, ey] = P(91, 8.5, 3.6);
+  el("circle", { cx: ex, cy: ey, r: 2.1, fill: "#fff", stroke: C.line, "stroke-width": .8 });
+  const n2 = el("text", { x: ex, y: ey + 1, "text-anchor": "middle", "font-size": 2.6, "font-weight": 700, fill: C.ink, "font-family": "Instrument Sans, sans-serif" }); n2.textContent = "2";
+  label(91, 6, 12, "2 號出口", { size: 4.4 });
 
-  // 活動中心 1F–4F（實心）＋5F 球場（剖開看得到裡面）
-  const B = { x0: 62, y0: 20, x1: 88, y1: 46, fh: 11 };
+  // 活動中心 1F–4F（實心）＋5F 球場（剖開看得到裡面）：進正門旁
+  const B = { x0: 30, y0: 34, x1: 54, y1: 60, fh: 11 };
   box(B.x0, B.y0, 0, B.x1, B.y1, 4 * B.fh, { top: false });
   for (let f = 1; f < 4; f++) {
     el("polyline", { points: pts([P(B.x0,B.y1,f*B.fh),P(B.x1,B.y1,f*B.fh),P(B.x1,B.y0,f*B.fh)]), fill: "none", stroke: "#fff", "stroke-width": .5, opacity: .8 });
   }
-  for (let f = 0; f < 4; f++) label(B.x1, 25, f * B.fh + 4.5, (f + 1) + "F", { size: 3, fill: "#5c6662" });
-  label(80, B.y1, 22, "活動中心", { size: 4.2 });
-  // 5F 樓板（木地板，燈亮時變亮）
+  for (let f = 0; f < 4; f++) label(B.x1, 39, f * B.fh + 4.5, (f + 1) + "F", { size: 3, fill: "#5c6662" });
+  label(51, B.y1, 22, "活動中心", { size: 4.2 });
   const z5 = 4 * B.fh;
   const slab = rect(B.x0, B.y0, B.x1, B.y1, z5, C.wood0);
   poly([P(B.x0,B.y1,z5-1.2),P(B.x1,B.y1,z5-1.2),P(B.x1,B.y1,z5),P(B.x0,B.y1,z5)], "#6b5640");
   poly([P(B.x1,B.y0,z5-1.2),P(B.x1,B.y1,z5-1.2),P(B.x1,B.y1,z5),P(B.x1,B.y0,z5)], "#58463a");
-  // 四面場的場線
-  const courts = [[64,22,74,33],[76,22,86,33],[64,34,74,44],[76,34,86,44]];
+  const courts = [[32,36,41.5,46.5],[42.5,36,52,46.5],[32,47.5,41.5,58],[42.5,47.5,52,58]];
   courts.forEach(([a,b,c,d]) => {
     el("polygon", { points: pts([P(a,b,z5),P(c,b,z5),P(c,d,z5),P(a,d,z5)]), fill: "none", stroke: "#fff", "stroke-width": .45, opacity: .9 });
     el("polyline", { points: pts([P(a,(b+d)/2,z5),P(c,(b+d)/2,z5)]), stroke: "#fff", "stroke-width": .6, opacity: .9 });
   });
-  label(76, 33, z5 + 15, "5F 羽球場", { size: 4.6 });
-  // 燈：每面場上方一盞
+  label(42, 47, z5 + 15, "5F 羽球場", { size: 4.6 });
   const lamps = courts.map(([a,b,c,d]) => {
     const [lx, ly] = P((a+c)/2, (b+d)/2, z5 + 8);
     const g = el("g", { opacity: .15 });
@@ -688,15 +697,19 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.cla
     el("circle", { cx: lx, cy: ly, r: 1.1, fill: "#fff7d6" }, g);
     return g;
   });
-  // 5F 柱子與屋頂外框
   [[B.x0,B.y0],[B.x1,B.y0],[B.x1,B.y1],[B.x0,B.y1]].forEach(([x,y]) => el("line", { x1: P(x,y,z5)[0], y1: P(x,y,z5)[1], x2: P(x,y,z5+9)[0], y2: P(x,y,z5+9)[1], stroke: "#8a948f", "stroke-width": .6 }));
   el("polygon", { points: pts([P(B.x0,B.y0,z5+9),P(B.x1,B.y0,z5+9),P(B.x1,B.y1,z5+9),P(B.x0,B.y1,z5+9)]), fill: "rgba(21,25,27,.05)", stroke: "#8a948f", "stroke-width": .6 });
 
   // 電梯井（玻璃）與電梯車廂
-  const S = { x0: 64.5, y0: 46, x1: 71.5, y1: 49 };
+  const S = { x0: 40.5, y0: 60, x1: 47.5, y1: 63 };
   const carG = el("g", {});
   box(S.x0 + .6, S.y0 + .3, 0, S.x1 - .6, S.y1 - .3, 6.5, { top: "#3fae84", left: C.line, right: "#006f4b" }, carG);
   box(S.x0, S.y0, 0, S.x1, S.y1, z5 + 9, { top: "rgba(0,133,90,.10)", left: "rgba(0,133,90,.12)", right: "rgba(0,133,90,.18)", extra: { stroke: "rgba(0,111,75,.55)", "stroke-width": .35 } });
+
+  // 八德路上的正門（畫在大樓前面）
+  box(38.5, 67, 0, 40.5, 69, 9, { top: "#5c6662", left: "#3b4245", right: "#2c3235" });
+  box(47.5, 67, 0, 49.5, 69, 9, { top: "#5c6662", left: "#3b4245", right: "#2c3235" });
+  label(44, 68, 13.5, "中崙高中正門", { size: 4 });
 
   // 小綠點（就是你）
   const walker = el("g", {});
@@ -720,22 +733,22 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.cla
   let last = -1;
   const draw = p => {
     if (Math.abs(p - last) < 0.0005) return; last = p;
-    const pW = clamp(p / 0.42), pE = ease(clamp((p - 0.42) / 0.36)), p5 = clamp((p - 0.78) / 0.1), pL = clamp((p - 0.88) / 0.12);
+    const pW = clamp(p / 0.5), pE = ease(clamp((p - 0.56) / 0.26)), p5 = clamp((p - 0.82) / 0.08), pL = clamp((p - 0.9) / 0.1);
     walked.setAttribute("stroke-dashoffset", (1 - pW).toFixed(4));
     let pos;
-    if (p < 0.42) pos = along(pW);
-    else if (p < 0.78) pos = [68, 47.5, pE * z5];
-    else pos = [lerp(68, 75, p5), lerp(47.5, 34, p5), z5];
+    if (p < 0.56) pos = along(pW);
+    else if (p < 0.82) pos = [44, 61.5, pE * z5];
+    else pos = [lerp(44, 42, p5), lerp(61.5, 47, p5), z5];
     const [wx, wy] = P(...pos);
     walker.setAttribute("transform", `translate(${wx.toFixed(2)},${wy.toFixed(2)})`);
-    const carZ = p < 0.42 ? 0 : (p < 0.78 ? pE * z5 : z5);
+    const carZ = p < 0.56 ? 0 : (p < 0.82 ? pE * z5 : z5);
     const [, cy0] = P(0, 0, 0), [, cy1] = P(0, 0, carZ);
     carG.setAttribute("transform", `translate(0,${(cy1 - cy0).toFixed(2)})`);
     floorEl.textContent = Math.min(5, Math.floor(carZ / B.fh + 0.001) + 1) + "F";
-    floorEl.style.opacity = p > 0.38 ? 1 : 0.25;
+    floorEl.style.opacity = p > 0.5 ? 1 : 0.25;
     lamps.forEach((g, i) => g.setAttribute("opacity", (0.15 + 0.85 * clamp(pL * 1.6 - i * 0.15)).toFixed(2)));
     slab.setAttribute("fill", mix(C.wood0, C.wood1, pL));
-    const idx = p < 0.2 ? 0 : p < 0.42 ? 1 : p < 0.8 ? 2 : 3;
+    const idx = p < 0.1 ? 0 : p < 0.4 ? 1 : p < 0.56 ? 2 : 3;
     stops.forEach((li, i) => { li.classList.toggle("on", i === idx); li.classList.toggle("done", i < idx); });
     stopsBox.style.setProperty("--p", (idx / 3).toFixed(3));
     if (hint) hint.style.opacity = p > 0.05 ? 0 : 1;
