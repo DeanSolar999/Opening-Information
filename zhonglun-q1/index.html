@@ -5,13 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>水曜中崙｜2027 第一季季繳招募｜曜日羽球團</title>
-<meta name="description" content="每週三 19:00–21:00，每週兩小時只要 162 元。中崙高中 5 樓四面場，南京三民站 2 號出口走路不到 5 分鐘，新手友善。">
+<meta name="description" content="每週三 19:00–21:00，每週兩小時 180 元，曜日季繳成員九折 162 元。中崙高中 5 樓四面場，南京三民站 2 號出口走路不到 5 分鐘，新手友善。">
 <meta name="page-type" content="place">
 <meta name="site-kind" content="other">
 <meta name="page-kind" content="place">
 <meta name="theme-color" content="#15191b">
 <meta property="og:title" content="水曜中崙｜週三 7 點開打，9 點收拍">
-<meta property="og:description" content="每週兩小時只要 162 元。中崙高中 5 樓四面場，南京三民站 2 號出口走路不到 5 分鐘，新手友善。">
+<meta property="og:description" content="每週兩小時 180 元，曜日季繳成員九折 162 元。中崙高中 5 樓四面場，南京三民站 2 號出口走路不到 5 分鐘，新手友善。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://deansolar999.github.io/Opening-Information/zhonglun-q1/">
 <meta property="og:image" content="https://deansolar999.github.io/Opening-Information/zhonglun-q1/og.jpg">
@@ -167,6 +167,16 @@ h1{font:900 clamp(52px,17vw,140px)/1 var(--cjk);margin:18px 0 6px;letter-spacing
 .ticket .per{font-size:15px}
 .ticket .calc{margin-top:18px;padding-top:14px;border-top:1px dashed rgba(255,255,255,.5);font-size:16px}
 .ticket .calc s{text-decoration-thickness:2px}
+.transfer{margin-top:12px;padding:16px clamp(20px,4vw,34px);border:3px solid var(--line);border-radius:10px;background:#fff}
+.transfer p{margin:0}
+.t-head{display:flex;align-items:center;gap:10px;font-size:18px}
+.t-head .badge{display:inline-block;width:auto;height:auto;border:0;background:var(--line);color:#fff;font:700 13px/1 var(--cjk);padding:5px 8px;border-radius:3px}
+.t-who{margin-top:6px!important;font-size:15px;color:var(--muted);line-height:1.5}
+.t-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 16px;margin-top:10px;color:#006f4b}
+.t-price span{font-weight:900;font-size:18px}
+.t-price b{font:700 40px/1 var(--num);font-stretch:75%}
+.t-price b small{font:700 15px var(--cjk);margin-left:4px}
+.t-price b:last-child small{margin:0 4px 0 0}
 .seats{list-style:none;margin:0;padding:0}
 .seats li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--rule)}
 .seats li:first-child{border-top:1px solid var(--rule)}
@@ -284,6 +294,18 @@ h1{font:900 clamp(52px,17vw,140px)/1 var(--cjk);margin:18px 0 6px;letter-spacing
 .signup .btn{margin-top:14px;justify-content:center}
 .signup .btn:disabled{background:#5b8f7b;cursor:default}
 .lv{border:0;margin:10px 0 0;padding:0;min-width:0}
+.opt{border:0;margin:14px 0 0;padding:0;min-width:0}
+.opt legend{font-weight:700;font-size:15px;padding:0;margin-bottom:6px}
+.opt legend small{font-weight:500;color:var(--muted);margin-left:4px}
+.opt-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.chip{display:flex;align-items:center;gap:10px;min-height:50px;padding:10px 12px;border:2px solid #b9c3be;border-radius:6px;background:#fff;font-weight:700;font-size:15px;line-height:1.3;cursor:pointer;transition:border-color 160ms ease,background-color 160ms ease}
+.signup .chip input{flex:none;width:20px;height:20px;min-height:0;margin:0;padding:0;accent-color:var(--line)}
+.chip:has(input:checked){border-color:var(--line);background:#e3f2eb}
+.chip:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+.pay{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding:12px 16px;background:var(--sign);color:#fff;border-radius:6px}
+.pay span{flex:1 1 auto;font-weight:700;font-size:15px;line-height:1.3}
+.pay small{display:block;font-weight:500;font-size:13px;color:var(--sign-muted);margin-top:2px}
+.pay b{flex:none;font:700 clamp(24px,7vw,32px)/1 var(--num);font-stretch:75%;white-space:nowrap}
 .lv legend{font-weight:700;font-size:15px;padding:0;margin-bottom:6px}
 .lv-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:8px 8px 4px 0}
 .lv-o{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:84px;padding:10px 4px;border-radius:8px;background:var(--c);color:var(--t);cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.18);transition:transform 160ms var(--ease-out),opacity 160ms ease,box-shadow 160ms ease}
@@ -361,7 +383,7 @@ footer b{color:#fff}
       <ul class="facts">
         <li><span>每週三</span><b class="n">19:00–21:00</b></li>
         <li><span>場地</span><b class="n">4<small>面場</small></b></li>
-        <li class="hot"><span>每週兩小時</span><b class="n">只要 162<small>元</small></b></li>
+        <li class="hot"><span>每週兩小時</span><b class="n">180<small>元</small></b></li>
       </ul>
       <div class="go">
         <a class="btn js-join" href="#join"><span class="js-join-text">報名季繳</span><span class="arrow" aria-hidden="true">→</span></a>
@@ -432,13 +454,18 @@ footer b{color:#fff}
     <div class="wrap fare-grid">
       <div>
         <p class="kicker"><i></i>首季季繳招募</p>
-        <div class="ticket" aria-label="每週兩小時只要 162 元，整季 NT$1,944">
+        <div class="ticket" aria-label="每週兩小時 180 元，整季 NT$2,160">
           <div class="top"><span>水曜中崙・季票</span><span class="n">2027 Q1</span></div>
-          <div class="lead">每週兩小時，只要</div>
-          <div class="price n">162<small class="u">元</small></div>
-          <div class="season"><span>整季 12 場<br>一次繳</span><b class="n"><small>NT$</small>1,944</b></div>
-          <div class="calc">每次原價 <s class="n">180</s> 元，首季九折 <span class="nw"><b class="n">162</b> 元 × <b class="n">12</b> 場</span></div>
-          <ul class="save"><li>比每次臨打省 <b class="n">216</b> 元</li><li>一小時 <b class="n">81</b> 元</li><li>九折只限首季</li></ul>
+          <div class="lead">每週兩小時</div>
+          <div class="price n">180<small class="u">元</small></div>
+          <div class="season"><span>整季 12 場<br>一次繳</span><b class="n"><small>NT$</small>2,160</b></div>
+          <div class="calc"><span class="nw"><b class="n">180</b> 元 × <b class="n">12</b> 場</span>，一次繳清整季</div>
+          <ul class="save"><li>一小時 <b class="n">90</b> 元</li><li>整季固定名額</li></ul>
+        </div>
+        <div class="transfer" aria-label="曜日季繳成員轉乘優惠：九折，每週 162 元，整季 NT$1,944">
+          <p class="t-head"><span class="badge">轉乘</span><b>曜日老朋友專屬</b></p>
+          <p class="t-who">已有月曜、火曜、木曜、土曜任一團 <span class="nw">2027 Q1</span> 季繳，加報水曜中崙</p>
+          <div class="t-price"><span>九折</span><b class="n">162<small>元／週</small></b><b class="n"><small>整季 NT$</small>1,944</b></div>
         </div>
         <a class="btn js-join fare-btn" href="#join"><span class="js-join-text">報名季繳</span><span class="arrow" aria-hidden="true">→</span></a>
       </div>
@@ -477,7 +504,7 @@ footer b{color:#fff}
       <div>
         <p class="kicker"><i></i>終點站・5F 月台</p>
         <h2>週三晚上，中崙見</h2>
-        <p class="js-join-note">每週三 19:00–21:00，整季 12 場 <b class="n big">NT$1,944</b>，每週兩小時只要 162 元。</p>
+        <p class="js-join-note">每週三 19:00–21:00，整季 12 場 <b class="n big">NT$2,160</b>；已有其他曜日當季季繳，九折 <b class="n">NT$1,944</b>。</p>
         <form class="signup js-form" id="signup" hidden novalidate>
           <label for="f-nick">球友暱稱</label>
           <input id="f-nick" name="nick" type="text" autocomplete="nickname" maxlength="30" required placeholder="大家平常怎麼叫你">
@@ -492,9 +519,26 @@ footer b{color:#fff}
               <label class="lv-o" style="--c:#2f6fd6;--t:#fff"><input type="radio" name="level" value="藍・白金"><i aria-hidden="true">✓</i><span>藍<small>白金</small></span></label>
             </div>
           </fieldset>
+          <fieldset class="opt">
+            <legend>是否已有其他曜日 2027 Q1 季繳？</legend>
+            <div class="opt-row">
+              <label class="chip"><input type="radio" name="other" value="否"><span>否</span></label>
+              <label class="chip"><input type="radio" name="other" value="是"><span>是，享九折</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="opt" id="f-teams" hidden>
+            <legend>已報名的曜日團<small>（可複選，至少勾一個）</small></legend>
+            <div class="opt-row">
+              <label class="chip"><input type="checkbox" name="teams" value="月曜南港／中壢"><span>月曜南港／中壢</span></label>
+              <label class="chip"><input type="checkbox" name="teams" value="火曜成功"><span>火曜成功</span></label>
+              <label class="chip"><input type="checkbox" name="teams" value="木曜大同"><span>木曜大同</span></label>
+              <label class="chip"><input type="checkbox" name="teams" value="土曜華江"><span>土曜華江</span></label>
+            </div>
+          </fieldset>
+          <div class="pay" aria-live="polite"><span>應付金額<small id="f-pay-note">一般季繳 180 元 × 12 場</small></span><b class="n" id="f-pay">NT$2,160</b></div>
           <p class="err" id="f-err" role="alert" hidden></p>
           <button class="btn" type="submit" id="f-btn"><span>送出季繳報名</span><span class="arrow" aria-hidden="true">→</span></button>
-          <p class="fine">送出不等於錄取，依有效報名順序錄取，同一個 LINE ID 只算第一筆。</p>
+          <p class="fine">送出不等於錄取，依有效報名順序錄取，同一個 LINE ID 只算第一筆。九折會跟各團季繳名單核對，查無當季季繳需補差額 216 元。</p>
         </form>
         <div class="done" id="f-done" hidden tabindex="-1">
           <b>已收到你的報名</b>
@@ -506,6 +550,7 @@ footer b{color:#fff}
       <div>
         <ul class="rules">
           <li>本表只收季繳，當週臨打另外報名</li>
+          <li>其他曜日 2027 Q1 季繳成員加報九折，以各團名單核對為準</li>
           <li>送出不等於錄取，依有效報名順序錄取</li>
           <li>頁面不顯示錄取結果</li>
         </ul>
@@ -516,7 +561,7 @@ footer b{color:#fff}
 </main>
 
 <div class="bar" id="bar" hidden>
-  <div><b class="n">整季 NT$1,944</b><span>每週兩小時只要 162 元</span></div>
+  <div><b class="n">整季 NT$2,160</b><span>曜日季繳成員九折 1,944 元</span></div>
   <a class="btn js-join" href="#join"><span class="js-join-text">報名季繳</span><span class="arrow" aria-hidden="true">→</span></a>
 </div>
 
@@ -533,7 +578,10 @@ footer b{color:#fff}
 // 報名表連結：貼上 Google 表單網址就會自動開放報名；留空顯示「即將開放」
 // 報名資料送到 Google 表單的接收端，表單已連到後台試算表「表單回覆 1」；留空則顯示「即將進站」
 const FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSf7rupyhkBVdBysjhCkBz80aqMqx6uXfnPdPFM5TMPQh8FMmw/formResponse";
-const ENTRY = { nick: "entry.670807152", line: "entry.342430627", level: "entry.1695637787" };
+const ENTRY = { nick: "entry.670807152", line: "entry.342430627", level: "entry.1695637787",
+  // 九折資格：Google 表單新增 3 題「簡答」後，把 entry 編號貼進來
+  other: "", teams: "", amount: "" };
+const PRICE = { normal: 2160, member: 1944 };
 // LINE 社群或官方帳號連結：報名還沒開放時，給訪客一個「開放時通知我」的入口
 const LINE_URL = "";
 // 常見問題：只顯示有填答案的題目；全部空白時整區隱藏，不放假內容
@@ -620,6 +668,17 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.cla
   let signed = false; try { signed = localStorage.getItem(KEY) === "1"; } catch (e) {}
   if (open) { form.hidden = signed; done.hidden = !signed; }
   const showErr = m => { err.textContent = m; err.hidden = !m; };
+  const teamsBox = document.getElementById("f-teams"), pay = document.getElementById("f-pay"), payNote = document.getElementById("f-pay-note");
+  const fmt = n => "NT$" + n.toLocaleString("en-US");
+  const isMember = () => { const o = form.querySelector('input[name="other"]:checked'); return !!o && o.value === "是"; };
+  const syncOther = () => {
+    const m = isMember();
+    teamsBox.hidden = !m;
+    if (!m) form.querySelectorAll('input[name="teams"]').forEach(c => c.checked = false);
+    pay.textContent = fmt(m ? PRICE.member : PRICE.normal);
+    payNote.textContent = m ? "曜日季繳成員九折 162 元 × 12 場" : "一般季繳 180 元 × 12 場";
+  };
+  form.querySelectorAll('input[name="other"]').forEach(r => r.addEventListener("change", syncOther));
   form.addEventListener("submit", async e => {
     e.preventDefault();
     const nick = form.nick.value.trim(), line = form.line.value.trim();
@@ -627,9 +686,16 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.cla
     if (!nick) { showErr("請填球友暱稱"); form.nick.focus(); return; }
     if (!line) { showErr("請填 LINE ID，錄取結果會用 LINE 通知"); form.line.focus(); return; }
     if (!level) { showErr("請選擇你的強度"); form.querySelector('input[name="level"]').focus(); return; }
+    const otherEl = form.querySelector('input[name="other"]:checked');
+    if (!otherEl) { showErr("請選擇是否已有其他曜日季繳"); form.querySelector('input[name="other"]').focus(); return; }
+    const member = otherEl.value === "是";
+    const teams = [...form.querySelectorAll('input[name="teams"]:checked')].map(c => c.value);
+    if (member && !teams.length) { showErr("請勾選你已報名的曜日團"); form.querySelector('input[name="teams"]').focus(); return; }
     showErr(""); btn.disabled = true; btn.firstElementChild.textContent = "送出中…";
     try {
       const body = new URLSearchParams({ [ENTRY.nick]: nick, [ENTRY.line]: line, [ENTRY.level]: level });
+      const extra = { other: otherEl.value, teams: member ? teams.join("、") : "", amount: String(member ? PRICE.member : PRICE.normal) };
+      for (const k in extra) if (ENTRY[k] && extra[k]) body.append(ENTRY[k], extra[k]);
       await fetch(FORM_ACTION, { method: "POST", mode: "no-cors", body });
       try { localStorage.setItem(KEY, "1"); } catch (e2) {}
       form.hidden = true; done.hidden = false; done.focus();
