@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<script>matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("m-enter")</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>日曜銘傳｜2027 第一季季繳招募｜曜日羽球團</title>
+<meta name="description" content="每週日 13:00–17:00 四小時 280 元 銘傳國小四面場 公館站 2 號出口即達 季繳只收 26 位">
+<meta name="theme-color" content="#15191b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%232c5f5a%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2738%27 font-weight=%27900%27 text-anchor=%27middle%27 fill=%27%23f2e8d5%27 font-family=%27serif%27%3E%E6%97%A5%3C/text%3E%3C/svg%3E">
+<meta property="og:title" content="日曜銘傳｜週日下午四小時 只要 280 元">
+<meta property="og:description" content="銘傳國小四面場 公館站 2 號出口即達 季繳只收 26 位 額滿改候補">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://deansolar999.github.io/Opening-Information/mingchuan-q1/">
+<meta property="og:image" content="https://deansolar999.github.io/Opening-Information/mingchuan-q1/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: 像 LINE 群組裡團長的發文 短句 換行 偶爾一個表情貼
+IDEA: 跟水曜中崙同一套捷運站牌系統 這次停靠 G07 公館 週日下午班次
+PICTURE: 場館實照當首屏底圖 上面壓站名牌 價格區是一張大字對比票
+COLOUR and TYPE: 白底 站牌深灰 松山新店線綠 Noto Sans TC 900 大字 Instrument Sans 窄體數字
+LAYOUT: 站名牌 → 綠色順路帶 → 302 坪大字 → 時刻板 → 價格對比票 → 報名
+*/
+:root{
+  --bg:#ffffff;--surface:#eef1ef;--ink:#15191b;--muted:#5c6662;
+  --sun:#ffb51e;--dusk:#f26b1d;--line:#00855a;--line-dk:#006f4b;--line-ink:#ffffff;--sign:#15191b;--sign-2:#222628;--sign-muted:#9d9fa0;
+  --rule:#d5dbd8;
+  --cjk:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --num:"Instrument Sans","Noto Sans TC",system-ui,sans-serif;
+  --ease-out:cubic-bezier(0.23,1,0.32,1);
+  --w:min(1280px,calc(100% - 2 * clamp(20px,6.5vw,96px)));
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 var(--cjk);-webkit-font-smoothing:antialiased;overflow-x:clip}
+.wrap{width:var(--w);margin-inline:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--line);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:12px;top:12px;z-index:40;background:#fff;color:var(--ink);padding:10px 14px;clip-path:inset(50%)}.skip:focus{clip-path:none}
+.n{font-family:var(--num);font-variant-numeric:tabular-nums;font-stretch:80%}
+.nw{white-space:nowrap}
+h2{font:900 clamp(30px,6vw,44px)/1.2 var(--cjk);margin:0 0 14px;letter-spacing:.02em;text-wrap:balance;word-break:keep-all}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:15px;color:var(--muted);margin:0 0 10px;position:relative}
+.kicker i{width:16px;height:16px;border-radius:50%;background:#fff;border:4px solid var(--line);box-sizing:border-box;flex:none}
+main{position:relative}
+@media(min-width:1100px){
+  main::before{content:"";position:absolute;top:0;bottom:0;left:calc((100% - var(--w)) / 2 - 46px);width:8px;background:var(--line);z-index:1}
+  .kicker i{position:absolute;left:-54px;top:50%;width:24px;height:24px;margin-top:-12px;border-width:6px;z-index:2}
+}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 22px;border-radius:6px;background:var(--line);color:var(--line-ink);font:700 18px/1 var(--cjk);text-decoration:none;border:0;cursor:pointer;transition:transform 160ms var(--ease-out),background-color 160ms ease}
+.btn:active{transform:scale(0.97)}
+.btn .arrow{font-family:var(--num);font-size:22px}
+@media(hover:hover) and (pointer:fine){.btn:hover{background:var(--line-dk)}}
+
+/* 1 站名牌 */
+.hero{position:relative;background:var(--sign);color:#fff;min-height:100svh;display:flex;flex-direction:column}
+.nav{position:relative;z-index:3;background:var(--sign);border-bottom:1px solid #2c3235}
+.nav .wrap{display:flex;align-items:center;gap:8px 22px;min-height:60px}
+.nav .brand{font-weight:900;color:#fff;text-decoration:none;margin-right:auto;white-space:nowrap}
+.nav .links{display:flex;gap:18px;font-size:15px}
+.nav .links a{color:#c9cfcc;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+@media(hover:hover) and (pointer:fine){.nav .links a:hover{color:#fff}}
+.nav .btn{min-height:44px;font-size:15px;padding:0 16px}
+@media(max-width:760px){.nav .links,.nav .btn{display:none}}
+.photo{position:relative;margin:0;flex:1 1 auto;min-height:clamp(220px,34vh,520px);overflow:hidden}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
+.photo figcaption{position:absolute;left:12px;top:10px;font-size:13px;color:#fff;background:rgba(21,25,27,.72);padding:4px 10px;border-radius:4px}
+.sign{position:relative;margin-top:-64px;padding-bottom:40px}
+.plate{background:var(--sign);border-top:8px solid var(--line);border-radius:6px 6px 0 0;padding:22px clamp(18px,4vw,36px) 4px}
+.code{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;color:var(--sign-muted);font-size:15px;margin:0}
+.badge{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#fff;color:var(--ink);border:6px solid var(--line);font:700 17px/1 var(--num);font-stretch:85%}
+.code b{color:#fff;font-size:18px}
+.code .en{font-family:var(--num);letter-spacing:.02em}
+.cat{margin:14px 0 0;font-weight:700;font-size:15px;color:#fff;display:inline-block;background:var(--line);padding:3px 10px;border-radius:3px}
+h1{font:900 clamp(52px,17vw,140px)/1 var(--cjk);margin:14px 0 8px;letter-spacing:.04em;white-space:nowrap}
+.pitch{font:700 clamp(20px,4.6vw,30px)/1.45 var(--cjk);margin:0 0 6px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 18px;margin:20px 0 0;padding:0;list-style:none;border-top:1px solid #343a3d}
+.facts li{padding:14px 0;border-bottom:1px solid #343a3d}
+.facts span{display:block;font-size:13px;color:var(--sign-muted)}
+.facts b{font:700 24px/1.3 var(--num);font-stretch:80%;white-space:nowrap}
+.facts b small{font:500 15px var(--cjk);margin-left:4px}
+.facts .hot b{color:#7ee2b8}
+.facts em{display:block;font-style:normal;font-size:13px;color:var(--sign-muted);margin-top:2px;line-height:1.4}
+.facts em s{text-decoration-thickness:2px}
+.go{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;margin-top:24px}
+.seat-tag{display:inline-flex;align-items:center;gap:10px;margin:0;font-weight:700;font-size:16px}
+.seat-tag b{font:700 30px/1 var(--num);font-stretch:75%;color:var(--sun)}
+.seat-tag i{width:10px;height:10px;border-radius:50%;background:var(--sun);flex:none}
+.m-enter [data-enter] .plate{opacity:0;transform:translateY(12px)}
+[data-enter] .plate{transition:opacity 320ms var(--ease-out),transform 320ms var(--ease-out)}
+
+/* 2 綠色順路帶 */
+.dest{background:var(--line);color:#fff;padding:clamp(44px,7vw,88px) 0}
+.dest-k{margin:0 0 18px;font-weight:700;font-size:15px;color:#fff;display:flex;align-items:center;gap:10px}
+.dest-k::before{content:"";width:16px;height:16px;border-radius:50%;border:4px solid #fff;box-sizing:border-box}
+.dest-rows{list-style:none;margin:0;padding:0}
+.dest-rows li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:6px clamp(16px,3vw,40px);align-items:baseline;padding:clamp(16px,2.4vw,26px) 0;border-top:2px solid rgba(255,255,255,.35)}
+.dest-rows li:last-child{border-bottom:2px solid rgba(255,255,255,.35)}
+.dest .from{font-weight:700;font-size:clamp(15px,1.6vw,18px);color:#fff;display:flex;align-items:center;gap:10px}
+.dest .from::after{content:"→";font-family:var(--num);font-size:1.2em}
+.dest .from b{font-size:1.15em;color:#fff}
+.dest .to{font:700 clamp(21px,6vw,44px)/1.35 var(--cjk);letter-spacing:.01em;word-break:keep-all;overflow-wrap:anywhere}
+.dest .to span{display:block}
+.dest strong{font-weight:900;background:linear-gradient(transparent 62%,rgba(21,25,27,.32) 62%);padding:0 2px}
+@media(max-width:760px){.dest-rows li{grid-template-columns:minmax(0,1fr)}}
+
+/* 3 為什麼選銘傳 */
+.why{padding:clamp(56px,9vw,104px) 0}
+.why-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:start}
+.ping{display:flex;align-items:flex-end;gap:10px;margin:6px 0 6px;color:var(--line)}
+.ping b{font:700 clamp(120px,34vw,260px)/.82 var(--num);font-stretch:75%;letter-spacing:-.02em}
+.ping span{font:900 clamp(28px,6vw,48px)/1 var(--cjk);color:var(--ink);padding-bottom:.25em}
+.why-sub{font-weight:700;font-size:clamp(18px,3.6vw,22px);margin:0 0 22px}
+.pts{list-style:none;margin:0;padding:0}
+.pts li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;padding:16px 0;border-top:1px solid var(--rule)}
+.pts li:last-child{border-bottom:1px solid var(--rule)}
+.pts .k{grid-row:1/3;font:700 26px/1 var(--num);font-stretch:75%;color:var(--line);padding-top:3px}
+.pts b{font-size:19px;line-height:1.4}
+.pts p{grid-column:2;margin:0;color:var(--muted);font-size:15px}
+.where{margin-top:22px;padding:16px 18px;background:var(--surface);border-radius:6px;font-size:15px}
+.where p{margin:0}
+.where .addr{font-weight:700;font-size:16px}
+.where a{display:inline-flex;align-items:center;min-height:44px;color:var(--line-dk);font-weight:700;text-underline-offset:4px}
+.tall{margin:0}
+.tall img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:6px}
+.tall figcaption{font-size:14px;color:var(--muted);padding-top:8px}
+
+/* 4 時刻板 */
+.board{background:var(--sign);color:#fff;padding:clamp(56px,9vw,100px) 0}
+.board h2{color:#fff}
+.board .kicker{color:var(--sign-muted)}
+.board .kicker i{background:var(--sign)}
+.next{display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin:6px 0 0;padding:10px 16px;background:var(--sun);color:var(--ink);border-radius:4px;font-weight:700}
+.next span{font:700 15px var(--cjk)}
+.next b{font:700 26px/1 var(--num);font-stretch:80%}
+.next:empty{display:none}
+.rows{margin-top:28px;border-top:2px solid #3b4245}
+.month{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;align-items:center;padding:16px 0;border-bottom:1px solid #3b4245}
+.month>b{font:700 30px/1 var(--num);font-stretch:75%}
+.month>b small{font:500 15px var(--cjk);margin-left:2px;color:var(--sign-muted)}
+.days{display:flex;flex-wrap:wrap;gap:8px}
+.day{min-width:56px;height:52px;display:grid;place-items:center;border-radius:4px;background:var(--sign-2);font:700 24px/1 var(--num);font-stretch:80%;font-variant-numeric:tabular-nums}
+.day.off{display:flex;gap:6px;background:none;border:1px dashed #5b6366;color:#8d9496;font:500 14px/1.2 var(--cjk);padding:0 10px}
+.day.off s{font:700 20px var(--num);font-stretch:80%}
+.day.past{opacity:.38}
+.day.is-next{background:var(--sun);color:var(--ink);box-shadow:0 0 0 3px var(--sign),0 0 0 5px var(--sun)}
+.total{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;margin-top:18px;color:var(--sign-muted);font-size:15px}
+.total b{color:#fff}
+
+/* 5 價格 */
+.fare{padding:clamp(56px,9vw,104px) 0}
+.fare-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,64px);align-items:start}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.35fr);align-items:end;gap:10px clamp(10px,2.4vw,24px);margin:8px 0 22px}
+.vs .was,.vs .now{display:flex;flex-direction:column}
+.vs b{white-space:nowrap}
+.vs span{font-weight:700;font-size:15px;color:var(--muted);line-height:1.3}
+.vs .was b{font:700 clamp(46px,15vw,120px)/1 var(--num);font-stretch:75%;color:#6f7874;position:relative;width:max-content}
+.vs .was b::after{content:"";position:absolute;left:-4%;right:-4%;top:50%;height:clamp(5px,1.2vw,9px);background:#d64545;transform:rotate(-12deg);border-radius:4px}
+.vs .to{font:700 clamp(24px,6vw,56px)/1 var(--num);color:var(--ink);padding-bottom:.35em}
+.vs .now span{color:var(--line-dk)}
+.vs .now b{font:700 clamp(74px,23vw,180px)/.9 var(--num);font-stretch:75%;color:var(--line)}
+.vs .now b small{font:900 clamp(18px,5vw,34px) var(--cjk);color:var(--ink);margin-left:4px}
+.ticket{position:relative;background:var(--line);color:#fff;border-radius:10px;padding:24px clamp(20px,4vw,34px) 22px;overflow:hidden}
+.ticket::after{content:"";position:absolute;right:-1px;top:0;bottom:0;width:14px;background:radial-gradient(circle at 100% 50%,var(--bg) 6px,transparent 6.5px) 0 0/14px 22px repeat-y}
+.ticket .top{display:flex;justify-content:space-between;gap:12px;font-size:14px;font-weight:700}
+.ticket .season{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:12px 16px;background:rgba(0,0,0,.18);border-radius:6px}
+.ticket .season span{font-weight:700;font-size:15px;line-height:1.35}
+.ticket .season b{font:700 clamp(38px,11vw,64px)/1 var(--num);font-stretch:75%;white-space:nowrap}
+.ticket .season small{font:700 18px var(--cjk);margin-right:4px;vertical-align:.7em}
+.ticket .calc{margin-top:14px;font-size:16px}
+.save{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.save li{background:#fff;color:#004d34;font-weight:700;font-size:14px;padding:5px 10px;border-radius:3px}
+.save b{font-size:16px}
+.transfer{margin-top:12px;padding:16px clamp(20px,4vw,34px);border:3px solid var(--line);border-radius:10px;background:#fff}
+.transfer p{margin:0}
+.t-head{display:flex;align-items:center;gap:10px;font-size:18px}
+.t-head em{font-style:normal;background:var(--line);color:#fff;font:700 13px/1 var(--cjk);padding:5px 8px;border-radius:3px}
+.t-who{margin-top:6px!important;font-size:15px;color:var(--muted);line-height:1.5}
+.t-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 16px;margin-top:10px;color:var(--line-dk)}
+.t-price span{font-weight:900;font-size:18px}
+.t-price b{font:700 40px/1 var(--num);font-stretch:75%}
+.t-price b small{font:700 15px var(--cjk);margin-left:4px}
+.t-price b.s small{margin:0 4px 0 0}
+.seats{list-style:none;margin:0;padding:0}
+.seats li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--rule)}
+.seats li:first-child{border-top:1px solid var(--rule)}
+.seats b{font:700 44px/1 var(--num);font-stretch:75%}
+.seats li.hot b{color:var(--line)}
+.seats span{font-weight:700}
+.seats p{grid-column:2;margin:0;font-size:15px;color:var(--muted)}
+.pay-how{margin-top:20px;padding:16px 18px;background:var(--surface);border-radius:6px;font-size:15px}
+.pay-how b{display:block;font-size:16px;margin-bottom:4px}
+.pay-how p{margin:0}
+.pay-how .warn{margin-top:8px;font-weight:700;color:#8a2a1f}
+.bank{margin-top:10px;padding:10px 12px;border:2px dashed #b9c3be;border-radius:6px;color:var(--muted)}
+.bank.ok{border-style:solid;border-color:var(--line);color:var(--ink);font-weight:700}
+.fare-btn{margin-top:18px}
+
+/* 6 實照 */
+.gallery{padding:0 0 clamp(56px,9vw,104px)}
+.pics{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:22px}
+.pics figure{margin:0}
+.pics img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
+.pics figcaption{font-size:14px;color:var(--muted);padding-top:8px}
+
+/* 7 FAQ */
+.faq{padding:clamp(56px,9vw,96px) 0;background:var(--surface)}
+.faq-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,64px)}
+.faq dl{margin:0}
+.faq dt{font-weight:900;font-size:18px;padding-top:16px;border-top:1px solid var(--rule)}
+.faq dd{margin:6px 0 16px;color:var(--muted);white-space:pre-line}
+
+/* 8 報名 */
+.join{padding:clamp(56px,9vw,96px) 0}
+.join-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.join .lead{margin:0 0 6px;color:var(--muted)}
+.full{margin:12px 0 0;padding:12px 16px;background:#fff4e5;border-left:6px solid #e08a00;border-radius:6px;font-weight:700}
+.signup{display:grid;gap:6px;max-width:460px;margin-top:14px}
+.signup label.f{font-weight:700;font-size:15px;margin-top:10px}
+.signup label.f small{font-weight:500;color:var(--muted);margin-left:4px}
+.signup input[type=text],.signup input[type=tel],.signup textarea{font:16px/1.4 var(--cjk);min-height:50px;padding:10px 14px;border:2px solid #b9c3be;border-radius:6px;background:#fff;color:var(--ink);width:100%}
+.signup textarea{min-height:84px;resize:vertical}
+.signup input:focus,.signup textarea:focus{outline:none;border-color:var(--line);box-shadow:0 0 0 3px rgba(0,133,90,.2)}
+.opt{border:0;margin:12px 0 0;padding:0;min-width:0}
+.opt legend{font-weight:700;font-size:15px;padding:0;margin-bottom:6px}
+.opt legend small{font-weight:500;color:var(--muted);margin-left:4px}
+.opt-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opt-row.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.opt-row.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.chip{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:8px 6px;border:2px solid #b9c3be;border-radius:6px;background:#fff;font-weight:700;font-size:15px;line-height:1.3;cursor:pointer;text-align:center;transition:border-color 160ms ease,background-color 160ms ease}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip{position:relative}
+.chip:has(input:checked){border-color:var(--line);background:#e3f2eb;color:#004d34}
+.chip:has(input:checked)::before{content:"✓";font:900 14px/1 var(--num);color:var(--line)}
+.chip:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+.amt{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding:12px 16px;background:var(--sign);color:#fff;border-radius:6px}
+.amt span{flex:1 1 auto;font-weight:700;font-size:15px;line-height:1.3}
+.amt small{display:block;font-weight:500;font-size:13px;color:var(--sign-muted);margin-top:2px}
+.amt b{flex:none;font:700 clamp(26px,7vw,34px)/1 var(--num);font-stretch:75%;white-space:nowrap}
+.signup .btn{margin-top:16px;justify-content:center}
+.signup .btn:disabled{background:#5b8f7b;cursor:default}
+.err{margin:6px 0 0;color:#b3261e;font-weight:700;font-size:15px}
+.fine{margin:8px 0 0;font-size:14px;color:var(--muted)}
+.done{margin-top:16px;max-width:460px;background:var(--surface);border-left:6px solid var(--line);border-radius:6px;padding:18px 18px 16px}
+.done:focus{outline:none}
+.done:focus-visible{outline:3px solid var(--line);outline-offset:3px}
+.done>b{display:block;font-size:22px;color:var(--line-dk)}
+.done p{margin:8px 0 0;color:var(--ink);font-size:16px}
+.done .due{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:12px;padding:12px 14px;background:#fff;border-radius:6px;font-weight:700}
+.done .due span{white-space:nowrap}
+.done .due b{font:700 30px/1 var(--num);font-stretch:75%;color:var(--line-dk)}
+.done ol{margin:10px 0 0;padding-left:1.3em;font-size:15px;color:var(--muted)}
+.rules{margin:0;padding:0;list-style:none;font-size:16px}
+.rules li{padding:12px 0;border-bottom:1px solid var(--rule)}
+.rules li:first-child{border-top:1px solid var(--rule)}
+.btn.line{background:#06c755;color:#fff;margin-top:16px;font-size:16px}
+@media(hover:hover) and (pointer:fine){.btn.line:hover{background:#05a948}}
+
+.club{padding:28px 0;border-top:1px solid var(--rule)}
+.club p{margin:0;max-width:44em;color:var(--muted);font-size:15px}
+.club b{color:var(--ink)}
+footer{background:var(--sign);color:var(--sign-muted);padding:28px 0 36px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+footer b{color:#fff}
+
+/* 底部固定報名條（手機） */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--sign);color:#fff;box-shadow:0 -4px 16px rgba(0,0,0,.25);transition:transform 220ms var(--ease-out)}
+.bar.off{transform:translateY(110%)}
+.bar b{display:block;font-size:17px;line-height:1.2}
+.bar b em{font-style:normal;color:var(--sun);font-family:var(--num);font-size:22px;font-stretch:80%}
+.bar span{font-size:13px;color:var(--sign-muted)}
+.bar .btn{min-height:48px;font-size:16px;padding:0 18px;flex:none}
+@media(min-width:761px){.bar{display:none}}
+
+@media(max-width:760px){
+  .plate{display:flex;flex-direction:column}
+  .facts{gap:0 10px;grid-template-columns:minmax(0,1.5fr) minmax(0,.75fr) minmax(0,1.1fr)}
+  .facts b{font-size:clamp(16px,4.6vw,19px)}
+  .facts b small{font-size:13px;margin-left:2px}
+  .photo{min-height:clamp(190px,28vh,300px)}
+  .sign{margin-top:-40px}
+  .hero{min-height:calc(100svh - 72px)}
+  .hero .go{display:none}
+  .plate{padding-bottom:18px}
+  footer{padding-bottom:calc(36px + 72px + env(safe-area-inset-bottom))}
+  .why-grid,.fare-grid,.join-grid,.faq-grid{grid-template-columns:minmax(0,1fr)}
+  .tall img{aspect-ratio:4/3}
+}
+@media(max-width:420px){
+  body{font-size:16px}
+  .vs{grid-template-columns:auto auto;justify-content:start;column-gap:16px}
+  .vs .now{grid-column:1/-1}
+  .vs .to{display:none}
+  .vs .now b{font-size:clamp(96px,30vw,140px)}
+  .month{grid-template-columns:minmax(0,1fr);gap:10px}
+  .day{min-width:48px;height:46px;font-size:21px}
+  .opt-row.five{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pics{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+  .btn{transition-property:background-color}
+  .m-enter [data-enter] .plate{transform:none}
+  .seat-tag i{animation:none}
+  .bar{transition:none}
+}
+
+/* 日曜主題色：橘 */
+h1 .d{color:var(--sun)}
+/* 3 立體路線圖 */
+.route{padding:clamp(48px,8vw,96px) 0 0}
+.route-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:8px clamp(24px,5vw,64px);align-items:end}
+.route-head p{color:var(--muted);margin:0 0 12px}
+.route-head .addr{font-weight:700;color:var(--ink);margin:0}
+.route-head a{display:inline-flex;align-items:center;min-height:44px;color:var(--line-dk);font-weight:700;text-underline-offset:4px}
+.ride{position:relative}
+.stage{padding:20px 0}
+.stage-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,4vw,56px);align-items:center}
+.scene{position:relative;background:#2c5f5a;border-radius:10px;padding:clamp(10px,2vw,22px)}
+.scene svg{display:block;width:100%;height:auto;max-height:66svh}
+.hint{position:absolute;left:16px;bottom:10px;margin:0;font-size:13px;color:#d6e6e2;transition:opacity 200ms ease}
+.stops{list-style:none;margin:0;padding:0 0 0 40px;position:relative}
+.stops::before{content:"";position:absolute;left:11px;top:10px;bottom:10px;width:6px;border-radius:3px;background:var(--rule)}
+.stops::after{content:"";position:absolute;left:11px;top:10px;width:6px;border-radius:3px;background:var(--line);height:calc((100% - 20px) * var(--p,1))}
+.stops li{position:relative;padding:0 0 22px;color:var(--muted);transition:color 200ms ease}
+.stops li:last-child{padding-bottom:0}
+.stops li::before{content:"";position:absolute;left:-38px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;border:5px solid var(--rule);box-sizing:border-box;transition:border-color 200ms ease,background-color 200ms ease}
+.stops li.on,.stops li.was{color:var(--ink)}
+.stops li.on::before,.stops li.was::before{border-color:var(--line)}
+.stops li.on::before{background:var(--line)}
+.stops .t{display:block;font-family:var(--num);font-stretch:85%;font-weight:700;color:var(--line-dk);font-size:14px}
+.stops b{display:block;font-size:19px;line-height:1.35}
+.stops p{margin:2px 0 0;font-size:15px}
+.scrolly .stage{position:sticky;top:var(--st,0px);padding:12px 0}
+.route-note{margin:14px auto 0;font-size:13px;color:var(--muted)}
+.sunday .after{padding:clamp(40px,7vw,80px) 0 clamp(56px,9vw,104px)}
+.sunday .after h2{margin-bottom:18px}
+@media(max-width:760px){
+  .route-head{grid-template-columns:minmax(0,1fr)}
+  .stage-grid{grid-template-columns:minmax(0,1fr);gap:8px}
+  .stage-grid .scene{order:-1}
+  .scrolly .stops{min-height:92px}
+  .scrolly .stops::before,.scrolly .stops::after{display:none}
+  .scrolly .stops li{display:none;padding:0}
+  .scrolly .stops li.on{display:block}
+  .scene{overflow:hidden;padding:6px 0;border-radius:8px}
+  .scene svg{max-height:58svh;width:108%;margin-left:-4%}
+}
+
+/* ================= 雜誌大圖版・剪紙海報色 ================= */
+:root{
+  --paper:#f2e8d5;--paper-2:#e8dbc2;--paper-3:#dccbad;--deep:#2c5f5a;--deep-2:#234c48;--brick:#c8553d;--brick-dk:#a8432e;
+  --ink:#1f2a2c;--muted:#5e6663;--rule:#cdbb9c;--bg:var(--paper);--surface:var(--paper-2);
+  --line:var(--deep);--line-dk:var(--deep-2);--sun:var(--brick);--sign:#1f2a2c;--sign-2:#2b3739;
+  --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
+}
+body{background:var(--paper);color:var(--ink)}
+h2{font-family:var(--serif);font-weight:900;font-size:clamp(32px,6.4vw,58px);line-height:1.15;letter-spacing:.01em}
+.kicker{color:var(--brick);letter-spacing:.08em}
+.kicker i{border-color:var(--brick);background:var(--paper)}
+@media(min-width:1100px){main::before{background:var(--deep)}}
+.btn{background:var(--brick);color:#fff;border-radius:2px}
+@media(hover:hover) and (pointer:fine){.btn:hover{background:var(--brick-dk)}}
+:focus-visible{outline-color:var(--brick)}
+
+/* 封面 */
+.hero{position:relative;min-height:100svh;background:var(--ink);color:var(--paper);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.hero .photo{position:absolute;inset:0;min-height:0;margin:0}
+.hero .photo img{object-position:50% 45%}
+.hero .photo::after{content:"";position:absolute;inset:0;background:rgba(31,42,44,.56)}
+.hero .photo figcaption{left:auto;right:14px;top:auto;bottom:12px;z-index:2;background:none;color:rgba(242,232,213,.8);padding:0}
+.nav{position:absolute;top:0;left:0;right:0;background:none;border-bottom:1px solid rgba(242,232,213,.22)}
+.nav .brand{color:var(--paper)}
+.nav .links a{color:rgba(242,232,213,.8)}
+.sign{position:relative;z-index:2;margin-top:0;padding:110px 0 clamp(28px,5vw,56px)}
+.plate{background:none;border-top:0;padding:0}
+.issue{display:flex;flex-wrap:wrap;gap:4px 0;margin:0 0 6px;font-size:14px;font-weight:700;letter-spacing:.12em;color:rgba(242,232,213,.85)}
+.issue span+span::before{content:"／";margin:0 8px;color:var(--brick)}
+.cat{background:var(--brick);border-radius:0;letter-spacing:.1em}
+h1{font-family:var(--serif);font-weight:900;font-size:clamp(76px,22vw,220px);line-height:.95;letter-spacing:.02em;margin:18px 0 14px;color:var(--paper)}
+h1 .d{color:var(--brick)}
+.pitch{font-family:var(--serif);font-weight:700;color:var(--paper)}
+.code{color:rgba(242,232,213,.8);margin-top:18px}
+.code b{color:var(--paper)}
+.badge{border-color:#00855a}
+.facts{border-top-color:rgba(242,232,213,.3)}
+.facts li{border-bottom-color:rgba(242,232,213,.3)}
+.facts span,.facts em{color:rgba(242,232,213,.72)}
+.facts .hot b{color:#ffb39f}
+.seat-tag b{color:#ffb39f}
+.seat-tag i{background:#ffb39f}
+.hero .plate{display:flex;flex-direction:column}
+.hero .code{order:5}
+
+/* 順路帶：深藍綠滿版 */
+.dest{background:var(--deep)}
+.dest-k::before{border-color:var(--paper)}
+.dest .to{font-family:var(--serif);font-weight:900}
+.dest strong{background:linear-gradient(transparent 62%,rgba(200,85,61,.75) 62%)}
+.dest-rows li{border-top-color:rgba(242,232,213,.28)}
+.dest-rows li:last-child{border-bottom-color:rgba(242,232,213,.28)}
+
+/* 路線區 */
+.route{background:var(--paper)}
+.route-head .addr{font-family:var(--serif)}
+.route-head a,.where a{color:var(--brick-dk)}
+.stops li::before{background:var(--paper);border-color:var(--rule)}
+.stops::before{background:var(--rule)}
+.stops::after{background:var(--brick)}
+.stops li.on::before,.stops li.was::before{border-color:var(--brick)}
+.stops li.on::before{background:var(--brick)}
+.stops .t{color:var(--brick-dk)}
+.scene{background:var(--deep);border-radius:2px}
+
+/* 雜誌跨頁：文字＋滿版直幅照 */
+.sunday .after{width:100%;max-width:none;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;align-items:stretch;margin-top:clamp(40px,7vw,80px);background:var(--paper-2)}
+.sunday .after>div{padding:clamp(40px,7vw,96px) clamp(20px,6.5vw,96px)}
+.sunday .after .tall{position:relative;min-height:420px}
+.sunday .after .tall img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0}
+.sunday .after .tall figcaption{position:absolute;left:16px;bottom:14px;color:var(--paper);font-weight:700;padding:0}
+.pts li{border-color:var(--rule)}
+.pts .k{color:var(--brick);font-family:var(--serif);font-stretch:normal}
+.where{background:var(--paper);border-radius:0}
+
+/* 時刻板：紙張色 */
+.board{background:var(--paper);color:var(--ink)}
+.board h2{color:var(--ink)}
+.board .kicker{color:var(--brick)}
+.board .kicker i{background:var(--paper)}
+.rows{border-top:3px solid var(--ink)}
+.month{border-bottom:1px solid var(--rule)}
+.month>b{font-family:var(--serif);font-stretch:normal}
+.month>b small{color:var(--muted)}
+.day{background:#fffaf0;color:var(--ink);border:1px solid var(--rule);border-radius:2px}
+.day.off{border:1px dashed var(--rule);color:var(--muted)}
+.day.past{opacity:.4}
+.day.is-next{background:var(--brick);color:#fff;border-color:var(--brick);box-shadow:none}
+.next{background:var(--ink);color:var(--paper);border-radius:0}
+.total{color:var(--muted)}
+.total b{color:var(--ink)}
+
+/* 價格：滿版照片底 + 紙卡 */
+.fare{position:relative;background:var(--ink) url(hall-center.webp) center/cover no-repeat;padding:clamp(56px,10vw,120px) 0}
+.fare::before{content:"";position:absolute;inset:0;background:rgba(31,42,44,.62)}
+.fare>.wrap{position:relative}
+.fare-grid{background:var(--paper);padding:clamp(22px,4vw,48px);box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.fare .kicker i{background:var(--paper)}
+.vs .was b{font-family:var(--serif);font-stretch:normal;color:#8a8478}
+.vs .was b::after{background:var(--brick)}
+.vs .now b{font-family:var(--serif);font-stretch:normal;color:var(--deep)}
+.vs .now span{color:var(--brick-dk)}
+.ticket{background:var(--deep);border-radius:2px}
+.ticket::after{background:radial-gradient(circle at 100% 50%,var(--paper) 6px,transparent 6.5px) 0 0/14px 22px repeat-y}
+.ticket .season b{font-family:var(--serif);font-stretch:normal}
+.save li{background:var(--paper);color:var(--deep-2)}
+.transfer{border-color:var(--brick);background:#fffaf0;border-radius:2px}
+.t-head em{background:var(--brick)}
+.t-price{color:var(--brick-dk)}
+.seats li,.seats li:first-child{border-color:var(--rule)}
+.seats b{font-family:var(--serif);font-stretch:normal}
+.seats li.hot b{color:var(--brick)}
+.pay-how{background:var(--paper-2);border-radius:0}
+.bank{border-color:var(--rule)}
+.bank.ok{border-color:var(--deep)}
+
+/* 照片：兩張滿版並排 */
+.gallery{padding:0;background:var(--paper)}
+.gallery .wrap{width:100%;max-width:none}
+.gallery .kicker,.gallery h2{width:var(--w);margin-left:auto;margin-right:auto}
+.gallery .kicker{display:flex;padding-top:clamp(56px,9vw,104px)}
+.pics{gap:0;margin-top:22px}
+.pics figure{position:relative}
+.pics img{border-radius:0;aspect-ratio:3/2}
+.pics figcaption{position:absolute;left:16px;bottom:12px;color:var(--paper);font-weight:700;padding:0;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+
+/* FAQ／報名 */
+.faq{background:var(--paper-2)}
+.faq dt{border-color:var(--rule);font-family:var(--serif)}
+.join{background:var(--paper)}
+.signup input[type=text],.signup input[type=tel],.signup textarea{background:#fffaf0;border-color:var(--rule);border-radius:2px}
+.signup input:focus,.signup textarea:focus{border-color:var(--deep);box-shadow:0 0 0 3px rgba(44,95,90,.2)}
+.chip{background:#fffaf0;border-color:var(--rule);border-radius:2px}
+.chip:has(input:checked){border-color:var(--deep);background:#dfe9e3;color:var(--deep-2)}
+.chip:has(input:checked)::before{color:var(--deep)}
+.amt{background:var(--deep);border-radius:2px}
+.done{background:var(--paper-2);border-left-color:var(--brick);border-radius:0}
+.done>b{color:var(--brick-dk);font-family:var(--serif)}
+.done .due{background:#fffaf0}
+.done .due b{color:var(--deep)}
+.rules li{border-color:var(--rule)}
+.club{border-top-color:var(--rule)}
+footer{background:var(--ink);color:rgba(242,232,213,.7)}
+footer b{color:var(--paper)}
+.bar{background:var(--ink)}
+.bar b em{color:#ffb39f}
+.bar span{color:rgba(242,232,213,.7)}
+
+@media(max-width:760px){
+  .sign{padding-top:84px}
+  .hero{min-height:calc(100svh - 72px)}
+  .sunday .after{grid-template-columns:minmax(0,1fr)}
+  .sunday .after .tall{min-height:0;aspect-ratio:4/3}
+  .fare{padding:0}
+  .fare>.wrap{width:100%}
+  .fare-grid{box-shadow:none;padding:40px clamp(20px,6.5vw,96px)}
+  .fare{background:var(--paper)}
+  .fare::before{display:none}
+}
+@media(max-width:420px){.pics{grid-template-columns:minmax(0,1fr)}}
+
+/* 驗收修正：對比與焦點 */
+:root{--muted:#4c5452;--brick-ink:#a3402b}
+.kicker{color:var(--brick-ink)}
+.board .kicker{color:var(--brick-ink)}
+.btn,.bar .btn,.nav .btn{background:var(--brick-ink)}
+@media(hover:hover) and (pointer:fine){.btn:hover{background:#8a3624}}
+.cat{background:var(--brick-ink)}
+.hero .photo::after{background:rgba(24,33,35,.66)}
+.nav{background:rgba(24,33,35,.55)}
+.nav .brand,.nav .links a,.code,.code .en,.issue{color:var(--paper)}
+.amt small{color:#d4e3df}
+.pts p{color:var(--muted)}
+.done:focus{outline:3px solid var(--deep);outline-offset:3px}
+
+.facts span,.facts em{color:#e9dfcc}
+.photo figcaption,.tall figcaption,.pics figcaption{background:rgba(24,33,35,.78);color:var(--paper)!important;padding:3px 8px!important;text-shadow:none}
+.t-head em{background:var(--brick-ink)}
+
+/* break-ui 修正 */
+.done .due{flex-wrap:wrap;row-gap:4px}
+.done .due b{font-size:clamp(24px,8vw,30px)}
+.full,.signup .fine,.cap-s,.pts p{text-wrap:pretty;word-break:keep-all;overflow-wrap:anywhere}
+.amt b{font-size:clamp(22px,7vw,34px)}
+/* mobile-native */
+.btn,.chip,.nav a,.bar .btn{-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+</style>
+</head>
+<body>
+<a class="skip" href="#join">跳到報名</a>
+
+<header class="hero" data-enter>
+  <nav class="nav" aria-label="頁面導覽"><div class="wrap"><a class="brand" href="#main">曜日羽球團・日曜銘傳</a><div class="links"><a href="#why">場地</a><a href="#dates">日期</a><a href="#fare">費用</a><a href="#faq">問答</a></div><a class="btn" href="#join"><span>報名季繳</span><span class="arrow" aria-hidden="true">→</span></a></div></nav>
+  <figure class="photo">
+    <img src="hall-wide.webp" srcset="hall-wide-800.webp 800w, hall-wide.webp 1600w" sizes="(max-width:760px) 180svh, 100vw" width="1600" height="900" fetchpriority="high" alt="銘傳國小活動中心室內羽球場 綠色場地上架好球網">
+    <figcaption>銘傳國小活動中心｜場館實照</figcaption>
+  </figure>
+  <div class="wrap sign">
+    <div class="plate">
+      <p class="code"><span class="badge">G07</span><b>公館</b><span class="en">Gongguan</span><span>2 號出口 → 銘傳國小</span></p>
+      <p class="issue"><span>曜日羽球團</span><span>2027 第一季</span><span>週日下午號</span></p>
+      <p><span class="cat">季繳招募中</span></p>
+      <h1><span class="d">日</span>曜銘傳</h1>
+      <p class="pitch">週日午後打滿四小時 🏸<br>打完直接公館吃晚餐</p>
+      <ul class="facts">
+        <li><span>每週日</span><b class="n">13:00–17:00</b></li>
+        <li><span>場地</span><b class="n">4<small>面場</small></b></li>
+        <li class="hot"><span>每週四小時</span><b class="n">280<small>元</small></b><em>市面約 <s class="n">400</s> 元</em></li>
+      </ul>
+      <div class="go">
+        <a class="btn" href="#join"><span>報名季繳</span><span class="arrow" aria-hidden="true">→</span></a>
+        <p class="seat-tag"><i aria-hidden="true"></i>季繳只收<b class="n">26</b>位 額滿改候補</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="dest" aria-label="適合誰來打">
+    <div class="wrap">
+      <p class="dest-k">週日下午 這三種人最順路</p>
+      <ol class="dest-rows">
+        <li><span class="from"><b>住公館大安</b></span><span class="to"><span>家附近就有球打</span><strong>不用跨區跑</strong></span></li>
+        <li><span class="from"><b>住新店中永和</b></span><span class="to"><span>新店一條線直達公館 🚇</span><strong>中永和古亭轉一次就到</strong></span></li>
+        <li><span class="from"><b>週日想動一動</b></span><span class="to"><span>下午打球 晚上聚餐 🍜</span><strong>回家充好電迎接禮拜一</strong></span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sunday route" id="why">
+    <div class="wrap route-head">
+      <div>
+        <p class="kicker"><i></i>怎麼來 🚇</p>
+        <h2>公館站 2 號出口<br>出站就是銘傳國小</h2>
+      </div>
+      <div>
+        <p class="addr">台北市大安區羅斯福路四段 21 號</p>
+        <p><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E7%BE%85%E6%96%AF%E7%A6%8F%E8%B7%AF%E5%9B%9B%E6%AE%B521%E8%99%9F%20%E9%8A%98%E5%82%B3%E5%9C%8B%E5%B0%8F" target="_blank" rel="noopener">用 Google 地圖導航</a></p>
+      </div>
+    </div>
+    <div class="ride" id="ride">
+      <div class="stage" id="stage">
+        <div class="wrap stage-grid">
+          <ol class="stops" id="stops" aria-label="從捷運站到球場的路線">
+            <li class="on"><span class="t">G07・松山新店線</span><b>公館站 2 號出口</b><p>羅斯福路東側 舟山路口</p></li>
+            <li><span class="t">出站就到</span><b>銘傳國小在出口旁邊</b><p>沿學校圍牆走到校門</p></li>
+            <li><span class="t">羅斯福路四段 21 號</span><b>進銘傳國小校門</b><p>往活動中心走</p></li>
+            <li><span class="t">13:00 開打</span><b>走樓梯上活動中心</b><p>302 坪 四面場同時開打</p></li>
+          </ol>
+          <div class="scene">
+            <svg id="iso" role="img" aria-label="立體路線示意：公館站 2 號出口在羅斯福路東側舟山路口 出站旁邊就是銘傳國小 沿圍牆走到校門 進校後走樓梯上活動中心球場"></svg>
+            <p class="hint" aria-hidden="true">往下滑 跟著小綠點走一趟</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="wrap route-note">示意圖依學校與捷運公開資訊繪製 實際校門位置以現場為準</p>
+    <div class="wrap why-grid after">
+      <div>
+        <p class="kicker"><i></i>為什麼選銘傳國小</p>
+        <h2>302 坪 四面場<br>打完就在公館</h2>
+        <ul class="pts">
+          <li><span class="k n">01</span><b>四面場同時開打</b><p>不用擠 不用在場邊等太久</p></li>
+          <li><span class="k n">02</span><b>公館站 2 號出口即達</b><p>松山新店線直達 下車走一下就到</p></li>
+          <li><span class="k n">03</span><b>旁邊就是公館商圈</b><p>打完聚餐選擇超多 想吃什麼都有 😋</p></li>
+        </ul>
+        <div class="where">
+          <p class="addr">台北市大安區羅斯福路四段 21 號</p>
+          <p><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E7%BE%85%E6%96%AF%E7%A6%8F%E8%B7%AF%E5%9B%9B%E6%AE%B5%2021%20%E8%99%9F%20%E9%8A%98%E5%82%B3%E5%9C%8B%E5%B0%8F" target="_blank" rel="noopener">用 Google 地圖導航</a></p>
+        </div>
+      </div>
+      <figure class="tall">
+        <img src="hall-tall.webp" srcset="hall-tall-800.webp 800w, hall-tall.webp 1350w" sizes="(max-width:760px) 100vw, 40vw" width="1350" height="1800" loading="lazy" alt="銘傳國小活動中心挑高天花板與整排燈具 下方是綠色羽球場">
+        <figcaption>挑高場館 一整排燈</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="board" id="dates">
+    <div class="wrap">
+      <p class="kicker"><i></i>1–3 月開場日期 📅</p>
+      <h2>本季 10 場 每週日發車</h2>
+      <p class="next" id="next"></p>
+      <div class="rows" id="rows"></div>
+      <p class="total"><span>國定連假 3 個週日休息 不開場也不收費</span><span>共 <b class="n">10</b> 場</span></p>
+    </div>
+  </section>
+
+  <section class="fare" id="fare">
+    <div class="wrap fare-grid">
+      <div>
+        <p class="kicker"><i></i>費用說明 💰</p>
+        <div class="vs" aria-label="市面四小時約 400 元 日曜銘傳 280 元">
+          <div class="was"><span>市面四小時約</span><b class="n">400</b></div>
+          <div class="to n" aria-hidden="true">→</div>
+          <div class="now"><span>日曜銘傳</span><b class="n">280<small>元</small></b></div>
+        </div>
+        <div class="ticket" aria-label="一般球友整季 NT$2,800">
+          <div class="top"><span>日曜銘傳・季票</span><span class="n">2027 Q1</span></div>
+          <div class="season"><span>整季 10 場<br>一次繳</span><b class="n"><small>NT$</small>2,800</b></div>
+          <div class="calc"><b class="n">280</b> 元 × <b class="n">10</b> 場 每週四小時</div>
+          <ul class="save"><li>每週比市面省 <b class="n">120</b> 元</li><li>一小時 <b class="n">70</b> 元</li><li>整季固定位子</li></ul>
+        </div>
+        <div class="transfer" aria-label="曜日老朋友九折 每週 252 元 整季 NT$2,520">
+          <p class="t-head"><em>九折</em><b>曜日老朋友專屬 🙌</b></p>
+          <p class="t-who">已有其他曜日 2027 Q1 季繳 再加報日曜</p>
+          <div class="t-price"><b class="n">252<small>元／週</small></b><b class="n s"><small>整季 NT$</small>2,520</b></div>
+        </div>
+        <a class="btn fare-btn" href="#join"><span>報名季繳</span><span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <div>
+        <ul class="seats">
+          <li class="hot"><b class="n">26</b><span>季繳名額</span><p>依報名順序錄取 額滿改候補</p></li>
+          <li><b class="n">8</b><span>臨打名額</span><p>單次 400 元 季繳請假的空位另外釋出</p></li>
+          <li><b class="n">34</b><span>總人數上限</span><p>四面場 平均一面不到 9 人</p></li>
+        </ul>
+        <div class="pay-how">
+          <b>付款方式</b>
+          <p>轉帳或現金 報名時選一種</p>
+          <p class="bank" id="bank">匯款帳號 待團長補上</p>
+          <p class="warn">季繳請假不退費</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery" id="photos">
+    <div class="wrap">
+      <p class="kicker"><i></i>場館實照</p>
+      <h2>活動中心長這樣</h2>
+      <div class="pics">
+        <figure><img src="hall-center.webp" srcset="hall-center-800.webp 800w, hall-center.webp 960w" sizes="(max-width:420px) 100vw, 50vw" width="960" height="720" loading="lazy" alt="從場地正中央看銘傳國小活動中心 兩側是窗台和風管"><figcaption>從中線看過去</figcaption></figure>
+        <figure><img src="hall-wide-800.webp" srcset="hall-wide-800.webp 800w, hall-wide.webp 1600w" sizes="(max-width:420px) 100vw, 50vw" width="800" height="450" loading="lazy" alt="活動中心場地一角 球網與羽球已經擺好"><figcaption>網子架好 等你來</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq" hidden>
+    <div class="wrap faq-grid">
+      <div>
+        <p class="kicker"><i></i>報名前先問</p>
+        <h2>常被問的事</h2>
+      </div>
+      <dl id="faqList"></dl>
+    </div>
+  </section>
+
+  <section class="join" id="join">
+    <div class="wrap join-grid">
+      <div>
+        <p class="kicker"><i></i>終點站・銘傳國小</p>
+        <h2>週日下午 公館見</h2>
+        <p class="lead">填完送出就完成 金額會自動幫你算好</p>
+        <p class="full" id="full" hidden>季繳 26 位已滿 現在送出會列入候補</p>
+        <form class="signup" id="signup" novalidate>
+          <label class="f" for="f-name">姓名</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" maxlength="30" required>
+          <label class="f" for="f-phone">電話</label>
+          <input id="f-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="20" required placeholder="0912345678">
+          <label class="f" for="f-line">LINE ID<small>錄取結果用 LINE 通知</small></label>
+          <input id="f-line" name="line" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" required>
+          <fieldset class="opt">
+            <legend>羽球程度</legend>
+            <div class="opt-row four">
+              <label class="chip"><input type="radio" name="level" value="新手"><span>新手</span></label>
+              <label class="chip"><input type="radio" name="level" value="初階"><span>初階</span></label>
+              <label class="chip"><input type="radio" name="level" value="中階"><span>中階</span></label>
+              <label class="chip"><input type="radio" name="level" value="進階"><span>進階</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="opt">
+            <legend>是否已有其他曜日 2027 Q1 季繳</legend>
+            <div class="opt-row">
+              <label class="chip"><input type="radio" name="other" value="否"><span>否</span></label>
+              <label class="chip"><input type="radio" name="other" value="是"><span>是 享九折</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="opt" id="f-teams" hidden>
+            <legend>已有季繳的曜日<small>可複選</small></legend>
+            <div class="opt-row five">
+              <label class="chip"><input type="checkbox" name="teams" value="月曜"><span>月曜</span></label>
+              <label class="chip"><input type="checkbox" name="teams" value="火曜"><span>火曜</span></label>
+              <label class="chip"><input type="checkbox" name="teams" value="水曜"><span>水曜</span></label>
+              <label class="chip"><input type="checkbox" name="teams" value="木曜"><span>木曜</span></label>
+              <label class="chip"><input type="checkbox" name="teams" value="土曜"><span>土曜</span></label>
+            </div>
+          </fieldset>
+          <div class="amt" aria-live="polite"><span>應繳金額<small id="f-amt-note">一般季繳 280 元 × 10 場</small></span><b class="n" id="f-amt">NT$2,800</b></div>
+          <fieldset class="opt">
+            <legend>付款方式</legend>
+            <div class="opt-row">
+              <label class="chip"><input type="radio" name="pay" value="轉帳"><span>轉帳</span></label>
+              <label class="chip"><input type="radio" name="pay" value="現金"><span>現金</span></label>
+            </div>
+          </fieldset>
+          <div id="f-last5-box" hidden>
+            <label class="f" for="f-last5">匯款帳號後五碼<small>已經轉帳再填 還沒轉可以留空</small></label>
+            <input id="f-last5" name="last5" type="tel" inputmode="numeric" maxlength="5" autocomplete="off">
+          </div>
+          <label class="f" for="f-note">備註<small>選填</small></label>
+          <textarea id="f-note" name="note" maxlength="300"></textarea>
+          <p class="err" id="f-err" role="alert" hidden></p>
+          <button class="btn" type="submit" id="f-btn"><span>送出季繳報名</span><span class="arrow" aria-hidden="true">→</span></button>
+          <p class="fine">依送出時間排序 同一個 LINE ID 只算第一筆<br>九折會和各曜日季繳名單核對</p>
+        </form>
+        <div class="done" id="f-done" hidden tabindex="-1">
+          <b>報名送出了 🎉</b>
+          <p>錄取順序以送出時間為準<br>前 26 位錄取 之後列候補<br>團長會用 LINE 通知你結果</p>
+          <div class="due"><span>應繳金額</span><b class="n" id="d-amt">NT$2,800</b></div>
+          <ol id="d-steps"></ol>
+        </div>
+      </div>
+      <div>
+        <ul class="rules">
+          <li>✅ 本表只收季繳 臨打另外報名</li>
+          <li>✅ 季繳 26 位 依報名順序錄取</li>
+          <li>✅ 已有其他曜日季繳 加報打九折</li>
+          <li>✅ 國定連假 3 天不開場不收費</li>
+          <li>⚠️ 季繳請假不退費</li>
+        </ul>
+        <a class="btn line" id="line-btn" hidden><span>加入 LINE 社群</span><span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="bar" id="bar">
+  <div><b>季繳只收 <em>26</em> 位</b><span>每週四小時 280 元</span></div>
+  <a class="btn" href="#join"><span>我要報名</span><span class="arrow" aria-hidden="true">→</span></a>
+</div>
+
+<section class="club"><div class="wrap">
+  <p><b>曜日羽球團</b> 團長帶團超過 10 年 日曜銘傳是週日下午的固定場</p>
+</div></section>
+
+<footer>
+  <div class="wrap"><span><b>曜日羽球團・日曜銘傳</b>　2027 第一季</span><span>台北市大安區羅斯福路四段 21 號 銘傳國小活動中心</span></div>
+</footer>
+
+<script>
+{
+// ===== 團長設定區 =====
+// 報名資料送到 Google 表單接收端 表單已連到試算表「日曜銘傳 2027 Q1 季繳名單」
+const FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSfYjlovKPUy3tP_E-dfCgH_AF6egyzYkTbwAeg-3RhiH7P2Eg/formResponse";
+const ENTRY = {
+  name: "entry.288018269", phone: "entry.1636785389", line: "entry.215716488",
+  level: "entry.439643475", other: "entry.463216052", teams: "entry.1171070164",
+  amount: "entry.1033079559", pay: "entry.2069861770", last5: "entry.1324214568", note: "entry.1250686581"
+};
+const PRICE = { normal: 2800, member: 2520, perNormal: 280, perMember: 252, games: 10 };
+// 匯款帳號 例如 "812 台新銀行 1234-5678-9012" 留空會顯示待補
+const BANK = "";
+// 季繳額滿時改成 true 報名表會提示改列候補
+const FULL = false;
+// LINE 社群連結 留空不顯示按鈕
+const LINE_URL = "";
+// 常見問題 只顯示有答案的題目
+const FAQ = [
+  { q: "季繳請假可以退費嗎？", a: "季繳請假不退費\n空出來的位子會另外釋出給臨打球友" },
+  { q: "只想打幾週可以嗎？", a: "可以報臨打\n每場 8 位 單次 400 元\n季繳請假的空位也會另外釋出" },
+  { q: "季繳額滿了怎麼辦？", a: "26 位額滿後送出的報名會列入候補\n一樣依送出時間排序" },
+  { q: "季繳中途不打了 怎麼退費？", a: "" },
+  { q: "新手可以來嗎？", a: "" },
+  { q: "球要自備嗎？", a: "" }
+];
+const DATES = [
+  { m: 1, days: [10, 17, 24, 31], off: [{ d: 3, why: "元旦連假" }] },
+  { m: 2, days: [14, 21], off: [{ d: 7, why: "春節" }, { d: 28, why: "和平紀念日連假" }] },
+  { m: 3, days: [7, 14, 21, 28] }
+];
+// ======================
+
+const $ = id => document.getElementById(id);
+const fmt = n => "NT$" + n.toLocaleString("en-US");
+const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+// 時刻板
+$("rows").innerHTML = DATES.map(r => {
+  const list = r.days.map(d => ({ d })).concat((r.off || []).map(o => ({ d: o.d, why: o.why }))).sort((a, b) => a.d - b.d);
+  const cells = list.map(x => x.why
+    ? `<span class="day off"><s>${x.d}</s>休・${esc(x.why)}</span>`
+    : `<span class="day" data-m="${r.m}" data-d="${x.d}">${x.d}</span>`).join("");
+  return `<div class="month"><b>${r.m}<small>月</small></b><div class="days">${cells}</div></div>`;
+}).join("");
+const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+const YEAR = 2027;
+let nextKey = null;
+for (const r of DATES) for (const d of r.days) {
+  const t = new Date(YEAR, r.m - 1, d);
+  if (t >= today && (!nextKey || t < nextKey.t)) nextKey = { m: r.m, d, t };
+}
+document.querySelectorAll(".day:not(.off)").forEach(el => {
+  const m = +el.dataset.m, d = +el.dataset.d, t = new Date(YEAR, m - 1, d);
+  if (t < today) el.classList.add("past");
+  if (nextKey && m === nextKey.m && d === nextKey.d) el.classList.add("is-next");
+});
+if (nextKey) {
+  const first = nextKey.m === DATES[0].m && nextKey.d === DATES[0].days[0];
+  $("next").innerHTML = `<span>${first ? "首班車" : "下一班"}</span><b>${nextKey.m}/${nextKey.d}</b><span>週日 13:00 開打</span>`;
+} else $("next").textContent = "本季已全部收班 下一季見";
+
+// 設定區套用
+const bankHTML = () => esc(BANK).replace(/[\d][\d-]{4,}[\d]/g, m => `<span class="nw">${m}</span>`);
+if (BANK.trim()) { $("bank").innerHTML = "匯款帳號 " + bankHTML(); $("bank").classList.add("ok"); }
+$("full").hidden = !FULL;
+if (/^https:\/\//.test(LINE_URL)) { const a = $("line-btn"); a.href = LINE_URL; a.target = "_blank"; a.rel = "noopener"; a.hidden = false; }
+const faqs = FAQ.filter(f => f.a && f.a.trim());
+if (faqs.length) { $("faqList").innerHTML = faqs.map(f => `<dt>${esc(f.q)}</dt><dd>${esc(f.a)}</dd>`).join(""); $("faq").hidden = false; }
+
+// 底部報名條：到報名區時收起
+const bar = $("bar");
+if ("IntersectionObserver" in window) new IntersectionObserver(es => bar.classList.toggle("off", es[0].isIntersecting), { threshold: 0.15 }).observe($("join"));
+
+requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove("m-enter")));
+
+// 報名表
+{
+  const form = $("signup"), done = $("f-done"), err = $("f-err"), btn = $("f-btn");
+  const KEY = "mc-q1-signed";
+  const showErr = m => { err.textContent = m; err.hidden = !m; };
+  const pick = n => { const el = form.querySelector(`input[name="${n}"]:checked`); return el ? el.value : ""; };
+  const isMember = () => pick("other") === "是";
+  const amount = () => isMember() ? PRICE.member : PRICE.normal;
+  const sync = () => {
+    const m = isMember();
+    $("f-teams").hidden = !m;
+    if (!m) form.querySelectorAll('input[name="teams"]').forEach(c => c.checked = false);
+    $("f-amt").textContent = fmt(amount());
+    $("f-amt-note").textContent = m ? `老朋友九折 ${PRICE.perMember} 元 × ${PRICE.games} 場` : `一般季繳 ${PRICE.perNormal} 元 × ${PRICE.games} 場`;
+    $("f-last5-box").hidden = pick("pay") !== "轉帳";
+  };
+  form.addEventListener("change", sync);
+  const showDone = (amt, pay, last5) => {
+    $("d-amt").textContent = fmt(amt);
+    const steps = pay === "現金"
+      ? ["現金請在第一次打球時交給團長"]
+      : last5 ? [`已收到你的帳號後五碼 ${last5}`, "團長對帳後會再跟你確認"] : [BANK.trim() ? `轉帳到 ${BANK}` : "匯款帳號團長會再提供", "轉好後把帳號後五碼傳給團長對帳"];
+    steps.push("季繳請假不退費");
+    $("d-steps").innerHTML = steps.map(s => `<li>${esc(s)}</li>`).join("");
+    form.hidden = true; done.hidden = false;
+  };
+  let saved = null; try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
+  if (saved && saved.amt) showDone(saved.amt, saved.pay, saved.last5);
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const name = $("f-name").value.trim(), phone = form.phone.value.replace(/[\s-]/g, ""), line = form.line.value.trim();
+    const level = pick("level"), other = pick("other"), pay = pick("pay");
+    const teams = [...form.querySelectorAll('input[name="teams"]:checked')].map(c => c.value);
+    const last5 = form.last5.value.trim(), note = form.note.value.trim();
+    if (!name) { showErr("請填姓名"); $("f-name").focus(); return; }
+    if (!/^\+?\d{8,15}$/.test(phone)) { showErr("請填正確的電話 例如 0912345678"); form.phone.focus(); return; }
+    if (!line) { showErr("請填 LINE ID 錄取結果會用 LINE 通知"); form.line.focus(); return; }
+    if (!level) { showErr("請選你的羽球程度"); form.querySelector('input[name="level"]').focus(); return; }
+    if (!other) { showErr("請選是否已有其他曜日季繳"); form.querySelector('input[name="other"]').focus(); return; }
+    if (other === "是" && !teams.length) { showErr("請勾選你已有季繳的曜日"); form.querySelector('input[name="teams"]').focus(); return; }
+    if (!pay) { showErr("請選付款方式"); form.querySelector('input[name="pay"]').focus(); return; }
+    if (pay === "轉帳" && last5 && !/^\d{5}$/.test(last5)) { showErr("後五碼請填 5 位數字 還沒轉帳可以留空"); form.last5.focus(); return; }
+    showErr(""); btn.disabled = true; btn.firstElementChild.textContent = "送出中…";
+    const amt = amount();
+    try {
+      const body = new URLSearchParams();
+      body.append(ENTRY.name, name); body.append(ENTRY.phone, phone); body.append(ENTRY.line, line);
+      body.append(ENTRY.level, level); body.append(ENTRY.other, other);
+      teams.forEach(t => body.append(ENTRY.teams, t));
+      body.append(ENTRY.amount, String(amt)); body.append(ENTRY.pay, pay);
+      if (pay === "轉帳" && last5) body.append(ENTRY.last5, last5);
+      if (note) body.append(ENTRY.note, note);
+      await fetch(FORM_ACTION, { method: "POST", mode: "no-cors", body });
+      try { localStorage.setItem(KEY, JSON.stringify({ amt, pay, last5: pay === "轉帳" ? last5 : "" })); } catch (e2) {}
+      showDone(amt, pay, pay === "轉帳" ? last5 : ""); done.focus();
+    } catch (x) {
+      showErr("送出失敗 請檢查網路再試一次");
+      btn.disabled = false; btn.firstElementChild.textContent = "送出季繳報名";
+    }
+  });
+  sync();
+}
+}
+</script>
+<script>
+// 立體路線圖：公館站 2 號出口 → 銘傳國小校門 → 樓梯上活動中心
+{
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.getElementById("iso");
+  const C = { ground:"#f2e8d5", school:"#e6d6b8", ntu:"#8fb174", walk:"#d9ccb3", road:"#4b5357", line:"#c8553d", mrt:"#00855a",
+    top:"#f6f1e7", left:"#ddd2c0", right:"#c7b9a4", court:"#1b9a68", rim:"#6f93c4", ink:"#15191b" };
+  const P = (x, y, z = 0) => [(x - y) * 0.866, (x + y) * 0.5 - z];
+  const pts = a => a.map(p => p.map(n => n.toFixed(2)).join(",")).join(" ");
+  let cur = svg;
+  const layers = [];
+  const L = (from, a, b) => { const g = document.createElementNS(NS, "g"); svg.appendChild(g); layers.push({ g, from, a, b }); cur = g; return g; };
+  const el = (tag, attrs, parent = cur) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent.appendChild(n); return n; };
+  const poly = (a, fill, extra = {}, parent) => el("polygon", { points: pts(a), fill, ...extra }, parent);
+  const rect = (x0, y0, x1, y1, z, fill, extra) => poly([P(x0,y0,z),P(x1,y0,z),P(x1,y1,z),P(x0,y1,z)], fill, extra);
+  const box = (x0, y0, z0, x1, y1, z1, c = {}, parent) => {
+    const g = el("g", {}, parent || cur);
+    poly([P(x0,y1,z0),P(x1,y1,z0),P(x1,y1,z1),P(x0,y1,z1)], c.left || C.left, c.extra || {}, g);
+    poly([P(x1,y0,z0),P(x1,y1,z0),P(x1,y1,z1),P(x1,y0,z1)], c.right || C.right, c.extra || {}, g);
+    if (c.top !== false) poly([P(x0,y0,z1),P(x1,y0,z1),P(x1,y1,z1),P(x0,y1,z1)], c.top || C.top, c.extra || {}, g);
+    return g;
+  };
+  const label = (x, y, z, text, o = {}) => {
+    const [sx, sy] = P(x, y, z);
+    const t = el("text", { x: sx, y: sy, "text-anchor": o.anchor || "middle", "font-size": o.size || 3.4, "font-weight": 700, fill: o.fill || C.ink, stroke: "#fff", "stroke-width": 1.1, "paint-order": "stroke", "font-family": "Noto Sans TC, PingFang TC, sans-serif" });
+    t.textContent = text; return t;
+  };
+
+  const defs = el("defs", {}); defs.innerHTML = '<filter id="paper" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1.1" stdDeviation=".7" flood-color="#15191b" flood-opacity=".28"/></filter>';
+  // 羅斯福路沿 x 軸（左上是新生南路／台大正門方向 右下是舟山路）
+  rect(2, -10, 94, 66, 0, C.ground);
+  L(8, 0, .07);
+  rect(2, -10, 94, 1, 0, C.road);                  // 羅斯福路
+  rect(2, 1, 94, 7, 0, C.walk);                    // 東側人行道
+  rect(80, 7, 88, 66, 0, C.road);                  // 舟山路
+  rect(78, 7, 80, 66, 0, C.walk);
+  L(8, .04, .11);
+  rect(88, 7, 94, 66, 0, C.ntu);
+  rect(2, 62, 78, 66, 0, C.ntu);                   // 後方台大
+  const tree = (x, y, r) => { el("ellipse", { cx: P(x,y)[0], cy: P(x,y)[1] + .6, rx: r * 1.1, ry: r * .55, fill: "rgba(21,25,27,.18)" }); el("circle", { cx: P(x,y,r * 1.4)[0], cy: P(x,y,r * 1.4)[1], r, fill: "#5f8f4e" }); el("circle", { cx: P(x,y,r * 1.4)[0] - r * .3, cy: P(x,y,r * 1.4)[1] - r * .35, r: r * .55, fill: "#86b06a" }); };
+  [[91,14],[91,26],[91,38],[91,50],[90,61],[10,64],[24,64],[38,64],[52,64],[66,64]].forEach(([x,y]) => tree(x, y, 2.6));
+  L(8, .08, .15);
+  rect(6, 9, 76, 68, 0, C.school);                 // 銘傳國小校地
+  L(0, 0, .07);
+  el("polyline", { points: pts([P(2,-4.5),P(94,-4.5)]), stroke: "#f2e8d5", "stroke-width": .6, "stroke-dasharray": "3 3", fill: "none" });
+  el("polyline", { points: pts([P(84,7),P(84,66)]), stroke: "#f2e8d5", "stroke-width": .6, "stroke-dasharray": "3 3", fill: "none" });
+  label(30, -4.5, 0, "羅斯福路四段", { size: 3.8, fill: "#5c6662" });
+  label(84, 50, 0, "舟山路", { size: 3.6, fill: "#5c6662" });
+  label(91, 33, 7, "台大", { size: 3.6, fill: "#3f6b36" });
+  label(4, -12, 0, "← 往新生南路", { size: 3, fill: "#5c6662", anchor: "start" });
+
+  L(-14, .13, .2);
+  // 校園圍牆（沿羅斯福路 留出校門）
+  const GX0 = 46, GX1 = 54;
+  const fence = (x0, x1) => box(x0, 8.4, 0, x1, 9, 3.2, { top: "#b8c2bd", left: "#9aa59f", right: "#8a948f" });
+  fence(6, GX0); fence(GX1, 76);
+  box(75.4, 9, 0, 76, 68, 3.2, { top: "#b8c2bd", left: "#9aa59f", right: "#8a948f" });
+
+  L(0, .33, .38);
+  // 走路路線
+  const way = [[74,4,0],[50,4,0],[50,16,0],[56.5,16,0],[56.5,30,0]];
+  const wayPts = pts(way.map(q => P(...q)));
+  el("polyline", { points: wayPts, fill: "none", stroke: "#9fb3aa", "stroke-width": 1.2, "stroke-dasharray": "1.6 1.6", "stroke-linecap": "round" });
+  const walked = el("polyline", { points: wayPts, fill: "none", stroke: C.line, "stroke-width": 1.8, "stroke-linecap": "round", "stroke-linejoin": "round", pathLength: 1, "stroke-dasharray": "1 1", "stroke-dashoffset": 1 });
+
+  L(-18, .17, .25);
+  // 捷運 2 號出口（羅斯福路東側 舟山路口）
+  box(70, 1.2, 0, 78, 6.4, 6.5, { top: C.mrt, left: "#2c3235", right: "#1f2426" });
+  const [ex, ey] = P(74, 6.4, 3.6);
+  el("circle", { cx: ex, cy: ey, r: 2.1, fill: "#fff", stroke: C.mrt, "stroke-width": .8 });
+  const n2 = el("text", { x: ex, y: ey + 1, "text-anchor": "middle", "font-size": 2.6, "font-weight": 700, fill: C.ink, "font-family": "Instrument Sans, sans-serif" }); n2.textContent = "2";
+  label(74, 4, 12, "公館站 2 號出口", { size: 4.2 });
+
+  L(-24, .22, .32);
+  // 活動中心：下方實心 上層剖開看得到球場
+  const B = { x0: 14, y0: 24, x1: 54, y1: 58 }, ZB = 16, ZC = ZB;
+  box(B.x0, B.y0, 0, B.x1, B.y1, ZB, { top: false });
+  label(30, B.y1, 7, "活動中心", { size: 4.2 });
+  rect(B.x0, B.y0, B.x1, B.y1, ZC, C.rim);
+  poly([P(B.x0,B.y1,ZC-1.2),P(B.x1,B.y1,ZC-1.2),P(B.x1,B.y1,ZC),P(B.x0,B.y1,ZC)], "#4f72a6");
+  poly([P(B.x1,B.y0,ZC-1.2),P(B.x1,B.y1,ZC-1.2),P(B.x1,B.y1,ZC),P(B.x1,B.y0,ZC)], "#43618f");
+  const courts = [0,1,2,3].map(i => { const x0 = B.x0 + 1.6 + i * 9.6; return [x0, B.y0 + 3, x0 + 8, B.y1 - 3]; });
+  const courtEls = courts.map(([a,b,c,d]) => {
+    const g = el("g", {});
+    el("polygon", { points: pts([P(a,b,ZC),P(c,b,ZC),P(c,d,ZC),P(a,d,ZC)]), fill: "#5f7f74" }, g);
+    el("polygon", { points: pts([P(a,b,ZC),P(c,b,ZC),P(c,d,ZC),P(a,d,ZC)]), fill: "none", stroke: "#fff", "stroke-width": .4 }, g);
+    el("polyline", { points: pts([P(a,(b+d)/2,ZC),P(c,(b+d)/2,ZC),P(c,(b+d)/2,ZC+2.4),P(a,(b+d)/2,ZC+2.4),P(a,(b+d)/2,ZC)]), fill: "rgba(21,25,27,.25)", stroke: "#15191b", "stroke-width": .4 }, g);
+    return g.firstChild;
+  });
+  label((B.x0 + B.x1) / 2, B.y0 + 2, ZC + 16, "球場 四面", { size: 4.4 });
+  [[B.x0,B.y0],[B.x1,B.y0],[B.x1,B.y1],[B.x0,B.y1]].forEach(([x,y]) => el("line", { x1: P(x,y,ZC)[0], y1: P(x,y,ZC)[1], x2: P(x,y,ZC+10)[0], y2: P(x,y,ZC+10)[1], stroke: "#8a948f", "stroke-width": .6 }));
+  el("polygon", { points: pts([P(B.x0,B.y0,ZC+10),P(B.x1,B.y0,ZC+10),P(B.x1,B.y1,ZC+10),P(B.x0,B.y1,ZC+10)]), fill: "rgba(21,25,27,.04)", stroke: "#8a948f", "stroke-width": .6 });
+
+  L(-14, .28, .35);
+  // 樓梯（建築前方 折返）
+  const ST = { x0: 55, x1: 58, y: 30, len: 9 };
+  const steps = 9;
+  for (let i = 0; i < steps; i++) {
+    const z = (i + 1) * (ZB / steps);
+    box(ST.x0, ST.y + i * (ST.len / steps), 0, ST.x1, ST.y + (i + 1) * (ST.len / steps), z, { top: "#f6f1e7", left: "#d3c6b1", right: "#bcae97" });
+  }
+  label(59.5, 33, 4, "樓梯", { size: 3.2, anchor: "start" });
+
+  L(-14, .31, .37);
+  // 校門
+  box(GX0 - 1.4, 7.6, 0, GX0, 9.6, 8, { top: "#5c6662", left: "#3b4245", right: "#2c3235" });
+  box(GX1, 7.6, 0, GX1 + 1.4, 9.6, 8, { top: "#5c6662", left: "#3b4245", right: "#2c3235" });
+  label(50, 9, 12.5, "銘傳國小 校門", { size: 4 });
+
+  cur = svg;
+  // 小綠點
+  const walker = el("g", {});
+  el("ellipse", { cx: 0, cy: .6, rx: 1.9, ry: .9, fill: "rgba(0,0,0,.18)" }, walker);
+  el("circle", { cx: 0, cy: -2.4, r: 2.2, fill: C.line, stroke: "#fff", "stroke-width": .9 }, walker);
+
+  const bb = svg.getBBox();
+  svg.setAttribute("viewBox", [bb.x - 3, bb.y - 3, bb.width + 6, bb.height + 6].map(n => n.toFixed(1)).join(" "));
+
+  const lens = []; let total = 0;
+  for (let i = 1; i < way.length; i++) { const L = Math.hypot(way[i][0]-way[i-1][0], way[i][1]-way[i-1][1]); lens.push(L); total += L; }
+  const along = t => { let d = t * total; for (let i = 0; i < lens.length; i++) { if (d <= lens[i] || i === lens.length - 1) { const k = Math.min(d / lens[i], 1), a = way[i], b = way[i+1]; return [a[0]+(b[0]-a[0])*k, a[1]+(b[1]-a[1])*k, 0]; } d -= lens[i]; } };
+  const lerp = (a, b, t) => a + (b - a) * t, clamp = v => Math.max(0, Math.min(1, v));
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  const stops = [...document.querySelectorAll("#stops li")], stopsBox = document.getElementById("stops");
+  const hint = document.querySelector(".scene .hint");
+  let last = -1;
+  const draw = p0 => {
+    if (Math.abs(p0 - last) < 0.0005) return; last = p0;
+    layers.forEach(({ g, from, a, b }) => {
+      const e = ease(clamp((p0 - a) / Math.max(.001, b - a)));
+      g.setAttribute("opacity", e.toFixed(3));
+      g.setAttribute("transform", `translate(0,${((1 - e) * from).toFixed(2)})`);
+      if (from < 0) { const f = e >= .999 ? "url(#paper)" : ""; if (g.getAttribute("filter") !== f) g.setAttribute("filter", f); }
+    });
+    const p = clamp((p0 - .38) / .62);
+    const pW = clamp(p / 0.6), pS = ease(clamp((p - 0.62) / 0.22)), pI = clamp((p - 0.84) / 0.08), pL = clamp((p - 0.9) / 0.1);
+    walked.setAttribute("stroke-dashoffset", (1 - pW).toFixed(4));
+    let pos;
+    if (p < 0.62) pos = along(pW);
+    else if (p < 0.84) pos = [56.5, lerp(ST.y, ST.y + ST.len, pS), pS * ZB];
+    else pos = [lerp(56.5, 44, pI), lerp(ST.y + ST.len, 41, pI), ZB];
+    const [wx, wy] = P(...pos);
+    walker.setAttribute("transform", `translate(${wx.toFixed(2)},${wy.toFixed(2)})`);
+    walker.setAttribute("opacity", clamp((p0 - .34) / .04).toFixed(2));
+    courtEls.forEach((c, i) => c.setAttribute("fill", clamp(pL * 1.8 - i * 0.2) > 0.5 ? C.court : "#5f7f74"));
+    const idx = p < 0.12 ? 0 : p < 0.42 ? 1 : p < 0.62 ? 2 : 3;
+    stops.forEach((li, i) => { li.classList.toggle("on", i === idx); li.classList.toggle("was", i < idx); });
+    stopsBox.style.setProperty("--p", (idx / 3).toFixed(3));
+    if (hint) hint.style.opacity = p0 > 0.03 ? 0 : 1;
+  };
+
+  const ride = document.getElementById("ride");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) { draw(1); if (hint) hint.remove(); }
+  else {
+    document.documentElement.classList.add("scrolly");
+    let ticking = false;
+    const stage = document.getElementById("stage");
+    let stTop = 0, dist = 1;
+    const layout = () => {
+      const sh = stage.offsetHeight;
+      stTop = Math.max(0, (innerHeight - sh) / 2);
+      dist = Math.round(innerHeight * 1.4);
+      stage.style.setProperty("--st", stTop + "px");
+      ride.style.height = (sh + dist) + "px";
+    };
+    const onScroll = () => {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(() => { ticking = false; const r = ride.getBoundingClientRect(); draw(clamp((stTop - r.top) / dist)); });
+    };
+    layout();
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", () => { layout(); onScroll(); });
+    onScroll();
+    window.__route = draw;
+  }
+}
+</script>
+</body>
+</html>
