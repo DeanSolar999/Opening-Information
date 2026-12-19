@@ -10,6 +10,9 @@
  followExistingLink();
  window.addEventListener('hashchange',followExistingLink);
  const cfg=JSON.parse($('#season').textContent);
+ const deadline=Date.parse('2026-12-23T00:00:00+08:00');
+ let early,clockOffset=0;
+ const standardRate=()=>early?Math.round(cfg.regular*.95):cfg.regular;
  const cash=n=>n.toLocaleString('en-US');
  const dock=$('.dock'),foot=$('footer');
  const header = $('header');
@@ -162,21 +165,36 @@
  schedule();
  // Price comparison is entirely independent of the signed declaration.
  $$('[data-member]').forEach(b=>b.onclick=()=>{
-   const member=b.dataset.member==='yes',per=member?cfg.member:cfg.regular;
+   const member=b.dataset.member==='yes',per=member?cfg.member:standardRate();
    $$('[data-member]').forEach(choice=>choice.setAttribute('aria-pressed',String(b===choice)));
    $('#per').textContent=per;$('#hourly').textContent=per/cfg.hours;
    {
-     $('strong',dock).textContent=(member?'九折試算 ':'季繳每次 ')+per+' 元'+(member?'／次':'');
-     $('small',dock).textContent=member?'需核對其他曜日季繳資格':cfg.hours+' 小時・整季 '+cfg.count+' 場';
+     $('strong',dock).textContent=(member?'九折試算 ':early?'早鳥每次 ':'季繳每次 ')+per+' 元'+(member?'／次':'');
+     $('small',dock).textContent=member?'需核對其他曜日季繳資格':early?'12/22 前登記・整季 2,660 元':cfg.hours+' 小時・整季 '+cfg.count+' 場';
    }
    const saved=(cfg.dropIn-per)*cfg.count;
-   $('#save').textContent=member?'比 '+cfg.count+' 次臨打省 '+cash(saved)+' 元':'省下 '+cash(saved)+' 元，等於 '+saved/cfg.dropIn+' 次臨打';
+   $('#save').textContent=early&&!member?'比一般季繳省 140 元':member?'比 '+cfg.count+' 次臨打省 '+cash(saved)+' 元':'省下 '+cash(saved)+' 元，等於 '+saved/cfg.dropIn+' 次臨打';
    const total=$('#total');
    total.textContent=cash(per*cfg.count);
    total.classList.remove('price-in');
    void total.offsetWidth; total.classList.add('price-in');
    $('.pass').classList.toggle('deal',member);
  });
+ function refreshOffer(now=Date.now()+clockOffset){
+   if(early===(now<deadline))return;
+   early=now<deadline;
+   $$('[data-early]').forEach(el=>el.hidden=!early);
+   $('.price-line strong:last-child').textContent=standardRate();
+   $('.season-line b').textContent=cash(standardRate()*cfg.count);
+   $('.season-line span').textContent=early?'現省 140 元':'平均每小時 70 元';
+   $('[data-member="no"]').textContent=early?'早鳥 95 折':'一般季繳';
+   $('[data-member][aria-pressed="true"]').click();
+
+ }
+ refreshOffer();
+ window.addEventListener('pageshow',()=>refreshOffer());
+ document.addEventListener('visibilitychange',()=>refreshOffer());
+ setInterval(()=>refreshOffer(),15000);
  const signupURL='https://solar-mingchuan-q1-27.ives173.chatgpt.site/#join';
  function openForm(){
    if(Date.now()<cfg.ends) location.assign(signupURL);
