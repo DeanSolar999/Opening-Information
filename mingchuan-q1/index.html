@@ -32,6 +32,30 @@
 .ace-line em{color:#ffe271;white-space:nowrap}
 @media(max-width:740px){.ace-line{font-size:clamp(.88rem,4vw,1.12rem);gap:.42em;flex-wrap:wrap}.ace-line b{font-size:1.21em;letter-spacing:.01em}}
 @media(max-width:355px){.ace-line svg{display:none}}
+a.ace-line{pointer-events:auto;width:fit-content;max-width:100%;text-decoration:none;color:#fff;min-height:38px}
+.ace-line em{border-bottom:1px solid #ffe27199}
+.ace-line em:after{content:" ↘";font-family:system-ui;font-size:.85em;font-style:normal}
+.ace-feature{isolation:isolate;position:relative;z-index:1;max-width:1190px;display:flex;align-items:center;overflow:hidden;margin-top:clamp(40px,5vw,80px);background:linear-gradient(112deg,#122dba,#091968 54%,#133dd2);border-block:1px solid #8fafff70;scroll-margin-top:110px;container-type:inline-size}
+.ace-feature:before{position:absolute;content:"";inset:0;background:linear-gradient(115deg,transparent 64%,#ffdf66 64% 65%,transparent 65% 67%,#ffda44 67%,#fff29a 89%,transparent 89% 90%,#ffd12f 90% 91%,transparent 91%),radial-gradient(#ffffff21 1px,transparent 1.5px) 0 0/7px 7px;z-index:-1}
+.ace-copy{padding:4% 0 4% 6%;width:56%}
+.ace-brow{display:flex;align-items:center;gap:.7em;font-size:clamp(16px,1.85cqw,22px);font-weight:800;color:#ffdf62;letter-spacing:.1em}
+.ace-feature h2{margin:.25em 0 .32em;font:italic 700 7.5cqw/.95 Barlow,sans-serif;letter-spacing:-.025em;color:white}
+.ace-feature h2 span{display:block;font-size:.46em;letter-spacing:.12em;margin-bottom:.15em}
+.ace-feature h2 em{color:#ffe163;font:inherit;vertical-align:baseline}
+.ace-copy p{font-size:clamp(16px,1.8cqw,22px);line-height:1.6;font-weight:600}
+.ace-photo{width:45%;margin-left:-1%;filter:drop-shadow(6px 10px 9px #02073d80);overflow:visible}
+.ace-photo g:last-child{filter:brightness(1.18);animation:ace-in .85s var(--speed) both}
+@keyframes ace-in{from{opacity:0;translate:28px 10px}to{opacity:1;translate:0 0}}
+@media(max-width:740px){
+.ace-feature{display:block}
+.ace-copy{width:100%;padding:7% 0 0 7%}
+.ace-feature h2{font-size:12.5cqw}
+.ace-copy p{font-size:clamp(14px,4.3cqw,18px)}
+.ace-feature:before{background:linear-gradient(121deg,transparent 63%,#ffe269 63% 64%,transparent 64% 66%,#ffdd47 66%,#fff19b 90%,transparent 90% 91%,#ffd12f 91% 92%,transparent 92%),radial-gradient(#ffffff1a 1px,transparent 1.5px) 0 0/7px 7px}
+.ace-photo{display:block;width:95%;margin:-7% 0 1% 5%}
+.ace-line em:after{content:"↘"}
+}
+@media(prefers-reduced-motion:reduce){.ace-photo g:last-child{animation:none}}
 </style>
 </head>
 <body>
@@ -178,7 +202,7 @@
       <svg viewBox="0 0 628 51" aria-hidden="true" class="underline" fill="currentColor"><path d="M3 43Q184 9 547 3l-32 4 104-1-71 5 46 1-25 2 55 1C387 19 217 28 28 49l18-5L1 49l29-7Z"/><path d="M47 34Q177 7 475 2L268 15 105 29ZM92 47C246 27 452 18 566 19Q337 23 92 47Z"/></svg>
     </h1>
     <p class="price-line"><strong>4</strong> 小時，季繳每次 <strong>280</strong> 元</p>
-    <p class="ace-line"><span><svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><g transform="rotate(36 16 16)"><path d="M5 5l5-2 3 14h-2zm7-2 4-2 4 2-2 14h-4zm10 0 5 2-6 12h-2zM11 19h10v2H11zm0 4h10a5 5 0 0 1-10 0"/></g></svg>本團頂規用球</span><b>VICTOR <em>MASTER ACE</em></b></p>
+    <a class="ace-line" href="#master-ace" aria-label="查看本團頂規用球 VICTOR MASTER ACE 實拍"><span><svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><g transform="rotate(36 16 16)"><path d="M5 5l5-2 3 14h-2zm7-2 4-2 4 2-2 14h-4zm10 0 5 2-6 12h-2zM11 19h10v2H11zm0 4h10a5 5 0 0 1-10 0"/></g></svg>本團頂規用球</span><b>VICTOR <em>MASTER ACE</em></b></a>
     <div class="meta"><span><svg class="ico i-clock" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-clock"></use></svg>週日 13:00–17:00</span><span><svg class="ico i-map" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-map"></use></svg><span class="school-label">銘傳國小<span class="separator">・</span></span><span class="mrt">公館站 2 號出口</span></span></div>
     <p class="season-line">整季 10 場共 <b>2,800</b> 元<span>平均每小時 70 元</span></p>
     <div class="go"><button class="cta" data-signup><svg class="ico i-ticket" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-ticket"></use></svg><span data-label>報名整季</span></button><span id="seat-copy">季繳限額 <b>26</b> 位</span></div>
@@ -194,6 +218,26 @@
   <div><strong data-figure="count">10</strong><i>SESSIONS</i><span>整季 10 場</span></div>
   <div><strong data-figure="hourly">70</strong><i>NT$ / HR</i><span>季繳每小時 70 元</span></div>
  </div>
+ <section id="master-ace" class="wrap ace-feature" aria-labelledby="ace-title">
+  <div class="ace-copy">
+   <div class="ace-brow"><i class="slashes"></i>本團頂規用球</div>
+   <h2 id="ace-title"><span>VICTOR</span>MASTER <em>ACE</em></h2>
+   <p>2022 湯姆斯盃、優霸盃決賽<br>官方指定用球</p>
+  </div>
+  <svg class="ace-photo" viewBox="0 0 660 530" role="img" aria-label="勝利 MASTER ACE 白色球筒與綠黑雙環羽球">
+   <defs>
+    <image id="ace-original" href="assets/master-ace.jpg" width="1125" height="1691"/>
+    <clipPath id="ace-tube"><path d="M808 545Q808 536 871 536Q929 536 939 544L934 1286Q929 1294 864 1293Q808 1291 803 1284Z"/></clipPath>
+    <clipPath id="ace-bird"><path d="M378 1236L384 1220L399 1209L421 1208L407 1201L409 1185L427 1165L442 1160L431 1151L435 1097L447 1086L458 1087L455 1068L463 1058L482 1052L498 1050L493 1039L503 1035L518 1041L548 1069L574 1101L594 1126L604 1132L627 1164L651 1179L677 1196L711 1208C737 1218 745 1241 735 1267C724 1294 697 1302 674 1292L626 1272L594 1267L546 1259L501 1254L441 1255L411 1251L396 1245L380 1243Z"/></clipPath>
+   </defs>
+   <g transform="translate(502 25) rotate(13 42 238) scale(.63) translate(-870 -536)">
+    <use href="#ace-original" clip-path="url(#ace-tube)"/>
+   </g>
+   <g transform="translate(14 167) rotate(-9 200 148) scale(1.13) translate(-375 -1025)">
+    <use href="#ace-original" clip-path="url(#ace-bird)"/>
+   </g>
+  </svg>
+ </section>
 </section><section class="venue block" id="venue" aria-labelledby="venue-name">
  <div class="wrap">
   <div class="courts">
