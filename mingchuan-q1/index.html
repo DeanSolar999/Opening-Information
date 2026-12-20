@@ -73,11 +73,14 @@ a.ace-line{pointer-events:auto;width:fit-content;max-width:100%;text-decoration:
  color:var(--ink);isolation:isolate
 }
 .pride-band:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(115deg,#fff1 0 1px,transparent 1px 3px),linear-gradient(105deg,transparent 12%,#fff2 32%,transparent 48%,#0612490a 77%,transparent)}
+/* Cover the raised end of the skew, including subpixel rounding. */
+.pride-band + .facts{margin-top:calc(-2.01vw - 2px)}
+@media(max-width:740px){.pride-band + .facts{margin-top:calc(-2.8vw - 2px)}}
 .pride-band .loop{animation-duration:36s}
-.pride-band .strip{gap:var(--space);padding:0 var(--space) 0 0;min-height:clamp(72px,6.2vw,116px);font:900 clamp(31px,2.85vw,54px)/1 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;letter-spacing:.09em}
+.pride-band .strip{gap:var(--space);padding:0 var(--space) 0 0;min-height:clamp(43.2px,3.72vw,69.6px);font:900 clamp(20px,1.85vw,35px)/1 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;letter-spacing:.09em}
 .pride-band .strip span{transform:skewX(-9deg);-webkit-text-stroke:.032em currentColor;text-shadow:0 1px 0 #ffffff70,0 -1px 0 #050e3a66}
 .pride-band .strip i{width:1.06em;height:1em;background:currentColor;mask:url("assets/solar.svg") center/contain no-repeat;-webkit-mask:url("assets/solar.svg") center/contain no-repeat}
-@media(max-width:740px){.pride-band .loop{animation-duration:30s}.pride-band .strip{min-height:60px;font-size:clamp(23px,6.8vw,30px);--space:7vw}}
+@media(max-width:740px){.pride-band .loop{animation-duration:30s}.pride-band .strip{min-height:36px;font-size:clamp(16px,4.55vw,20px);--space:6.4vw}}
 @media(prefers-reduced-motion:reduce){.pride-band .loop{animation:none}}
 </style>
 </head>
@@ -235,10 +238,10 @@ a.ace-line{pointer-events:auto;width:fit-content;max-width:100%;text-decoration:
   <a class="scroll" href="#venue"><i></i>SCROLL</a>
 </section>
 <div class="ticker pride-band" role="img" aria-label="曜日羽球團・彩虹友善球團"><div class="loop" aria-hidden="true">
-<div class="strip"><i></i><span>彩虹友善球團</span><i></i><span>彩虹友善球團</span><i></i><span>彩虹友善球團</span></div>
-<div class="strip"><i></i><span>彩虹友善球團</span><i></i><span>彩虹友善球團</span><i></i><span>彩虹友善球團</span></div>
-<div class="strip"><i></i><span>彩虹友善球團</span><i></i><span>彩虹友善球團</span><i></i><span>彩虹友善球團</span></div>
-<div class="strip"><i></i><span>彩虹友善球團</span><i></i><span>彩虹友善球團</span><i></i><span>彩虹友善球團</span></div>
+<div class="strip"><i></i><span>彩虹友善球團</span><i></i><span>彩虹友善球團</span><i></i><span>彩虹友善球團</span><i></i><span>彩虹友善球團</span><i></i><span>彩虹友善球團</span></div>
+<div class="strip"><i></i><span>彩虹友善球團</span><i></i><span>彩虹友善球團</span><i></i><span>彩虹友善球團</span><i></i><span>彩虹友善球團</span><i></i><span>彩虹友善球團</span></div>
+<div class="strip"><i></i><span>彩虹友善球團</span><i></i><span>彩虹友善球團</span><i></i><span>彩虹友善球團</span><i></i><span>彩虹友善球團</span><i></i><span>彩虹友善球團</span></div>
+<div class="strip"><i></i><span>彩虹友善球團</span><i></i><span>彩虹友善球團</span><i></i><span>彩虹友善球團</span><i></i><span>彩虹友善球團</span><i></i><span>彩虹友善球團</span></div>
 </div></div>
 <section class="facts" aria-label="日曜銘傳場次特色">
  <div class="wrap score-stats">
