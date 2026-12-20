@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="styles.css">
 <script>if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('still')</script>
 <link rel="stylesheet" href="venue.css"><link rel="stylesheet" href="season.css">
-<script id="season" type="application/json">{"id":"mc-2027-q1","year":2027,"quarter":1,"title":"日曜銘傳","place":"銘傳國小活動中心","address":"台北市大安區羅斯福路四段 21 號","status":"open","priorCount":0,"limit":34,"dropInSeats":0,"courts":4,"start":"13:30","end":"17:30","regular":280,"member":252,"dropIn":400,"plans":{"full":{"label":"全馬","start":"13:30","end":"17:30","price":280},"first":{"label":"上半馬","start":"13:30","end":"15:30","price":160},"second":{"label":"下半馬","start":"15:30","end":"17:30","price":160}},"dates":["01-10","01-17","01-24","01-31","02-14","02-21","03-07","03-14","03-21","03-28"],"off":{"01-03":"元旦連假","02-07":"春節","02-28":"和平紀念日連假"},"teams":["月曜","火曜","水曜","木曜","土曜"],"ranks":[{"key":"green","color":"綠","name":"青銅","range":"1–3 級","description":"正在熟悉規則、發球和中場對打。"},{"key":"red","color":"紅","name":"白銀","range":"4–6 級","description":"會打長球、平推，開始練習步法與雙打輪轉。"},{"key":"yellow","color":"黃","name":"黃金","range":"7–9 級","description":"移動中能穩定擊球，懂得輪轉、控制落點和防守。"},{"key":"blue","color":"藍","name":"白金","range":"10–12 級","description":"能快速攻防、靈活輪轉，用戰術和落點創造得分機會。"}],"yearQ":"2027 Q1","count":10,"hours":4,"ends":1806226200000,"labels":{"open":"報名整季","waitlist":"登記候補","closed":"報名截止"}}</script>
+<script id="season" type="application/json">{"id":"mc-2027-q1","year":2027,"quarter":1,"title":"日曜銘傳","place":"銘傳國小活動中心","address":"台北市大安區羅斯福路四段 21 號","status":"open","priorCount":0,"limit":34,"dropInSeats":0,"courts":4,"start":"13:30","end":"17:30","regular":280,"member":252,"dropIn":400,"plans":{"full":{"label":"全馬","start":"13:30","end":"17:30","price":280,"vip":252},"first":{"label":"上半馬","start":"13:30","end":"15:30","price":160,"vip":145},"second":{"label":"下半馬","start":"15:30","end":"17:30","price":160,"vip":145}},"dates":["01-10","01-17","01-24","01-31","02-14","02-21","03-07","03-14","03-21","03-28"],"off":{"01-03":"元旦連假","02-07":"春節","02-28":"和平紀念日連假"},"teams":["月曜","火曜","水曜","木曜","土曜"],"ranks":[{"key":"green","color":"綠","name":"青銅","range":"1–3 級","description":"正在熟悉規則、發球和中場對打。"},{"key":"red","color":"紅","name":"白銀","range":"4–6 級","description":"會打長球、平推，開始練習步法與雙打輪轉。"},{"key":"yellow","color":"黃","name":"黃金","range":"7–9 級","description":"移動中能穩定擊球，懂得輪轉、控制落點和防守。"},{"key":"blue","color":"藍","name":"白金","range":"10–12 級","description":"能快速攻防、靈活輪轉，用戰術和落點創造得分機會。"}],"yearQ":"2027 Q1","count":10,"hours":4,"ends":1806226200000,"labels":{"open":"報名整季","waitlist":"登記候補","closed":"報名截止"}}</script>
 <script src="venue.js?v=1330" defer></script>
 <style>
 .ace-line{display:flex;align-items:center;gap:.54em;margin:clamp(7px,1vw,15px) 0 0;font-size:clamp(.94rem,1.27vw,1.42rem);line-height:1.2;font-weight:800;animation:up .5s .79s var(--speed) both}
@@ -31,7 +31,6 @@
 @media(max-width:355px){.ace-line svg{display:none}}
 a.ace-line{pointer-events:auto;width:fit-content;max-width:100%;text-decoration:none;color:#fff;min-height:38px}
 .ace-line em{border-bottom:1px solid #ffe27199}
-.ace-line em:after{content:" ↘";font-family:system-ui;font-size:.85em;font-style:normal}
 .ace-feature{isolation:isolate;position:relative;z-index:1;max-width:1190px;display:flex;align-items:center;overflow:hidden;margin-top:clamp(40px,5vw,80px);background:linear-gradient(112deg,#122dba,#091968 54%,#133dd2);border-block:1px solid #8fafff70;scroll-margin-top:110px;container-type:inline-size}
 .ace-feature:before{position:absolute;content:"";inset:0;background:linear-gradient(115deg,transparent 64%,#ffdf66 64% 65%,transparent 65% 67%,#ffda44 67%,#fff29a 89%,transparent 89% 90%,#ffd12f 90% 91%,transparent 91%),radial-gradient(#ffffff21 1px,transparent 1.5px) 0 0/7px 7px;z-index:-1}
 .ace-copy{padding:4% 0 4% 6%;width:56%}
@@ -50,7 +49,6 @@ a.ace-line{pointer-events:auto;width:fit-content;max-width:100%;text-decoration:
 .ace-copy p{font-size:clamp(14px,4.3cqw,18px)}
 .ace-feature:before{background:linear-gradient(121deg,transparent 63%,#ffe269 63% 64%,transparent 64% 66%,#ffdd47 66%,#fff19b 90%,transparent 90% 91%,#ffd12f 91% 92%,transparent 92%),radial-gradient(#ffffff1a 1px,transparent 1.5px) 0 0/7px 7px}
 .ace-photo{display:block;width:95%;margin:-7% 0 1% 5%}
-.ace-line em:after{content:"↘"}
 }
 @media(prefers-reduced-motion:reduce){.ace-photo g:last-child{animation:none}}
 </style>
@@ -91,7 +89,7 @@ a.ace-line{pointer-events:auto;width:fit-content;max-width:100%;text-decoration:
 .race button:hover,.race button:focus-visible{transform:translateY(-4px) skewX(-4deg)}
 .race small{font:italic 700 14px Barlow;letter-spacing:.12em;color:#ffef60}
 .race strong{display:flex;justify-content:space-between;align-items:center;font-weight:950;font-size:clamp(25px,2.1vw,39px);line-height:1.35}
-.race i{font:700 25px sans-serif;color:#ffed48}
+.race i{font:800 13px/1.6 sans-serif;letter-spacing:.08em;border-bottom:2px solid currentColor;color:#fff49c;transform:skewX(4deg)}
 .race span,.race em{font:700 clamp(14px,1.1vw,19px)/1.5 sans-serif;transform:skewX(4deg)}
 .race em{font-size:14px;font-weight:500}
 .quota{font-size:clamp(15px,1.17vw,20px);font-weight:700}
@@ -113,7 +111,7 @@ a.ace-line{pointer-events:auto;width:fit-content;max-width:100%;text-decoration:
 #slots{margin:20px 0 0}
 #slots .race-tabs span{min-height:92px}
 #slots small{font:italic 700 clamp(17px,4.8vw,24px) Barlow}
-#slots input:checked+span:before,[data-switch][aria-pressed=true]:before{content:'✓';position:absolute;top:2px;right:6px;color:#ffed48;font-size:16px}
+#slots input:checked+span:before,[data-switch][aria-pressed=true]:before{content:'';position:absolute;top:7px;right:9px;width:6px;height:11px;border:solid #ffed48;border-width:0 2px 2px 0;transform:rotate(45deg)}
 #review{padding:26px;width:min(430px,96vw);margin:auto}
 #review .close{float:right;font-size:26px}
 #review h2{font-size:24px;margin:0}
@@ -123,6 +121,7 @@ a.ace-line{pointer-events:auto;width:fit-content;max-width:100%;text-decoration:
 #registration .sum{padding:10px;flex-wrap:wrap}
 #registration .sum b{font-size:1.65rem}
 .choice+.choice{margin-top:10px}
+#registration .race-tabs small{color:inherit;margin:4px 0 0}#registration .race-tabs [aria-pressed=true] small,#slots input:checked+span small{color:white}#registration .form-summary strong{white-space:pre-line;font-size:1.04rem;line-height:1.6;font-variant-numeric:tabular-nums}#slots legend{margin-bottom:10px}
 html.still .race button:after{animation:none}
 </style>
 </head>
@@ -271,8 +270,8 @@ html.still .race button:after{animation:none}
     </h1>
     <div class="early-tag" hidden data-early><b>早鳥 95 折</b>12/22（含）前登記</div>
 <div class="race" id="race">
-<button type="button" data-plan="full"><small>FULL / 04 H</small><strong>全馬 <i>↗</i></strong><span>4 小時・280 元</span><em>13:30–17:30</em></button>
-<button type="button" data-plan="half"><small>HALF / 02 H</small><strong>半馬 <i>↗</i></strong><span>2 小時・160 元</span><em>上半馬或下半馬</em></button></div>
+<button type="button" data-plan="full"><small>FULL / 04 H</small><strong>全馬<i>報名</i></strong><span>4 小時・280 元</span><em>13:30–17:30</em></button>
+<button type="button" data-plan="half"><small>HALF / 02 H</small><strong>半馬<i>報名</i></strong><span>2 小時・160 元</span><em>上半馬或下半馬</em></button></div>
 <p class="quota" id="seat-copy">四面場・共 <b>34</b> 位・依報名順序錄取</p>
     <a class="ace-line" href="#master-ace" aria-label="查看本團頂規用球 VICTOR MASTER ACE 實拍"><span><svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><g transform="rotate(36 16 16)"><path d="M5 5l5-2 3 14h-2zm7-2 4-2 4 2-2 14h-4zm10 0 5 2-6 12h-2zM11 19h10v2H11zm0 4h10a5 5 0 0 1-10 0"/></g></svg>本團頂規用球</span><b>VICTOR <em>MASTER ACE</em></b></a>
     <div class="meta"><span><svg class="ico i-clock" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-clock"></use></svg>週日 13:30–17:30</span><span><svg class="ico i-map" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-map"></use></svg><span class="school-label">銘傳國小<span class="separator">・</span></span><span class="mrt">公館站 2 號出口</span></span></div>
@@ -417,15 +416,15 @@ html.still .race button:after{animation:none}
 <tbody><tr><th>每次原價</th><td>280</td><td>160</td></tr>
 <tr><th>整季原價</th><td>2,800</td><td>1,600</td></tr>
 <tr hidden data-early class="early-row"><th>早鳥 95 折</th><td>2,660</td><td>1,520</td></tr>
-<tr><th>VIP 9 折</th><td>2,520</td><td>1,440</td></tr></tbody>
+<tr><th>VIP 第二席</th><td>2,520</td><td>1,450</td></tr></tbody>
    </table></div>
    <p class="early-info" hidden data-early>12/22（含）前完成登記，全馬省 140 元、半馬省 80 元。早鳥與加報優惠擇優，不重複折扣。</p>
-<p>已季繳其他曜日 2027 Q1 場次，第二席享曜日 VIP 9 折。優惠擇優，不疊加。</p>
+<p>已季繳其他曜日 2027 Q1 場次，加報第二席享曜日 VIP 價。全馬每次 252 元（9 折），半馬每次 145 元。</p>
 <p>全馬與上、下半馬共用 34 個名額，依報名順序錄取，額滿後開放候補。</p>
   </div>
   <div class="pass reveal">
    <div class="pass-heading"><b>日曜銘傳</b><span>2027 Q1　/　SEASON</span></div>
-<div class="choice" aria-label="試算時長"><button data-calc="full" aria-pressed="true">全馬 4 小時</button><button data-calc="half" aria-pressed="false">半馬 2 小時</button></div>   <div class="choice" role="group" aria-label="試算季繳費用"><button aria-pressed="true" data-member="no">一般季繳</button><button aria-pressed="false" data-member="yes">VIP 9 折</button></div>
+<div class="choice" aria-label="試算時長"><button data-calc="full" aria-pressed="true">全馬 4 小時</button><button data-calc="half" aria-pressed="false">半馬 2 小時</button></div>   <div class="choice" role="group" aria-label="試算季繳費用"><button aria-pressed="true" data-member="no">一般季繳</button><button aria-pressed="false" data-member="yes">VIP 第二席</button></div>
    <div class="calc" aria-live="polite"><span>每次 <b id="per">280</b> 元 × 10 場</span><del>NT$ 2,800</del><div>NT$ <output id="total">2,800</output></div><span id="save">省下 1,200 元，等於 3 次臨打</span></div>
    <div class="tear"></div><div class="confirm"><button class="cta" data-signup><svg class="ico i-ticket" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-ticket"></use></svg><span data-label>報名整季</span></button><span>由團長通知繳費<br>季繳請假不退費</span></div>
   </div>
@@ -485,8 +484,8 @@ html.still .race button:after{animation:none}
    <div class="picks"><label class="rank-green"><input type="radio" name="level" value="green" aria-label="綠・青銅 1–3 級" required><span><svg class="rank-emblem" aria-hidden="true" viewBox="0 0 96 80"><use href="#rank-green"></use></svg><b>綠</b>青銅<small>1–3 級</small><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check"></use></svg></span></label><label class="rank-red"><input type="radio" name="level" value="red" aria-label="紅・白銀 4–6 級" required><span><svg class="rank-emblem" aria-hidden="true" viewBox="0 0 96 80"><use href="#rank-red"></use></svg><b>紅</b>白銀<small>4–6 級</small><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check"></use></svg></span></label><label class="rank-yellow"><input type="radio" name="level" value="yellow" aria-label="黃・黃金 7–9 級" required><span><svg class="rank-emblem" aria-hidden="true" viewBox="0 0 96 80"><use href="#rank-yellow"></use></svg><b>黃</b>黃金<small>7–9 級</small><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check"></use></svg></span></label><label class="rank-blue"><input type="radio" name="level" value="blue" aria-label="藍・白金 10–12 級" required><span><svg class="rank-emblem" aria-hidden="true" viewBox="0 0 96 80"><use href="#rank-blue"></use></svg><b>藍</b>白金<small>10–12 級</small><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check"></use></svg></span></label></div>
    <p id="rankhint" aria-live="polite">點選符合自己級數的徽章，查看球技說明。</p>
   </fieldset>
-  <p class="early-info" hidden data-early>早鳥 95 折至 12/22 23:59（台灣時間）。符合加報資格者享九折，優惠不疊加。</p>
-  <fieldset class="other"><legend>曜日 VIP｜已有其他曜日 2027 Q1 季繳嗎？</legend><div class="picks"><label><input type="radio" name="other" value="否" required><span>否，一般季繳</span></label><label><input type="radio" name="other" value="是" required><span>是，VIP 9 折</span></label></div></fieldset>
+  <p class="early-info" hidden data-early>早鳥 95 折至 12/22 23:59（台灣時間）。早鳥與 VIP 優惠擇優，不疊加。</p>
+  <fieldset class="other"><legend>曜日 VIP｜已有其他曜日 2027 Q1 季繳嗎？</legend><div class="picks"><label><input type="radio" name="other" value="否" required><span>否，一般季繳</span></label><label><input type="radio" name="other" value="是" required><span>是，申請 VIP</span></label></div></fieldset>
   <fieldset class="teams" hidden disabled><legend>勾選已季繳的曜日，可複選</legend><div class="picks"><label class="day-moon"><input type="checkbox" name="teams" value="月曜"><span>
   <svg class="day-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z M17.5 2.5v5m-2.5-2.5h5"/></svg>
   <svg class="day-check" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="white" stroke="none"/><path d="m6.5 12.2 3.7 3.8 7.4-8"/></svg>
@@ -502,7 +501,7 @@ html.still .race button:after{animation:none}
   木曜</span></label><label class="day-earth"><input type="checkbox" name="teams" value="土曜"><span>
   <svg class="day-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M1.8 20 10 4l5.1 9 2.4-4 5 11Z M6.5 11l3.5 1.4 2.4-2.7 M15 13l-2.2 3.7"/></svg>
   <svg class="day-check" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="white" stroke="none"/><path d="m6.5 12.2 3.7 3.8 7.4-8"/></svg>
-  土曜</span></label></div><small>九折資格會與各場季繳名單核對。</small></fieldset>
+  土曜</span></label></div><small>VIP 資格會與各場季繳名單核對。</small></fieldset>
   <label>備註（選填）<textarea name="note" rows="2" maxlength="1000"></textarea></label>
 <div class="sum"><button type="button" id="reselect"></button><b aria-live="polite" id="fee"></b></div><small>整季 10 場・請假不退費</small>
   <p class="payment-notice"><strong>付款方式</strong><span>由團長通知繳費</span></p>
@@ -539,9 +538,13 @@ html.still .race button:after{animation:none}
  let choice='full',calc='full';
  const planKey=()=>choice==='half'?form.elements.slot.value:'full';
  const selected=()=>cfg.plans[planKey()];
- const amount=vip=>Math.round((choice==='half'?cfg.plans.first:cfg.plans.full).price*(vip?.9:early?.95:1))*cfg.count;
+ function weekly(key,vip){
+   const plan=cfg.plans[key==='half'?'first':'full'];
+   return vip?plan.vip:Math.round(plan.price*(early?.95:1));
+ }
+ const amount=vip=>weekly(choice,vip)*cfg.count;
  const describe=p=>p?p.label+' '+p.start+'–'+p.end:'半馬・請選時段';
- const discount=()=>other[1].checked?'曜日 VIP 9 折':early?'早鳥 95 折':'一般季繳';
+ const discount=()=>other[1].checked?'曜日 VIP':early?'早鳥 95 折':'一般季繳';
  const cash=n=>n.toLocaleString('en-US');
  const dock=$('.dock'),foot=$('footer');
  const header = $('header');
@@ -696,7 +699,7 @@ html.still .race button:after{animation:none}
  function calculate(){
    const vip=$('[data-member="yes"]').getAttribute('aria-pressed')==='true';
    const price=cfg.plans[calc==='half'?'first':'full'].price;
-   const rate=Math.round(price*(vip?.9:early?.95:1));
+   const rate=weekly(calc,vip);
    $('#per').textContent=rate;
    $('.calc del').hidden=rate===price;
    $('.calc del').textContent='NT$ '+cash(price*cfg.count);
@@ -760,8 +763,8 @@ html.still .race button:after{animation:none}
    teamOptions[0].setCustomValidity(m&&!teamOptions.some(c=>c.checked)?'請勾選已季繳的曜日':'');
    const total=amount(m);
    $('#fee').textContent='NT$ '+cash(total);
-   $('#reselect').textContent=describe(selected())+' ↺';
-   $('.form-summary strong').textContent=describe(selected())+'｜'+discount()+'・'+cash(total)+' 元';
+   $('#reselect').textContent=describe(selected())+' · 修改';
+   $('.form-summary strong').textContent=describe(selected())+'\n'+discount()+' '+weekly(choice,m)+' 元 × 10 場，共 '+cash(total)+' 元';
    const rank=cfg.ranks.find(a=>a.key===form.elements.level.value);
    $('#rankhint').textContent=rank?rank.name+' '+rank.range+'｜'+rank.description:'點選符合自己級數的徽章，查看球技說明。';
  }
