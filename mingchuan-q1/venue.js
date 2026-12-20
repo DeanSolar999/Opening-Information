@@ -181,7 +181,7 @@
  badge(68,20,'公館站 2 號出口',white,green,4.35);
  const destination=el('g');
  layer=destination;
- badge(-25,59,'13:00 開打',navy,yellow,5.5);
+ badge(-25,59,JSON.parse($('#season').textContent).start+' 開打',navy,yellow,5.5);
  layer=svg;
  // Court player with articulated legs, a racket and a blue kit.
  const athlete=el('g');
