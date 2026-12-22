@@ -370,10 +370,10 @@ footer b{color:#fff}
 </style>
 </head>
 <body>
-<a class="skip" href="#join">跳到報名</a>
+<a class="skip" href="#join">跳到報名狀態</a>
 
 <header class="hero" data-enter>
-  <nav class="nav" aria-label="頁面導覽"><div class="wrap"><a class="brand" href="#main">曜日羽球團・水曜中崙</a><div class="links"><a href="#route">怎麼到</a><a href="#dates">開場日期</a><a href="#fare">季繳</a><a href="#photos">實照</a></div><a class="btn js-join" href="#join"><span class="js-join-text">報名季繳</span><span class="arrow" aria-hidden="true">→</span></a></div></nav>
+  <nav class="nav" aria-label="頁面導覽"><div class="wrap"><a class="brand" href="#main">曜日羽球團・水曜中崙</a><div class="links"><a href="#route">怎麼到</a><a href="#dates">開場日期</a><a href="#fare">季繳</a><a href="#photos">實照</a></div><a class="btn" href="#join"><span class="join-text">報名已截止</span><span class="arrow" aria-hidden="true">→</span></a></div></nav>
   <figure class="photo">
     <img src="court-main.webp" srcset="court-main-800.webp 800w, court-main.webp 1440w" sizes="100vw" width="1440" height="1080" fetchpriority="high" alt="中崙高中活動中心五樓室內羽球場，木地板上架好四面球網">
     <figcaption>中崙高中 5 樓球場｜場館實照</figcaption>
@@ -390,8 +390,7 @@ footer b{color:#fff}
         <li class="hot"><span>每週兩小時</span><b class="n">160<small>元</small></b><em class="walk">單次臨打 <span class="nw">200 元</span></em></li>
       </ul>
       <div class="go">
-        <a class="btn js-join" href="#join"><span class="js-join-text">報名季繳</span><span class="arrow" aria-hidden="true">→</span></a>
-        <p class="status js-soon" hidden><i aria-hidden="true"></i>報名表即將進站<span>，開放後這裡會換成報名按鈕</span></p>
+        <a class="btn" href="#join"><span class="join-text">報名已截止</span><span class="arrow" aria-hidden="true">→</span></a>
         <small>曜日羽球團・2027 第一季・新場首發</small>
       </div>
     </div>
@@ -472,7 +471,7 @@ footer b{color:#fff}
           <div class="t-price"><span>九折</span><b class="n">144<small>元／週</small></b><b class="n"><small>整季 NT$</small>1,728</b></div>
           <p class="t-save">整季比臨打省 <b class="n">672</b> 元</p>
         </div>
-        <a class="btn js-join fare-btn" href="#join"><span class="js-join-text">報名季繳</span><span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn fare-btn" href="#join"><span class="join-text">報名已截止</span><span class="arrow" aria-hidden="true">→</span></a>
       </div>
       <div>
         <ul class="seats">
@@ -510,54 +509,17 @@ footer b{color:#fff}
       <div>
         <p class="kicker"><i></i>終點站・5F 月台</p>
         <h2>週三晚上，中崙見</h2>
-        <p class="js-join-note">每週三 19:00–21:00，整季 12 場 <b class="n big">NT$1,920</b>；已有其他曜日當季季繳，九折 <b class="n">NT$1,728</b>。</p>
-        <form class="signup js-form" id="signup" hidden novalidate>
-          <label for="f-nick">球友暱稱</label>
-          <input id="f-nick" name="nick" type="text" autocomplete="nickname" maxlength="30" required placeholder="大家平常怎麼叫你">
-          <label for="f-line">LINE ID</label>
-          <input id="f-line" name="line" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" required placeholder="用來通知錄取結果">
-          <fieldset class="lv">
-            <legend>強度</legend>
-            <div class="lv-row">
-              <label class="lv-o" style="--c:#2e9d5b;--t:#fff"><input type="radio" name="level" value="綠・青銅"><i aria-hidden="true">✓</i><span>綠<small>青銅</small></span></label>
-              <label class="lv-o" style="--c:#d64545;--t:#fff"><input type="radio" name="level" value="紅・白銀"><i aria-hidden="true">✓</i><span>紅<small>白銀</small></span></label>
-              <label class="lv-o" style="--c:#f2c230;--t:#2a2100"><input type="radio" name="level" value="黃・黃金"><i aria-hidden="true">✓</i><span>黃<small>黃金</small></span></label>
-              <label class="lv-o" style="--c:#2f6fd6;--t:#fff"><input type="radio" name="level" value="藍・白金"><i aria-hidden="true">✓</i><span>藍<small>白金</small></span></label>
-            </div>
-          </fieldset>
-          <fieldset class="opt">
-            <legend>是否已有其他曜日 2027 Q1 季繳？</legend>
-            <div class="opt-row">
-              <label class="chip"><input type="radio" name="other" value="否"><span>否</span></label>
-              <label class="chip"><input type="radio" name="other" value="是"><span>是，享九折</span></label>
-            </div>
-          </fieldset>
-          <fieldset class="opt" id="f-teams" hidden>
-            <legend>已報名的曜日團<small>（可複選，至少勾一個）</small></legend>
-            <div class="opt-row">
-              <label class="chip"><input type="checkbox" name="teams" value="月曜南港／中壢"><span>月曜南港／中壢</span></label>
-              <label class="chip"><input type="checkbox" name="teams" value="火曜成功"><span>火曜成功</span></label>
-              <label class="chip"><input type="checkbox" name="teams" value="木曜大同"><span>木曜大同</span></label>
-              <label class="chip"><input type="checkbox" name="teams" value="土曜華江"><span>土曜華江</span></label>
-            </div>
-          </fieldset>
-          <div class="pay" aria-live="polite"><span>應付金額<small id="f-pay-note">一般季繳 160 元 × 12 場</small></span><b class="n" id="f-pay">NT$1,920</b></div>
-          <p class="err" id="f-err" role="alert" hidden></p>
-          <button class="btn" type="submit" id="f-btn"><span>送出季繳報名</span><span class="arrow" aria-hidden="true">→</span></button>
-          <p class="fine">送出不等於錄取，依有效報名順序錄取，同一個 LINE ID 只算第一筆。九折會跟各團季繳名單核對，查無當季季繳需補差額 192 元。</p>
-        </form>
-        <div class="done" id="f-done" hidden tabindex="-1">
-          <b>已收到你的報名</b>
-          <p>送出不等於錄取。我們會依報名順序確認，錄取結果用 LINE 通知你。</p>
+        <p class="join-note">每週三 19:00–21:00，整季 12 場 <b class="n big">NT$1,920</b>；已有其他曜日當季季繳，九折 <b class="n">NT$1,728</b>。</p>
+        <div class="done" id="signup" role="status">
+          <b>報名已截止</b>
+          <p>2027 第一季季繳招募已結束，不再接受新報名。開場日期及交通資訊仍可在本頁查看。</p>
         </div>
-        <p class="status js-soon" hidden><i aria-hidden="true"></i>報名表即將進站</p>
-        <a class="btn line js-line" hidden href="#join"><span>加入 LINE 社群，開放時第一個通知你</span><span class="arrow" aria-hidden="true">→</span></a>
       </div>
       <div>
         <ul class="rules">
-          <li>本表只收季繳，當週臨打另外報名</li>
+          <li>季繳報名已截止，當週臨打另行報名</li>
           <li>其他曜日 2027 Q1 季繳成員加報九折，以各團名單核對為準</li>
-          <li>送出不等於錄取，依有效報名順序錄取</li>
+          <li>已送出的報名不等於錄取，依有效報名順序確認</li>
           <li>頁面不顯示錄取結果</li>
         </ul>
         <p class="after"><b>打完球的小提醒：</b>會籍可進南京店的球友，可到南京三民站 3 號出口旁的 <a href="https://www.worldgymtaiwan.com/find-a-club/taipei-nanjing">World Gym 南京店</a>沖個澡再回家。這不是球館附設服務或報名福利。</p>
@@ -565,11 +527,6 @@ footer b{color:#fff}
     </div>
   </section>
 </main>
-
-<div class="bar" id="bar" hidden>
-  <div><b class="n">整季 NT$1,920</b><span>曜日季繳成員九折 1,728 元</span></div>
-  <a class="btn js-join" href="#join"><span class="js-join-text">報名季繳</span><span class="arrow" aria-hidden="true">→</span></a>
-</div>
 
 <section class="club"><div class="wrap">
   <p><b>曜日羽球團</b>：團長帶團超過 10 年，週三另有水曜森域、水曜二重，週六有土曜團。中崙是新開的第三個週三場。</p>
@@ -581,15 +538,6 @@ footer b{color:#fff}
 
 <script>
 {
-// 報名表連結：貼上 Google 表單網址就會自動開放報名；留空顯示「即將開放」
-// 報名資料送到 Google 表單的接收端，表單已連到後台試算表「表單回覆 1」；留空則顯示「即將進站」
-const FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSf7rupyhkBVdBysjhCkBz80aqMqx6uXfnPdPFM5TMPQh8FMmw/formResponse";
-const ENTRY = { nick: "entry.670807152", line: "entry.342430627", level: "entry.1695637787",
-  // 九折資格（Google 表單的 3 題簡答）
-  other: "entry.237066858", teams: "entry.1776399928", amount: "entry.1213992760" };
-const PRICE = { normal: 1920, member: 1728 };
-// LINE 社群或官方帳號連結：報名還沒開放時，給訪客一個「開放時通知我」的入口
-const LINE_URL = "";
 // 常見問題：只顯示有填答案的題目；全部空白時整區隱藏，不放假內容
 const FAQ = [
   { q: "新手可以來嗎？", a: "可以，這是新手友善場。" },
@@ -616,34 +564,12 @@ rows.innerHTML = DATES.map(r => {
   return `<div class="month"><b>${r.m}<small>月</small></b><div class="days">${cells}</div></div>`;
 }).join("");
 
-const open = /^https:\/\//.test(FORM_ACTION);
-// 報名還沒開放：不放灰色死按鈕，改成「即將進站」狀態
-document.querySelectorAll(".js-join").forEach(a => {
-  if (open) a.href = "#join";
-  else a.hidden = true;
-});
-document.querySelectorAll(".js-soon").forEach(p => p.hidden = open);
-const lineOk = /^https:\/\//.test(LINE_URL);
-document.querySelectorAll(".js-line").forEach(a => {
-  a.hidden = open || !lineOk;
-  if (lineOk) { a.href = LINE_URL; a.target = "_blank"; a.rel = "noopener"; }
-});
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const faqs = FAQ.filter(f => f.a && f.a.trim());
 if (faqs.length) {
   document.getElementById("faqList").innerHTML = faqs.map(f => `<dt>${esc(f.q)}</dt><dd>${esc(f.a)}</dd>`).join("");
   document.getElementById("faq").hidden = false;
 }
-// 手機底部報名條：開放報名後，捲過首屏才出現，到報名區時收起
-const bar = document.getElementById("bar");
-if (open && "IntersectionObserver" in window) {
-  bar.hidden = false;
-  let pastHero = false, atJoin = false;
-  const sync = () => bar.classList.toggle("on", pastHero && !atJoin);
-  new IntersectionObserver(es => { pastHero = !es[0].isIntersecting; sync(); }).observe(document.querySelector(".hero .go"));
-  new IntersectionObserver(es => { atJoin = es[0].isIntersecting; sync(); }).observe(document.getElementById("join"));
-}
-
 // 時刻板：標出下一班，打完的場次變淡
 const now = new Date(); const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 const YEAR = 2027, WD = "日一二三四五六";
@@ -665,52 +591,6 @@ if (nextKey) {
 
 requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.remove("m-enter")));
 
-
-// 網頁內建報名表：直接把資料送進 Google 表單接收端（寫入後台試算表）
-{
-  const form = document.getElementById("signup"), done = document.getElementById("f-done");
-  const err = document.getElementById("f-err"), btn = document.getElementById("f-btn");
-  const KEY = "zl-q1-signed";
-  let signed = false; try { signed = localStorage.getItem(KEY) === "1"; } catch (e) {}
-  if (open) { form.hidden = signed; done.hidden = !signed; }
-  const showErr = m => { err.textContent = m; err.hidden = !m; };
-  const teamsBox = document.getElementById("f-teams"), pay = document.getElementById("f-pay"), payNote = document.getElementById("f-pay-note");
-  const fmt = n => "NT$" + n.toLocaleString("en-US");
-  const isMember = () => { const o = form.querySelector('input[name="other"]:checked'); return !!o && o.value === "是"; };
-  const syncOther = () => {
-    const m = isMember();
-    teamsBox.hidden = !m;
-    if (!m) form.querySelectorAll('input[name="teams"]').forEach(c => c.checked = false);
-    pay.textContent = fmt(m ? PRICE.member : PRICE.normal);
-    payNote.textContent = m ? "曜日季繳成員九折 144 元 × 12 場" : "一般季繳 160 元 × 12 場";
-  };
-  form.querySelectorAll('input[name="other"]').forEach(r => r.addEventListener("change", syncOther));
-  form.addEventListener("submit", async e => {
-    e.preventDefault();
-    const nick = form.nick.value.trim(), line = form.line.value.trim();
-    const lvEl = form.querySelector('input[name="level"]:checked'), level = lvEl ? lvEl.value : "";
-    if (!nick) { showErr("請填球友暱稱"); form.nick.focus(); return; }
-    if (!line) { showErr("請填 LINE ID，錄取結果會用 LINE 通知"); form.line.focus(); return; }
-    if (!level) { showErr("請選擇你的強度"); form.querySelector('input[name="level"]').focus(); return; }
-    const otherEl = form.querySelector('input[name="other"]:checked');
-    if (!otherEl) { showErr("請選擇是否已有其他曜日季繳"); form.querySelector('input[name="other"]').focus(); return; }
-    const member = otherEl.value === "是";
-    const teams = [...form.querySelectorAll('input[name="teams"]:checked')].map(c => c.value);
-    if (member && !teams.length) { showErr("請勾選你已報名的曜日團"); form.querySelector('input[name="teams"]').focus(); return; }
-    showErr(""); btn.disabled = true; btn.firstElementChild.textContent = "送出中…";
-    try {
-      const body = new URLSearchParams({ [ENTRY.nick]: nick, [ENTRY.line]: line, [ENTRY.level]: level });
-      const extra = { other: otherEl.value, teams: member ? teams.join("、") : "", amount: String(member ? PRICE.member : PRICE.normal) };
-      for (const k in extra) if (ENTRY[k] && extra[k]) body.append(ENTRY[k], extra[k]);
-      await fetch(FORM_ACTION, { method: "POST", mode: "no-cors", body });
-      try { localStorage.setItem(KEY, "1"); } catch (e2) {}
-      form.hidden = true; done.hidden = false; done.focus();
-    } catch (x) {
-      showErr("送出失敗，請檢查網路後再試一次");
-      btn.disabled = false; btn.firstElementChild.textContent = "送出季繳報名";
-    }
-  });
-}
 
 // 立體路線圖：等角視角的小模型，捲動帶著小綠點從 2 號出口走到 5F 球場
 {
